@@ -1,0 +1,9 @@
+cff-version: 1.2.0
+title: "RELIVE"
+message: "Research draft; not peer reviewed. Cite an exact commit until a release exists."
+type: software
+authors:
+  - name: "clickbytes"
+repository-code: "https://github.com/clickbytes/RELIVE"
+version: "0.1.0"
+license: MIT
