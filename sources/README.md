@@ -2,6 +2,19 @@
 
 These are primary-source entry points for follow-up research. Reading level for this bootstrap: **not read in this iteration**; earlier discussion identified these as candidates. Verify current versions, exact sections and applicability before upgrading claim status.
 
+## Reading notes for the 2026-12-05 roadmap review
+
+These are source-specific desk-review notes, not device tests. Entries absent from this table retain the reading level above.
+
+| ID | Version / URL | Reading level and relevant content | Limit |
+|---|---|---|---|
+| S-0001 | [UEFI 2.11, chapter 23](https://uefi.org/specs/UEFI/2.11/23_Firmware_Update_and_Reporting.html) | Read relevant FMP `GetImageInfo`, `CheckImage`, `SetImage` and ESRT descriptions. | Defines interfaces; does not show implementation or recovery coverage on a particular GPU or board. |
+| S-0003 | [Linux kernel driver interface](https://docs.kernel.org/process/stable-api-nonsense.html), online documentation checked 2026-12-05 | Read explanation of unstable in-kernel driver interfaces. | Does not evaluate any RELIVE driver profile. |
+| S-0005 | [Windows UEFI firmware update platform](https://learn.microsoft.com/en-us/windows-hardware/drivers/bringup/windows-uefi-firmware-update-platform), online documentation checked 2026-12-05 | Read overview and system requirements for capsule/ESRT delivery. | Platform guidance, not evidence that a specific device offers a safe pre-boot write path. |
+| S-0007 | [NVM Express Base 2.3](https://nvmexpress.org/wp-content/uploads/NVM-Express-Base-Specification-Revision-2.3-2025.08.01-Ratified.pdf), SMART/Health and firmware slot information excerpts | Read relevant specification excerpts for power cycles, power-on hours and firmware slot information. | NVMe counters cannot be generalized to GPUs; not a measurement of counter accuracy on a device. |
+| S-0008 | [LVFS introduction](https://lvfs.readthedocs.io/en/latest/intro.html), [offline firmware](https://lvfs.readthedocs.io/en/latest/offline.html), [security](https://lvfs.readthedocs.io/en/latest/security.html), online documentation checked 2026-12-05 | Read relevant sections on metadata, offline packages and device matching. | Existing implementation documentation; does not prove RELIVE adds value over fwupd. |
+| S-0009 | [NIST SP 800-193 final](https://csrc.nist.gov/pubs/sp/800/193/final), 2018 abstract | Read abstract on protection, detection and recovery. | Abstract-level reading only; normative design review remains outstanding. |
+
 | ID | Source | Relevant question |
 |---|---|---|
 | S-0001 | [UEFI 2.11 specification](https://uefi.org/specs/UEFI/2.11/) — FMP, capsules, boot services, network | Q-0001 |

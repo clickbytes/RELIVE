@@ -19,6 +19,8 @@ A self-built PC should not require its owner to identify a motherboard revision,
 - [Minimal architecture and protocol](docs/ARCHITECTURE.md)
 - [Security and failure model](docs/SECURITY.md)
 - [Roadmap and compatibility](VERSIONS.md)
+- [Conditional five-year roadmap (2027–2031)](docs/ROADMAP_2027_2031.md)
+- [Hypothetical paths and emulated alpha scenarios](docs/EMULATED_ALPHA_SCENARIOS.md)
 - [Open research questions](OPEN_QUESTIONS.md)
 - [Prior art and reading queue](sources/README.md)
 - [Research agent instructions](AGENTS.md)
