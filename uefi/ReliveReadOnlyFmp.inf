@@ -1,0 +1,22 @@
+[Defines]
+  INF_VERSION = 0x00010005
+  BASE_NAME = ReliveReadOnlyFmp
+  FILE_GUID = 45d8dd73-5dc3-4186-983a-61a931d2e789
+  MODULE_TYPE = UEFI_DRIVER
+  VERSION_STRING = 0.2.0
+  ENTRY_POINT = FmpFixtureEntry
+
+[Sources]
+  ReliveReadOnlyFmp.c
+
+[Packages]
+  MdePkg/MdePkg.dec
+
+[LibraryClasses]
+  UefiDriverEntryPoint
+  UefiBootServicesTableLib
+  BaseMemoryLib
+  StackCheckLib
+
+[Protocols]
+  gEfiFirmwareManagementProtocolGuid

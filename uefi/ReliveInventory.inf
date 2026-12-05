@@ -1,0 +1,28 @@
+[Defines]
+  INF_VERSION = 0x00010005
+  BASE_NAME = ReliveInventory
+  FILE_GUID = 204601c9-f28c-49dd-a31b-4db81780d3e1
+  MODULE_TYPE = UEFI_APPLICATION
+  VERSION_STRING = 0.2.0
+  ENTRY_POINT = UefiMain
+
+[Sources]
+  ReliveInventory.c
+
+[Packages]
+  MdePkg/MdePkg.dec
+
+[LibraryClasses]
+  UefiApplicationEntryPoint
+  UefiLib
+  UefiBootServicesTableLib
+  MemoryAllocationLib
+  BaseMemoryLib
+  StackCheckLib
+
+[Protocols]
+  gEfiPciIoProtocolGuid
+  gEfiFirmwareManagementProtocolGuid
+
+[Guids]
+  gEfiSystemResourceTableGuid

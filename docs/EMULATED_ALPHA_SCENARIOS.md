@@ -35,6 +35,8 @@ These paths can coexist. A public repository and a motherboard hub do not requir
 
 **Exit gate for 0.2:** complete A-01 through A-03 with recorded commands and logs. A-03 needs a fixture that actually exposes a readable update resource. If no such fixture is available, mark FMP/ESRT enumeration unverified and keep the gate open. Later cases test robustness and identity reporting. Record unsupported and unknown distinctly. A passing alpha 0.2 says nothing about write safety on a physical device.
 
+Current execution records are in [I-0002](../iterations/I-0002.md) and [EMULATED_ALPHA_RUNS.md](EMULATED_ALPHA_RUNS.md). A-01 through A-03 logs show PCI enumeration and a separate software FMP protocol fixture; no PCI-linked FMP/ESRT fixture or ordinary OS handoff was demonstrated, so the 0.2 exit gate remains open.
+
 ## Alpha 0.3: one emulated update target
 
 Start only after the read-only inventory is understood. Give the fixture an active image, an inactive candidate slot, protected selection metadata and an emulated recovery rule. Define which transitions survive a virtual reset. Use fictional packages with a real test signature and explicit target identity. Keep the test key isolated from any future production trust policy.
