@@ -209,6 +209,8 @@ Rows marked "earlier plan" use the node IDs of the plan merged in PR #7.
 | H3 | Done | P1 supported (PR #26) |
 | H4, H5 | Waiting for the owner's reboot | Stick ready; P3 to P7 preregistered |
 | E | Started 2026-12-06 | D-0005, Q-0007 |
+| E1 | Done | Profile format v1, validator and tests, twin and fictional profiles (PR #31) |
+| E2 | Done (SMBIOS through `rehearse_usb.sh`) | I-0005 T1: all three predictions supported. The general launcher moves to E3 |
 | L, I, W, H6 | Ready to start | |
 | C, V | Not started | |
 
