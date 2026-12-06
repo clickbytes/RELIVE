@@ -1,0 +1,13 @@
+started 2026-12-06T20:39:20Z workdir=$HOME/relive-tools/a33-windows-install max=43200s interval=60s
+iso /mnt/c/Temp/RELIVE-media/Windows/windows11-26h2-en-us.iso sha256=bd4307df32bc8af33b39ccecb1174aeb345386630f89a2b86c7a4e36b55ea650
+answer $HOME/relive-tools/a33-answer/answer.iso sha256=691c45eeb36192cfc9484bfe0cbd52b46527ad26f40695807fa7fcf496f871c4
+code /usr/share/OVMF/OVMF_CODE_4M.ms.fd sha256=1286f2a3217d09b374d05951355d7a561c8bacecd74845c8a1fbb71a48c0de8d vars template sha256=a9b2b13aba3d4629593913471af7545bd8eef1d414f33cab4c86fff7d5bc09b9
+QEMU emulator version 8.2.2 (Debian 1:8.2.2+ds-0ubuntu1.20)
+TPM emulator version 0.7.3, Copyright (c) 2014-2021 IBM Corp.
+observer rc=1 after 4829 s
+qemu rc=0 ended after 4829 s; output: qemu-system-x86_64: warning: TCG doesn't support requested feature: CPUID.01H:ECX.pcid [bit 17] qemu-system-x86_64: warning: TCG doesn't support requested feature: CPUID.01H:ECX.x2apic [bit 21] qemu-system-x86_64: warning: TCG doesn't support requested feature: CPUID.01H:ECX.tsc-deadline [bit 24] qemu-system-x86_64: warning: TCG doesn't support requested feature: CPUID.07H:EBX.hle [bit 4] qemu-system-x86_64: warning: TCG doesn't support requested feature: CPUID.07H:EBX.invpcid [bit 10] qemu-system-x86_64: warning: TCG doesn't support requested feature: CPUID.07H:EBX.rtm [bit 11] qemu-system-x86_64: warning: TCG doesn't support requested feature: CPUID.01H:ECX.pcid [bit 17] qemu-system-x86_64: warning: TCG doesn't support requested feature: CPUID.01H:ECX.x2apic [bit 21] qemu-system-x86_64: warning: TCG doesn't support requested feature: CPUID.01H:ECX.tsc-deadline [bit 24] qemu-system-x86_64: warning: TCG doesn't support requested feature: CPUID.07H:EBX.hle [bit 4] qemu-system-x86_64: warning: TCG doesn't support requested feature: CPUID.07H:EBX.invpcid [bit 10] qemu-system-x86_64: warning: TCG doesn't support requested feature: CPUID.07H:EBX.rtm [bit 11]
+ended 2026-12-06T21:59:49Z
+iso sha256 after=bd4307df32bc8af33b39ccecb1174aeb345386630f89a2b86c7a4e36b55ea650
+vars sha256=811a49737e55605d78f9e7dac588a50ecfbf2622528100e028fcda592e595e2f serial sha256=b2ec7c64583884b4d898d3c6edf1ecebdd05e59200ecd0b3e1bce3c295f1cd1a qmp sha256=db6a625ead28227be6f249fd03b8de074247870b30bb31e26442dff8bff8c69c
+windows.qcow2 bytes=393216 sha256=b2f474f60f047d409bad943263dfdde8ac65814e966907567d83e9822918aea2
+screenshots: 74 (hashes in captures-sha256.txt)

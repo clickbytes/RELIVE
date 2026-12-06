@@ -4,7 +4,7 @@ Updated 2026-12-06. Stage 0.2 (read-only) is still open, and no 0.3 update exper
 
 ## Next, in order
 
-- [ ] **W2** — the unattended Windows install A-33 is running in a detached runner (started 2026-12-06, at most 12 h, [D-0003](decisions/D-0003.md)). Apply the preregistered stop rules from the screenshots, then record the result. While it runs:
+- [ ] **W2** — A-33 stopped at Setup's product-key page (refuted, I-0002). Run A-36 with `ProductKey`/`WillShowUI` `Never` and still no key, in a detached runner (at most 12 h, [D-0003](decisions/D-0003.md)). If the page remains, the owner chooses between a key and evaluation media.
 - [ ] **H4, H5** — physical read-only run on the owner's PC under [D-0004](decisions/D-0004.md): one reboot through the one-time boot menu. The stick is written and verified, and P3 to P7 are preregistered in [I-0004](iterations/I-0004.md). No firmware writes, no setting or variable changes, no internal-disk writes. Then **H6**: compare the three views in I-0004.
 - [ ] **E4** — compare the twin with the physical views field by field ([I-0005](iterations/I-0005.md), [Q-0007](questions/Q-0007.md)). Extend the twin profile only from recorded observations, for example SMBIOS types 1 and 3.
 - [ ] **W3, W4** — repeat and record ordinary offline boot of the installed Windows, then a boot after the RELIVE inventory. Setup alone is an intermediate milestone, not the 0.2 exit criterion.
