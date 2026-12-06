@@ -1,0 +1,44 @@
+bd4307df32bc8af33b39ccecb1174aeb345386630f89a2b86c7a4e36b55ea650  /mnt/c/Temp/RELIVE-media/Windows/windows11-26h2-en-us.iso
+1286f2a3217d09b374d05951355d7a561c8bacecd74845c8a1fbb71a48c0de8d  /usr/share/OVMF/OVMF_CODE_4M.ms.fd
+a9b2b13aba3d4629593913471af7545bd8eef1d414f33cab4c86fff7d5bc09b9  /usr/share/OVMF/OVMF_VARS_4M.ms.fd
+qemu-system-x86_64: warning: TCG doesn't support requested feature: CPUID.01H:ECX.pcid [bit 17]
+qemu-system-x86_64: warning: TCG doesn't support requested feature: CPUID.01H:ECX.x2apic [bit 21]
+qemu-system-x86_64: warning: TCG doesn't support requested feature: CPUID.01H:ECX.tsc-deadline [bit 24]
+qemu-system-x86_64: warning: TCG doesn't support requested feature: CPUID.07H:EBX.hle [bit 4]
+qemu-system-x86_64: warning: TCG doesn't support requested feature: CPUID.07H:EBX.invpcid [bit 10]
+qemu-system-x86_64: warning: TCG doesn't support requested feature: CPUID.07H:EBX.rtm [bit 11]
+qemu-system-x86_64: warning: TCG doesn't support requested feature: CPUID.01H:ECX.pcid [bit 17]
+qemu-system-x86_64: warning: TCG doesn't support requested feature: CPUID.01H:ECX.x2apic [bit 21]
+qemu-system-x86_64: warning: TCG doesn't support requested feature: CPUID.01H:ECX.tsc-deadline [bit 24]
+qemu-system-x86_64: warning: TCG doesn't support requested feature: CPUID.07H:EBX.hle [bit 4]
+qemu-system-x86_64: warning: TCG doesn't support requested feature: CPUID.07H:EBX.invpcid [bit 10]
+qemu-system-x86_64: warning: TCG doesn't support requested feature: CPUID.07H:EBX.rtm [bit 11]
+qemu-system-x86_64: terminating on signal 15 from pid 11679 (timeout)
+40a3f2a33f648cdaeb77a89ee898697e44e045ad19d75c10b0dcae32a2a3eb6c  /home/ppotepa/relive-tools/a29-windows-cpu-haswell/vars.fd
+b2ec7c64583884b4d898d3c6edf1ecebdd05e59200ecd0b3e1bce3c295f1cd1a  /home/ppotepa/relive-tools/a29-windows-cpu-haswell/serial.log
+f051cb2202b18063d9dfb4ceb39fe75887da323e2d4c5c08a43f122f3d9f7ab1  /home/ppotepa/relive-tools/a29-windows-cpu-haswell/captures/qmp.jsonl
+15e7d086f38e02fb3b8af538b68d76619b0ecf56927333e1ba7510e79346fb03  /home/ppotepa/relive-tools/a29-windows-cpu-haswell/captures/screen-00.ppm
+33fbf5344b99a6057fbe1a41c3b573cabaf329f20081397db8cd60c2652c9427  /home/ppotepa/relive-tools/a29-windows-cpu-haswell/captures/screen-01.ppm
+33fbf5344b99a6057fbe1a41c3b573cabaf329f20081397db8cd60c2652c9427  /home/ppotepa/relive-tools/a29-windows-cpu-haswell/captures/screen-02.ppm
+85cefb8dd22ace0b18a317f1a8905aef3ac3da47a3ec85cc996b2d1fee8170db  /home/ppotepa/relive-tools/a29-windows-cpu-haswell/captures/screen-03.ppm
+bea9009df4fc836b4925c91e3a1a90ecdf5e952f59a116912df2735a3bde1932  /home/ppotepa/relive-tools/a29-windows-cpu-haswell/captures/screen-04.ppm
+d4e96a65fd4f8e97bc1d762fc90cf2593bc2efb53a3125a72502fdae0f09395c  /home/ppotepa/relive-tools/a29-windows-cpu-haswell/captures/screen-05.ppm
+6cad420ee4d1524135c0df2f7d9080c3a18ea1eea12fce48b1964f49c99de103  /home/ppotepa/relive-tools/a29-windows-cpu-haswell/captures/screen-06.ppm
+e3965eedef47a7da55c6a37b98a2947f2a24766a5c5c6a3425c722ff6d351f36  /home/ppotepa/relive-tools/a29-windows-cpu-haswell/captures/screen-07.ppm
+e3965eedef47a7da55c6a37b98a2947f2a24766a5c5c6a3425c722ff6d351f36  /home/ppotepa/relive-tools/a29-windows-cpu-haswell/captures/screen-08.ppm
+e3965eedef47a7da55c6a37b98a2947f2a24766a5c5c6a3425c722ff6d351f36  /home/ppotepa/relive-tools/a29-windows-cpu-haswell/captures/screen-09.ppm
+e3965eedef47a7da55c6a37b98a2947f2a24766a5c5c6a3425c722ff6d351f36  /home/ppotepa/relive-tools/a29-windows-cpu-haswell/captures/screen-10.ppm
+e3965eedef47a7da55c6a37b98a2947f2a24766a5c5c6a3425c722ff6d351f36  /home/ppotepa/relive-tools/a29-windows-cpu-haswell/captures/screen-11.ppm
+e3965eedef47a7da55c6a37b98a2947f2a24766a5c5c6a3425c722ff6d351f36  /home/ppotepa/relive-tools/a29-windows-cpu-haswell/captures/screen-12.ppm
+e3965eedef47a7da55c6a37b98a2947f2a24766a5c5c6a3425c722ff6d351f36  /home/ppotepa/relive-tools/a29-windows-cpu-haswell/captures/screen-13.ppm
+e3965eedef47a7da55c6a37b98a2947f2a24766a5c5c6a3425c722ff6d351f36  /home/ppotepa/relive-tools/a29-windows-cpu-haswell/captures/screen-14.ppm
+e3965eedef47a7da55c6a37b98a2947f2a24766a5c5c6a3425c722ff6d351f36  /home/ppotepa/relive-tools/a29-windows-cpu-haswell/captures/screen-15.ppm
+e3965eedef47a7da55c6a37b98a2947f2a24766a5c5c6a3425c722ff6d351f36  /home/ppotepa/relive-tools/a29-windows-cpu-haswell/captures/screen-16.ppm
+e3965eedef47a7da55c6a37b98a2947f2a24766a5c5c6a3425c722ff6d351f36  /home/ppotepa/relive-tools/a29-windows-cpu-haswell/captures/screen-17.ppm
+e3965eedef47a7da55c6a37b98a2947f2a24766a5c5c6a3425c722ff6d351f36  /home/ppotepa/relive-tools/a29-windows-cpu-haswell/captures/screen-18.ppm
+e3965eedef47a7da55c6a37b98a2947f2a24766a5c5c6a3425c722ff6d351f36  /home/ppotepa/relive-tools/a29-windows-cpu-haswell/captures/screen-19.ppm
+e3965eedef47a7da55c6a37b98a2947f2a24766a5c5c6a3425c722ff6d351f36  /home/ppotepa/relive-tools/a29-windows-cpu-haswell/captures/screen-20.ppm
+QEMU timeout/exit status: 124
+cat: /home/ppotepa/relive-tools/a29-windows-cpu-haswell/swtpm.pid: No such file or directory
+
+[exited with code 0]
