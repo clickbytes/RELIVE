@@ -6,6 +6,11 @@ Newest first. All entries belong to the unreleased 0.1.0 research draft; nothing
 
 ### 2026-12-06
 
+- **N2.b, native baselines (A-39 to A-42)**:
+  - Debian boots to its login prompt within 15 s under WHPX, two of two (A-39, A-40), against about 45 s under TCG. It also does so after the RELIVE inventory runs first (A-41). The base disk is unchanged in all three.
+  - QEMU 11.1 reports SMBIOS 2.8 in a 2.1 entry point and `pc-q35-11.1`.
+  - A-42 (Windows Setup screen) ended in the UEFI shell, because the DVD boot timed out. This fits the named risk that the single `ret` missed the "press any key" prompt, and the run is inconclusive. A-43 changes only the key time (2 s).
+
 - **N2, native answer media; S-0017**:
   - `scripts/iso9660.py` is a standard-library ISO 9660 + Joliet writer and reader. `scripts/make_answer_media.py` replaces `make_answer_media.sh` and `xorriso`, with the same template, password rule and volume label. Windows itself mounted a test image: label `RELIVE_ANSWER`, file system CDFS, content intact.
   - `--skip-hardware-check` adds two `RunSynchronous` commands in `windowsPE` that set `BypassTPMCheck` and `BypassSecureBootCheck`. This is for the native lab, which has no TPM and cannot run the Secure Boot firmware (D-0006 item 6).

@@ -1,0 +1,34 @@
+run=a41-debian-after-inventory host=windows accel=whpx duration=300s interval=15s machine=q35 mem=2048 cpu=default disk_if=virtio disk_bootindex=1
+lab volume RELIVE-LAB at I:/; workdir runs/a41-debian-after-inventory
+base disk images/a19-debian/debian.qcow2 sha256=6c7496a21468ed9f02554f06c7534e49942ef55072b0a0a57ebe4d3b6e6412d0 (opened only as the overlay's backing file)
+vars source images/a19-debian/vars.fd sha256=337d5b6ba955c1e1ef76a7190e92873d0aa31378ed27afc1ff2c180ce6d36660
+firmware code media/firmware/ubuntu-ovmf-2024.02-2ubuntu0.10/OVMF_CODE_4M.fd sha256=ad23261d43116abc3747d59a7837fbf578c9586a8993f4eeba064cd07eccb083
+qemu QEMU emulator version 11.1.0 (v11.1.0-12130-ge470268ff4)
+command: -accel whpx -machine q35 -m 2048 -display none -monitor none -net none -qmp tcp:127.0.0.1:64363,server=on,wait=off -serial file:I:/runs/a41-debian-after-inventory/serial.log -drive if=pflash,format=raw,readonly=on,file=I:/media/firmware/ubuntu-ovmf-2024.02-2ubuntu0.10/OVMF_CODE_4M.fd -drive if=pflash,format=raw,file=I:/runs/a41-debian-after-inventory/vars.fd -drive if=none,id=osdisk,format=qcow2,file=I:/runs/a41-debian-after-inventory/overlay.qcow2 -device virtio-blk-pci,drive=osdisk,bootindex=1 -drive if=none,id=l2,format=raw,readonly=on,file=I:/media/l2/l2-disk.img -device virtio-blk-pci,drive=l2,bootindex=0
+started 2026-12-06T23:39:14Z
+observer rc=0; qemu rc=0 after 301 s (wall clock); quit over QMP=True; qemu output: qemu-system-x86_64.exe: -accel whpx: warning: WHPX: Failed to get performance monitoring features, hr=80370300 qemu-system-x86_64.exe: warning: host doesn't support requested feature: CPUID[eax=80000001h].ECX.svm [bit 2]
+base disk sha256 after=6c7496a21468ed9f02554f06c7534e49942ef55072b0a0a57ebe4d3b6e6412d0 unchanged
+vars after sha256=59a1f4239740facebfbd8cc4254458f59ae90a043a3ce3a8b3de0109f8e0522e
+serial sha256=495b5a665f21602bb9dd04549bff17b979b8b9f20c465744d336cf8f42b51146 qmp log sha256=776aa5877e522cab004112a6a5a9948cf21eb8cd876dca9e67b2b744af1bd4b5
+--- screenshots (sample, PPM sha256, wall-clock file time); a PNG copy is written next to each
+screen-00 33fbf5344b99a6057fbe1a41c3b573cabaf329f20081397db8cd60c2652c9427 23:39:14Z
+screen-01 7cf4ccfc20977c723887f63680ff9ff4ec775cb955e4b5cad12036db5a6b8b89 23:39:29Z
+screen-02 7cf4ccfc20977c723887f63680ff9ff4ec775cb955e4b5cad12036db5a6b8b89 23:39:44Z
+screen-03 920120c46c8818789c75bb553106a0c910a7e3f173d8fb5729a5da0625f2ccde 23:39:59Z
+screen-04 920120c46c8818789c75bb553106a0c910a7e3f173d8fb5729a5da0625f2ccde 23:40:14Z
+screen-05 7cf4ccfc20977c723887f63680ff9ff4ec775cb955e4b5cad12036db5a6b8b89 23:40:29Z
+screen-06 7cf4ccfc20977c723887f63680ff9ff4ec775cb955e4b5cad12036db5a6b8b89 23:40:44Z
+screen-07 7cf4ccfc20977c723887f63680ff9ff4ec775cb955e4b5cad12036db5a6b8b89 23:40:59Z
+screen-08 920120c46c8818789c75bb553106a0c910a7e3f173d8fb5729a5da0625f2ccde 23:41:14Z
+screen-09 920120c46c8818789c75bb553106a0c910a7e3f173d8fb5729a5da0625f2ccde 23:41:29Z
+screen-10 7cf4ccfc20977c723887f63680ff9ff4ec775cb955e4b5cad12036db5a6b8b89 23:41:44Z
+screen-11 7cf4ccfc20977c723887f63680ff9ff4ec775cb955e4b5cad12036db5a6b8b89 23:41:59Z
+screen-12 920120c46c8818789c75bb553106a0c910a7e3f173d8fb5729a5da0625f2ccde 23:42:14Z
+screen-13 920120c46c8818789c75bb553106a0c910a7e3f173d8fb5729a5da0625f2ccde 23:42:29Z
+screen-14 7cf4ccfc20977c723887f63680ff9ff4ec775cb955e4b5cad12036db5a6b8b89 23:42:44Z
+screen-15 7cf4ccfc20977c723887f63680ff9ff4ec775cb955e4b5cad12036db5a6b8b89 23:42:59Z
+screen-16 920120c46c8818789c75bb553106a0c910a7e3f173d8fb5729a5da0625f2ccde 23:43:14Z
+screen-17 920120c46c8818789c75bb553106a0c910a7e3f173d8fb5729a5da0625f2ccde 23:43:29Z
+screen-18 7cf4ccfc20977c723887f63680ff9ff4ec775cb955e4b5cad12036db5a6b8b89 23:43:44Z
+screen-19 7cf4ccfc20977c723887f63680ff9ff4ec775cb955e4b5cad12036db5a6b8b89 23:43:59Z
+screen-20 920120c46c8818789c75bb553106a0c910a7e3f173d8fb5729a5da0625f2ccde 23:44:14Z
