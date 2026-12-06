@@ -4,7 +4,8 @@ The active sequence and decision graph are in [RESEARCH_PLAN](docs/RESEARCH_PLAN
 
 - [x] **B — QMP observation harness** records VM status/events and screenshots on schedule without repeated blind key input.
 - [x] **C — A-24** used fresh OVMF vars and swtpm state, Windows ISO read-only, no network or installation disk, with 180 seconds of QMP/screenshots and no key input. See [I-0002](iterations/I-0002.md).
-- [ ] **A-25 — Run the preregistered one-key test** after the visible Windows optical prompt. Change no other boot condition; success is a readable Setup screen. If it fails, document the remaining EFI start blocker and keep 0.2 open.
+- [x] **A-25 — Run the preregistered one-key test** (done: falsified, no Setup in 180 s; boot advanced to a spinner, then black; see [I-0002](iterations/I-0002.md)). Original item: after the visible Windows optical prompt. Change no other boot condition; success is a readable Setup screen. If it fails, document the remaining EFI start blocker and keep 0.2 open.
+- [ ] **A-26 — same as A-25 but 900 s observation window** (preregistered; not run). Falsified result requires a different single factor next.
 - [ ] Repeat and record ordinary offline boot of installed Windows. Setup alone is an intermediate milestone, not the 0.2 exit criterion.
 - [ ] Complete A-04 only if a controlled revision-only device fixture becomes available; otherwise keep it explicitly unrun.
 - [ ] Review the observed Debian and Windows boot paths and platform FMP/ESRT identity against primary specifications and model-specific OEM documentation.
