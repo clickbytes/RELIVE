@@ -1,90 +1,118 @@
 # Team process and work graph
 
-**Status:** proposed process layer, written 2026-12-06 against `main` at `24638d7`. It adds roles, branching, review and progress rules around the existing research sequence. It does not replace [RESEARCH_PLAN](RESEARCH_PLAN.md), change [D-0002](../decisions/D-0002.md), or alter any claim, gate or version in [VERSIONS](../VERSIONS.md). Where this file and `RESEARCH_PLAN.md` disagree about research content, `RESEARCH_PLAN.md` wins.
+**Status:** process layer and current work plan. The plan (sections 1, 2, 6 and 7) was updated 2026-12-06 against `main` at `ab21cfd`, after A-29 and A-30. The process rules (sections 3 to 5) are unchanged since PR #7. This file does not replace [RESEARCH_PLAN](RESEARCH_PLAN.md), change [D-0002](../decisions/D-0002.md), or alter any claim, gate or version in [VERSIONS](../VERSIONS.md). Where this file and `RESEARCH_PLAN.md` disagree about research content, `RESEARCH_PLAN.md` wins.
 
 ## 1. Work graph (depth at most four)
 
-Levels: root, track, task, subtask. The graph draws tracks and tasks; subtasks are in section 2. `==>` is a hard gate, `-.->` is a soft dependency. IDs are used in branch names, commit scopes and PR titles.
+Goal of this plan: close 0.2 on evidence, then open the virtual BIOS-first 0.3. The 0.2 exit criterion in VERSIONS.md: ordinary offline boot of installed Debian and Windows, plus a review of platform identity, FMP/ESRT, supported-update and recovery evidence.
+
+Levels: root, track, task, subtask. The graph draws tracks and tasks; subtasks are in section 2. `==>` is a hard gate, `-.->` is a soft dependency. Node IDs are used in branch names, commit scopes and PR titles. Experiment run IDs (A-31 onward) are assigned at preregistration, not in advance. Node IDs of the earlier plan (G1 to G6, P1 to P3) survive only in the ledger history.
 
 ```mermaid
 flowchart TD
-  R([RELIVE: close 0.2, then virtual BIOS-first 0.3])
+  R([Close 0.2 on evidence, then open virtual BIOS-first 0.3])
 
-  R --> G[G Gate 0.2]
-  R --> P[P Process and records]
-  R --> S[S Source reading]
+  R --> D[D Owner decisions]
+  R --> L[L Debian path]
+  R --> W[W Windows path]
+  R --> I[I Platform identity and update evidence]
+  R --> C[C Gate review]
   R --> V[V Virtual BIOS-first 0.3]
-  R --> H[H Physical read-only, owner decision]
+  R --> H[H Physical read-only, deferred]
 
-  G --> G1[G1 A-25 one timed keypress]
-  G --> G2[G2 Windows install and ordinary boot]
-  G --> G3[G3 Debian and Windows repeat boots]
-  G --> G4[G4 Platform identity review]
-  G --> G5[G5 A-04 only if fixture exists]
-  G --> G6[G6 Gate review and close]
+  D --> D1[D1 D-0003 item 1: environment]
+  D --> D2[D2 D-0003 item 2: Windows media]
+  D --> D3[D3 D-0003 item 3: evidence per OS]
 
-  P --> P1[P1 Sync and safeguard]
-  P --> P2[P2 Review and merge routine]
-  P --> P3[P3 Progress ledger]
+  L --> L1[L1 Debian ordinary boot, two repeats]
+  L --> L2[L2 Debian boot after RELIVE inventory]
 
-  S --> S1[S1 UEFI FMP, ESRT, capsules]
-  S --> S2[S2 PI and recovery specs]
-  S --> S3[S3 OEM update and recovery docs]
+  W --> W1[W1 Answer file and its sources]
+  W --> W2[W2 Unattended install run]
+  W --> W3[W3 Windows ordinary boot, two repeats]
+  W --> W4[W4 Windows boot after RELIVE inventory]
 
-  V --> V1[V1 Preregister I-0003]
-  V --> V2[V2 Virtual platform update target]
-  V --> V3[V3 B-01 to B-06, B-02a, no-POST]
-  V --> V4[V4 Repeat from identical snapshots]
+  I --> I1[I1 Read UEFI and SMBIOS specifications]
+  I --> I2[I2 Inventory reads SMBIOS, read-only]
+  I --> I3[I3 Fictional board-version variation]
+  I --> I4[I4 Identity, update and recovery review]
 
-  H --> H1[H1 Read-only protocol]
-  H --> H2[H2 Owner approval]
+  C --> C1[C1 Checklist against VERSIONS 0.2]
+  C --> C2[C2 Close 0.2 or list gaps]
 
-  P1 ==> P2
-  P2 ==> G1
-  G1 ==> G2
-  G2 ==> G3
-  G3 ==> G6
-  G4 ==> G6
-  G5 -.-> G6
-  S1 -.-> G4
-  S3 -.-> G4
-  G6 ==> V1
-  S2 ==> V1
+  V --> V1[V1 Read PI, capsule and recovery sections]
+  V --> V2[V2 Preregister I-0003]
+  V --> V3[V3 Virtual platform update target and faults]
+
+  H --> H1[H1 Owner decision first]
+
+  D1 ==> W1
+  D2 ==> W1
+  W1 ==> W2
+  W2 ==> W3
+  W3 ==> W4
+  D3 -.-> L2
+  D3 -.-> W4
+  L1 ==> L2
+  I1 ==> I2
+  I2 ==> I3
+  I1 ==> I4
+  I3 -.-> I4
+  L2 ==> C1
+  W4 ==> C1
+  I4 ==> C1
+  C1 ==> C2
+  C2 ==> V2
   V1 ==> V2
   V2 ==> V3
-  V3 ==> V4
-  S1 ==> H1
-  H1 ==> H2
 ```
 
-Critical path: P1 → P2 → G1 → G2 → G3 → G6 → V1 → V2 → V3 → V4. If G1 is falsified, the existing graph's decision node applies: one testable cause remains (new preregistration) or none remains (record the blocker, keep 0.2 open). G5 is optional by the existing plan and stays explicitly unrun unless a revision-only device fixture is found. Track H is deferred and runs only after an explicit owner decision; no physical firmware writes under any track.
+Only D1 and D2 block work. Everything in tracks L and I can start now. Critical path: D1, D2 → W1 → W2 → W3 → W4 → C1 → C2 → V2 → V3. W2 is the longest step in wall-clock time. Track H stays deferred; no physical firmware writes under any track.
+
+### Order of work (single thread)
+
+One step at a time, each with a preregistration PR before any run and a result PR after it.
+
+1. **L1**: Debian ordinary boot, two repeats. Needs no decision.
+2. **I1**: specification reading and source records.
+3. **I2, I3**: SMBIOS reading in the inventory app, then the board-version variation run.
+4. **L2**: Debian boot after RELIVE inventory. It runs whatever D3 says; D3 only decides whether it is required for closing the gate.
+5. **W1**: answer file and its sources. Starts once D1 and D2 are answered.
+6. **W2**: the long unattended install run, in a detached runner. Write I4 while it runs.
+7. **W3, W4**: Windows boots.
+8. **C1, C2**: gate review, then close 0.2 or list the remaining gaps.
+9. **V1 to V3**: virtual BIOS-first 0.3.
 
 ## 2. Subtasks (level 4)
 
-| ID | Subtask | Done when |
-|---|---|---|
-| P1.a | Preserve unmerged local work on `backup/local-uncommitted-2026-12-06`; fast-forward local `main` to `origin/main` | Done 2026-12-06: backup commit `81e73d8`, `main` at `24638d7` |
-| P1.b | Compare backup against `main`; port only what `main` lacks | Written list of ported and dropped items |
-| P2.a | Adopt the review checklist in section 4 as the PR template | Template merged |
-| P3.a | Keep the ledger in section 6 current after each merged PR | Ledger matches `git log` |
-| G1.a | Run A-25 exactly as preregistered on `research/a25-windows-prompt`; no condition changes | Raw QMP, serial and screenshots, hashes, outcome recorded either way |
-| G1.b | If falsified, apply the decision node: one new one-factor preregistration, or record the blocker | New preregistration or blocker note |
-| G2.a | If Setup is reached, install Windows to a new VM disk (images outside Git, hashes recorded) | Installed guest exists |
-| G2.b | Ordinary offline boot of the installed guest | Observed, logged |
-| G3.a | Repeat Debian and Windows normal boots | At least two matching runs each |
-| G4.a | Review platform identity, FMP/ESRT and recovery evidence against primary sources | Reviewed note with source records |
-| G5.a | Revision-only fixture search | Fixture found, or A-04 stays recorded as unrun |
-| G6.a | Compare the evidence with the 0.2 exit criteria in VERSIONS.md | Reviewer checklist |
-| G6.b | Close 0.2 only on evidence; merge; tag only if the owner asks | Record updated |
-| S1.a | Read UEFI sections on FMP, ESRT and capsule update; write source records (URL, version, sections, reading level, limits) | Records in `sources/` |
-| S2.a | Read PI and recovery-related specifications the same way | Records in `sources/` |
-| S3.a | Read documented OEM update and recovery paths | Records in `sources/` |
-| V1.a | Preregister I-0003 for Q-0002 and Q-0006: prediction, falsifier, success criterion, commands, hashes | Committed before any run |
-| V2.a | Build a virtual platform update target with independent recovery | Builds, hashes recorded |
-| V3.a | One failure point per run (B-01 to B-06, B-02a, no-POST) | One log per case |
-| V4.a | Repeat all cases from the same snapshot | Results repeat or failures recorded |
-| H1.a | Write a read-only protocol with identifier redaction | Reviewed |
-| H2.a | Owner decision recorded | Decision file |
+Size is a planning estimate, not a measurement: **S** fits in part of a session, **M** takes about one session, **L** is a long unattended run.
+
+| ID | Subtask | Role | Size | Done when |
+|---|---|---|---|---|
+| D1.a | Choose the environment for the Windows install (D-0003 item 1; recommendation: TCG in the existing WSL environment) | Owner | – | D-0003 item 1 answered |
+| D2.a | Choose the Windows media (D-0003 item 2; recommendation: the current ISO as a disposable, unactivated test VM) | Owner | – | D-0003 item 2 answered |
+| D3.a | Confirm the evidence per OS (D-0003 item 3: two ordinary boots plus one boot after RELIVE inventory) | Owner | – | D-0003 item 3 answered |
+| L1.a | Check that the A-19 disk still has its recorded SHA-256 `6c7496a2…12d0`. Never boot the original; boot a fresh qcow2 overlay over it each time | Developer | S | Hash recorded, overlay created |
+| L1.b | Preregister and run two ordinary offline boots, with the A-19 command, fresh overlays and fresh firmware variables | Researcher | S | Two login prompts captured, or the failure recorded |
+| L2.a | Put `ReliveInventory.efi` on a separate FAT disk with boot order inventory, then the installed OS. Preregister, then run | Developer (UEFI), Researcher | S | Inventory output and the Debian login prompt in one serial and screen record |
+| W1.a | Read Microsoft's unattended Windows Setup reference for local offline accounts, edition and disk selection, and the locations where Setup searches for an answer file. Write a source record with the reading level | Researcher | M | Source record in `sources/` |
+| W1.b | Draft the answer file. The account is fictional and its password is generated at run time and kept outside Git; the repo gets a template with a placeholder. Only the new VM disk is targeted; no network | Developer, Reviewer | S | Template merged after review |
+| W2.a | Preregister the install run: the A-29 configuration plus a new 64 GiB qcow2 and the answer-file media; a detached runner (tmux or a systemd user unit) so the run does not depend on the agent session; a screenshot every 60 s; an upper bound of 12 h | Researcher | S | Preregistration merged before the run |
+| W2.b | Run it. Record the duration, the outcome and the hashes of the disk and the variables; keep the disk image outside Git | Researcher | L | Result recorded either way |
+| W3.a | Two ordinary offline boots of the installed guest, from fresh overlays | Researcher | S | Two desktop or login screens captured, or the failure recorded |
+| W4.a | Boot after RELIVE inventory, as in L2 | Developer (UEFI), Researcher | S | Inventory output and the Windows login in one record |
+| I1.a | UEFI specification: FMP, ESRT and capsule update. Source records with version, sections and reading level | Researcher | M | Records in `sources/` |
+| I1.b | SMBIOS reference specification: the platform-identity fields of Types 0, 1 and 2 | Researcher | S | Record in `sources/` |
+| I2.a | Extend `ReliveInventory` to print the SMBIOS Type 0, 1 and 2 strings, read-only and with bounded string handling. Record the build hash | Developer (UEFI), Reviewer | M | Builds; the reviewer confirms there are no writes |
+| I3.a | Preregister a new case linked to A-04: two boots that differ only in a fictional QEMU SMBIOS Type 2 version string. A-04 as written stays unrun | Researcher | S | Preregistration merged |
+| I3.b | Run it and record the result | Researcher | S | Result recorded either way |
+| I4.a | Write a review in I-0002 of what the OVMF/QEMU platform exposes for identity (SMBIOS, ESRT, FMP), for supported platform update and for recovery, with links to the evidence and the unknowns stated | Researcher, Reviewer | M | Review merged |
+| C1.a | Reviewer checklist against the VERSIONS 0.2 exit criterion, item by item, with links | Reviewer | S | Checklist in the gate PR |
+| C2.a | If the criterion is met: update VERSIONS, README, TODO and CHANGELOG; tag only if the owner asks. If not: list the gaps and stop | Researcher | S | Records agree |
+| V1.a | Read the PI and the capsule and recovery sections; write source records | Researcher | M | Records in `sources/` |
+| V2.a | Preregister I-0003 for Q-0002 and Q-0006 | Researcher | S | Merged before any 0.3 run |
+| V3.a | Virtual platform update target; B-01 to B-06, B-02a and no-POST, repeated from identical snapshots; disposable VM images only | Developer (UEFI), Researcher | L | Each case recorded |
+| H1.a | No work until the owner decides | Owner | – | Decision file |
 
 A link without a recorded reading level does not count as read.
 
@@ -126,17 +154,25 @@ The repository already works as topic branch → pull request → merge into `ma
 
 ## 6. Progress ledger
 
+Rows marked "earlier plan" use the node IDs of the plan merged in PR #7.
+
 | Node | State | Evidence |
 |---|---|---|
-| P1.a | Done | Backup branch `backup/local-uncommitted-2026-12-06` at `81e73d8`; `main` fast-forwarded to `24638d7`. Checks on `main`: 22/22 model tests; 129 local links, 0 missing |
-| P1.b | Done | Backup `backup/local-uncommitted-2026-12-06` compared with `main` by file list (2026-12-06). Only in backup: older `docs/PLAN.md` (superseded by this file), nine root `*.pem` copies of public OVMF Secure Boot certificates (not needed; they stay only in the backup branch) and `iterations/logs/A-19-preseed.cfg` (not ported: it contains a root password hash and `main` does not reference it). Nothing was ported. |
-| G1 | Setup screen reached (2 of 2 with `-cpu Haswell`) | A-25 (one key), A-26 (900 s), A-28 (virtio-vga) falsified; A-27 register probe supported (guest executes in ring 0 while the screen is black); A-27 first launch aborted by a harness fault, no observation. Details and limits in I-0002. A-29 (`-cpu Haswell`) supported: Windows 11 Setup screen readable (one run). Repeated in A-30. Next: G2, see below. |
-| G2 | Blocked by environment, owner decision needed | Setup screen reached (A-29, A-30); installing and booting Windows needs acceleration this WSL lacks (no vmx/svm, no kvm modules). Options in I-0002; see TODO. |
-| G3 to G6, V, H | Not started | |
-| P2, P3 | Done / maintained | PR #7 introduced this file; ledger updated with each result PR. |
+| P1.a (earlier plan) | Done | Backup branch `backup/local-uncommitted-2026-12-06` at `81e73d8`; `main` fast-forwarded to `24638d7`. Checks on `main`: 22/22 model tests; 129 local links, 0 missing |
+| P1.b (earlier plan) | Done | Backup `backup/local-uncommitted-2026-12-06` compared with `main` by file list (2026-12-06). Only in backup: older `docs/PLAN.md` (superseded by this file), nine root `*.pem` copies of public OVMF Secure Boot certificates (not needed; they stay only in the backup branch) and `iterations/logs/A-19-preseed.cfg` (not ported: it contains a root password hash and `main` does not reference it). Nothing was ported. |
+| G1 (earlier plan) | Done: Setup screen reached | A-25 (one key), A-26 (900 s) and A-28 (virtio-vga) falsified. A-27, a register probe, was supported: the guest executes in ring 0 while the screen is black. The first A-27 launch was aborted by a harness fault, with no observation. A-29 (`-cpu Haswell`) and A-30 (its repeat) were supported: the Windows 11 Setup screen is readable in two of two runs. Details and limits in I-0002. |
+| G2 (earlier plan) | Became tracks D and W of this plan | A TCG install is possible in principle but its duration is unmeasured, and this WSL has no hardware acceleration (I-0002 environment note). The route is proposed in [D-0003](../decisions/D-0003.md). |
+| P2, P3 (earlier plan) | Done / maintained | PR #7 introduced this file; ledger updated with each result PR. |
+| D1 to D3 | Waiting for the owner | D-0003 proposed |
+| L, I | Ready to start | No decision needed |
+| W | Blocked by D1 and D2 | |
+| C, V | Not started | |
+| H | Deferred | Owner decision required |
 
-## 7. Open points for the owner
+## 7. Decisions needed from the owner
 
-1. The earlier proposal to split the 0.2 gate and defer Windows is withdrawn here: `main` already fixes the criterion as ordinary offline boot of installed Windows, and changing it needs an explicit decision. It is stated only as an option if G1 is falsified again.
-2. Confirm that the existing worktrees and the unmerged `research/a25-windows-prompt` branch are meant to be continued in this session.
-3. Physical read-only runs (track H) stay deferred until you decide otherwise.
+1. **D-0003 item 1, environment for the Windows install.** Recommendation: TCG in the existing WSL environment. It is comparable with A-20 to A-30 and meets the TPM and Secure Boot requirements without bypasses. The fallback is host QEMU with WHPX, which has no TPM device in this build. Hyper-V Generation 2 would mean leaving OVMF/QEMU.
+2. **D-0003 item 2, Windows media.** Recommendation: the current ISO, as a disposable, unactivated test VM. The owner judges the licensing; the agent does not.
+3. **D-0003 item 3, evidence per OS.** Recommendation: two ordinary boots plus one boot after RELIVE inventory, for both Debian and Windows.
+4. **Track H, physical read-only runs.** Deferred until the owner decides otherwise.
+5. **Existing worktrees** `RELIVE-work` and `RELIVE-replay` from earlier sessions: still untouched. Both of their branches are merged into `main`. `RELIVE-work` holds one untracked file that is not in `main`, `iterations/logs/A-25-preview.png`, which would have to be kept or reviewed before any removal. Nothing is removed without the owner's word.
