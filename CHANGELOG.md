@@ -6,6 +6,12 @@ Newest first. All entries belong to the unreleased 0.1.0 research draft; nothing
 
 ### 2026-12-06
 
+- **W2, A-33 result and A-36 preregistration**: the unattended install reached Windows Setup's product-key page 2 minutes in and waited there. The stall rule applied after 60 minutes; WinPE ignored the ACPI power button, so QMP `quit` was used. Nothing was written to the disk. The answer file was found, since the language page was skipped.
+  - Refuted; the cause is the answer file, so it does not count towards the D-0003 reversal.
+  - S-0014 second reading: the full Microsoft pages for `ProductKey`, `Key`, `WillShowUI` and `EI.cfg`. The template now asks Setup to keep the product-key page hidden, still with no key.
+  - A-36 is preregistered.
+  - Measurement note: the observer's monotonic clock in WSL ran about 8% slow against the wall clock over this run.
+
 - **L2, A-37 and A-38** (#44): a separate read-only FAT disk boots first (`bootindex`). Its UEFI Shell runs inventory 0.3.0 to the console and then starts the installed `\EFI\debian\grubx64.efi`. In both runs the full inventory block is in the serial log and the login prompt appears at about 45 s, as without the inventory; the base disk is unchanged. The design follows from EDK II's BDS, which ends `BootOrder` processing in its menu when a `Boot####` returns `EFI_SUCCESS`. VM observation.
 
 - **I3, A-34 and A-35**: two RELIVE OVMF machines differing only in the fictional SMBIOS type 2 board version (1.0 and 1.1). Inventory 0.3.0 and Linux report the version exactly; the other 48 compared lines are identical; SMBIOS types 1 and 3 and the BIOS release pass through QEMU options. All three predictions supported. VM observation.

@@ -1,0 +1,2 @@
+operator stop: system_powerdown sent 2026-12-06T21:43:00Z (stall rule, I-0002 A-33)
+operator stop: no exit 15 min after system_powerdown, screen unchanged; QMP quit sent 2026-12-06T21:59:40Z
