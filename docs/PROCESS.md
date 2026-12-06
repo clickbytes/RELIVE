@@ -18,7 +18,7 @@ flowchart TD
   R --> I[I Platform identity and update evidence]
   R --> C[C Gate review]
   R --> V[V Virtual BIOS-first 0.3]
-  R --> H[H Physical read-only, deferred]
+  R --> H[H Physical read-only on the owner's PC]
 
   D --> D1[D1 D-0003 item 1: environment]
   D --> D2[D2 D-0003 item 2: Windows media]
@@ -44,7 +44,12 @@ flowchart TD
   V --> V2[V2 Preregister I-0003]
   V --> V3[V3 Virtual platform update target and faults]
 
-  H --> H1[H1 Owner decision first]
+  H --> H1[H1 D-0004 physical read-only scope]
+  H --> H2[H2 Prepare the USB stick]
+  H --> H3[H3 Windows-side read-only snapshot]
+  H --> H4[H4 USB shell, RELIVE inventory, then Windows]
+  H --> H5[H5 Debian netinst shell collection]
+  H --> H6[H6 Compare the views in I-0004]
 
   D1 ==> W1
   D2 ==> W1
@@ -65,23 +70,31 @@ flowchart TD
   C2 ==> V2
   V1 ==> V2
   V2 ==> V3
+  H1 ==> H2
+  H2 ==> H4
+  H2 ==> H5
+  H3 -.-> H6
+  H4 ==> H6
+  H5 ==> H6
+  H6 -.-> I4
 ```
 
-Only D1 and D2 block work. Everything in tracks L and I can start now. Critical path: D1, D2 → W1 → W2 → W3 → W4 → C1 → C2 → V2 → V3. W2 is the longest step in wall-clock time. Track H stays deferred; no physical firmware writes under any track.
+D1 to D3 were answered on 2026-12-06 (D-0003 accepted) and H1 is decided (D-0004), so nothing is blocked on a decision now. Critical path for the gate: W1 → W2 → W3 → W4 → C1 → C2 → V2 → V3. W2 is the longest step in wall-clock time. Track H is separate evidence for Q-0001 and Q-0006 and does not count towards the 0.2 gate. It stays read-only under D-0004: no firmware writes, no firmware-setting or variable changes, no writes to internal disks.
 
 ### Order of work (single thread)
 
 One step at a time, each with a preregistration PR before any run and a result PR after it.
 
-1. **L1**: Debian ordinary boot, two repeats. Needs no decision.
-2. **I1**: specification reading and source records.
-3. **I2, I3**: SMBIOS reading in the inventory app, then the board-version variation run.
-4. **L2**: Debian boot after RELIVE inventory. It runs whatever D3 says; D3 only decides whether it is required for closing the gate.
-5. **W1**: answer file and its sources. Starts once D1 and D2 are answered.
-6. **W2**: the long unattended install run, in a detached runner. Write I4 while it runs.
+1. **H3**: Windows-side read-only snapshot. Needs no reboot.
+2. **H2**: prepare the USB stick (backup, erase, partition, UEFI Shell build, collection script). Erasing needs one administrator confirmation from the owner.
+3. **L1**: Debian ordinary boot in the VM, two repeats.
+4. **W1**: answer file and its sources.
+5. **W2**: the long unattended install run, in a detached runner. Do I1, I2, I3 and L2 while it runs.
+6. **H4, H5**: physical runs, whenever the owner can reboot. They are independent of the VM work.
 7. **W3, W4**: Windows boots.
-8. **C1, C2**: gate review, then close 0.2 or list the remaining gaps.
-9. **V1 to V3**: virtual BIOS-first 0.3.
+8. **I4, H6**: identity, update and recovery review, now with the physical view.
+9. **C1, C2**: gate review, then close 0.2 or list the remaining gaps.
+10. **V1 to V3**: virtual BIOS-first 0.3.
 
 ## 2. Subtasks (level 4)
 
@@ -112,7 +125,13 @@ Size is a planning estimate, not a measurement: **S** fits in part of a session,
 | V1.a | Read the PI and the capsule and recovery sections; write source records | Researcher | M | Records in `sources/` |
 | V2.a | Preregister I-0003 for Q-0002 and Q-0006 | Researcher | S | Merged before any 0.3 run |
 | V3.a | Virtual platform update target; B-01 to B-06, B-02a and no-POST, repeated from identical snapshots; disposable VM images only | Developer (UEFI), Researcher | L | Each case recorded |
-| H1.a | No work until the owner decides | Owner | – | Decision file |
+| H1.a | Scope of physical read-only work recorded | Owner | – | Done: D-0004 accepted 2026-12-06 |
+| H2.a | Copy the small non-image files from the stick to a local backup folder. Erase and repartition only the disk that matches the stick's model, bus and size and is neither the boot nor the system disk; the script aborts otherwise. Layout: FAT32 "RELIVE" with the UEFI Shell as the removable-media boot file, `ReliveInventory.efi`, `startup.nsh` and a log folder; FAT32 "DEBIAN" with the files of the verified 13.8 netinst image | Developer (UEFI), Reviewer | M | Partitions verified from Windows; file hashes recorded |
+| H2.b | Build the UEFI Shell from the same EDK II revision as the RELIVE images; write `startup.nsh` (find the stick's file system, run the inventory with ASCII output to the log folder, then `exit` back to the firmware) and a whitelist-only Linux collection script (ESRT entries, SMBIOS class fields, no serials or UUIDs) | Developer (UEFI), Reviewer | M | Reviewed; the shell part tried in QEMU first |
+| H3.a | Preregister in I-0004 and record the Windows view without rebooting: ESRT entries from the registry and SMBIOS class fields; also record the exploratory facts seen during the environment check | Researcher | S | Recorded at class level |
+| H4.a | Preregister; the owner boots the stick once from the one-time boot menu; the shell runs the inventory, exits, and the firmware continues to Windows. After login, read the log from the stick and Windows' last boot time | Owner, Researcher | S | Log and boot time recorded, or the failure recorded |
+| H5.a | Preregister; the owner boots the "DEBIAN" partition, opens the installer shell and runs the collection script, which writes to the stick; then reboots into Windows | Owner, Researcher | S | Output recorded, or the failure recorded |
+| H6.a | Compare the UEFI, Linux and Windows views of ESRT, FMP and platform identity in I-0004 | Researcher, Reviewer | S | Comparison merged |
 
 A link without a recorded reading level does not count as read.
 
@@ -163,16 +182,13 @@ Rows marked "earlier plan" use the node IDs of the plan merged in PR #7.
 | G1 (earlier plan) | Done: Setup screen reached | A-25 (one key), A-26 (900 s) and A-28 (virtio-vga) falsified. A-27, a register probe, was supported: the guest executes in ring 0 while the screen is black. The first A-27 launch was aborted by a harness fault, with no observation. A-29 (`-cpu Haswell`) and A-30 (its repeat) were supported: the Windows 11 Setup screen is readable in two of two runs. Details and limits in I-0002. |
 | G2 (earlier plan) | Became tracks D and W of this plan | A TCG install is possible in principle but its duration is unmeasured, and this WSL has no hardware acceleration (I-0002 environment note). The route is proposed in [D-0003](../decisions/D-0003.md). |
 | P2, P3 (earlier plan) | Done / maintained | PR #7 introduced this file; ledger updated with each result PR. |
-| D1 to D3 | Waiting for the owner | D-0003 proposed |
-| L, I | Ready to start | No decision needed |
-| W | Blocked by D1 and D2 | |
+| D1 to D3 | Done | D-0003 accepted 2026-12-06 (items 1 to 3 as proposed) |
+| H1 | Done | D-0004 accepted 2026-12-06 |
+| L, I, W, H2 to H6 | Ready to start | |
 | C, V | Not started | |
-| H | Deferred | Owner decision required |
 
-## 7. Decisions needed from the owner
+## 7. Open points for the owner
 
-1. **D-0003 item 1, environment for the Windows install.** Recommendation: TCG in the existing WSL environment. It is comparable with A-20 to A-30 and meets the TPM and Secure Boot requirements without bypasses. The fallback is host QEMU with WHPX, which has no TPM device in this build. Hyper-V Generation 2 would mean leaving OVMF/QEMU.
-2. **D-0003 item 2, Windows media.** Recommendation: the current ISO, as a disposable, unactivated test VM. The owner judges the licensing; the agent does not.
-3. **D-0003 item 3, evidence per OS.** Recommendation: two ordinary boots plus one boot after RELIVE inventory, for both Debian and Windows.
-4. **Track H, physical read-only runs.** Deferred until the owner decides otherwise.
-5. **Existing worktrees** `RELIVE-work` and `RELIVE-replay` from earlier sessions: still untouched. Both of their branches are merged into `main`. `RELIVE-work` holds one untracked file that is not in `main`, `iterations/logs/A-25-preview.png`, which would have to be kept or reviewed before any removal. Nothing is removed without the owner's word.
+1. D-0003 (Windows route) and D-0004 (physical read-only scope) are decided. Their limits stay in force until a new decision.
+2. **Exact hardware identity in records.** D-0004 item 5 keeps the board model and firmware version at class level unless the owner agrees otherwise.
+3. **Existing worktrees** `RELIVE-work` and `RELIVE-replay` from earlier sessions: still untouched. Both of their branches are merged into `main`. `RELIVE-work` holds one untracked file that is not in `main`, `iterations/logs/A-25-preview.png`, which would have to be kept or reviewed before any removal. Nothing is removed without the owner's word.
