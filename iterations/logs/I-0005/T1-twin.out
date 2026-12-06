@@ -1,0 +1,82 @@
+rehearsal workdir=t1-twin bus=usb firmware=plain code=/usr/share/OVMF/OVMF_CODE_4M.fd profile=/mnt/d/Git/RELIVE/machines/twin-z690-gaming-x-ddr4.profile
+profile arg: -smbios
+profile arg: type=0,vendor=American Megatrends International,, LLC.,version=F31b,date=05/16/2025
+profile arg: -smbios
+profile arg: type=2,manufacturer=Gigabyte Technology Co.,, Ltd.,product=Z690 GAMING X DDR4,version=x.x
+QEMU emulator version 8.2.2 (Debian 1:8.2.2+ds-0ubuntu1.20)
+--- boot 1: qemu ended after 27 s 
+BdsDxe: starting Boot0001 "UEFI QEMU QEMU USB HARDDRIVE 1-0000:00:02.0-1" from PciRoot(0x0)/Pci(0x2,0x0)/USB(0
+RELIVE: H4 inventory written
+RELIVE: starting the Debian netinst kernel for the H5 read-only collection
+EFI stub: Loaded initrd from command line option
+--- boot 2: qemu ended after 64 s qemu-system-x86_64: terminating on signal 15 from pid 15997 (timeout)
+BdsDxe: starting Boot0001 "UEFI QEMU QEMU USB HARDDRIVE 1-0000:00:02.0-1" from PciRoot(0x0)/Pci(0x2,0x0)/USB(0
+RELIVE: H4 inventory written
+RELIVE: returning to firmware
+BdsDxe: starting Boot0000 "UiApp" from Fv(7CB8BDC9-F8EB-4F34-AAEA-3EE4AF6516A1)/FvFile(462CAA21-7614-4503-836E
+--- files in \relive and \relive\logs:
+::/relive/RELIVE.TAG
+::/relive/ReliveInventory.efi
+::/relive/logs/
+::/relive/logs/README.txt
+::/relive/logs/h4-inventory-repeat.txt
+::/relive/logs/h4-inventory.txt
+::/relive/logs/h5-linux.txt
+::/relive/run.nsh
+=== h4-inventory.txt
+RELIVE-H4
+UEFI Interactive Shell v2.2
+EDK II
+UEFI v2.70 (Ubuntu distribution of EDK II, 0x00010000)
+12/06/2026
+19:00:33 (LOCAL)
+RELIVE inventory 0.2.0 read-only begin
+PCI count=6
+FMP count=0
+ESRT absent
+RELIVE inventory end; returning to boot manager
+=== h4-inventory-repeat.txt
+RELIVE-H4 repeat
+UEFI Interactive Shell v2.2
+EDK II
+UEFI v2.70 (Ubuntu distribution of EDK II, 0x00010000)
+12/06/2026
+19:00:59 (LOCAL)
+RELIVE inventory 0.2.0 read-only begin
+PCI count=6
+FMP count=0
+ESRT absent
+RELIVE inventory end; returning to boot manager
+=== h5-linux.txt
+RELIVE-H5 version=1
+kernel=6.12.117+deb13-amd64
+rtc_utc=2026-12-06T19:00:49Z
+stick=/dev/sda1
+efi_fw_platform_size=64
+esrt_fw_resource_count=
+esrt_fw_resource_count_max=
+esrt_fw_resource_version=
+dmi bios_vendor=American Megatrends International, LLC.
+dmi bios_version=F31b
+dmi bios_date=05/16/2025
+dmi bios_release=0.0
+dmi board_vendor=Gigabyte Technology Co., Ltd.
+dmi board_name=Z690 GAMING X DDR4
+dmi board_version=x.x
+dmi sys_vendor=QEMU
+dmi product_name=Standard PC (Q35 + ICH9, 2009)
+dmi product_version=pc-q35-8.2
+dmi product_family=
+dmi chassis_type=1
+efivarfs=mounted
+var SecureBoot absent
+var BootCurrent base64=BgAAAAEA
+var BootOrder base64=BwAAAAAAAQACAA==
+var BootNext absent
+=== decoded variables (attributes, then value)
+BootCurrent:  06 00 00 00 01 00
+BootOrder:  07 00 00 00 00 00 01 00 02 00
+=== sha256 of logs (absent file: hash of empty input)
+cab6c21d80a1ff33b0b51e78895af577767094829e16396023b65396a79d4d4c  h4-inventory.txt
+902b00542d5c25523886275d25ebbe72abbb6160dc01dfc2174016f94462b157  h4-inventory-repeat.txt
+599e3220464acf91b8c35adab7c67e743e3c870bf80ade6edf3069fa40085098  h5-linux.txt

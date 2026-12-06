@@ -8,3 +8,4 @@ uefi/usb/* text eol=lf
 iterations/logs/H2-rehearsal/*.out -whitespace
 # Machine profiles travel to the firmware over fw_cfg (D-0005); keep their bytes stable.
 machines/*.profile text eol=lf
+iterations/logs/I-0005/*.out -whitespace
