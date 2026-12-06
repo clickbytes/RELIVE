@@ -6,6 +6,11 @@ Newest first. All entries belong to the unreleased 0.1.0 research draft; nothing
 
 ### 2026-12-06
 
+- **N2, native answer media; S-0017**:
+  - `scripts/iso9660.py` is a standard-library ISO 9660 + Joliet writer and reader. `scripts/make_answer_media.py` replaces `make_answer_media.sh` and `xorriso`, with the same template, password rule and volume label. Windows itself mounted a test image: label `RELIVE_ANSWER`, file system CDFS, content intact.
+  - `--skip-hardware-check` adds two `RunSynchronous` commands in `windowsPE` that set `BypassTPMCheck` and `BypassSecureBootCheck`. This is for the native lab, which has no TPM and cannot run the Secure Boot firmware (D-0006 item 6).
+  - [S-0017](sources/S-0017.md): no Microsoft page documents these values, and Microsoft's support statement for ineligible hardware. `RunSynchronous` itself is documented, but accepting a `reg add` command line in `Path` is not stated, so the form is untested.
+
 - **N2, the native runner and the baseline preregistration**:
   - `scripts/lab_boot.py` is a cross-platform port of `boot_disk.sh` driven by the lab profile. It refuses to run inside WSL.
   - `qmp_observe.py` gained `--tcp`, a wall-clock field in every record and the QMP `screendump`.
