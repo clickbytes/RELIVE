@@ -1,6 +1,6 @@
 # Team process and work graph
 
-**Status:** process layer and current work plan. The plan (sections 1, 2, 6 and 7) was updated 2026-12-06 against `main` at `ab21cfd`, after A-29 and A-30. The process rules (sections 3 to 5) are unchanged since PR #7. This file does not replace [RESEARCH_PLAN](RESEARCH_PLAN.md), change [D-0002](../decisions/D-0002.md), or alter any claim, gate or version in [VERSIONS](../VERSIONS.md). Where this file and `RESEARCH_PLAN.md` disagree about research content, `RESEARCH_PLAN.md` wins.
+**Status:** process layer and current work plan. The plan (sections 1, 2, 6 and 7) was updated 2026-12-06 against `main` at `ab21cfd`, after A-29 and A-30; track E (emulated machines, D-0005) was added 2026-12-06 against `main` at `f51ae27`. The process rules (sections 3 to 5) are unchanged since PR #7. This file does not replace [RESEARCH_PLAN](RESEARCH_PLAN.md), change [D-0002](../decisions/D-0002.md), or alter any claim, gate or version in [VERSIONS](../VERSIONS.md). Where this file and `RESEARCH_PLAN.md` disagree about research content, `RESEARCH_PLAN.md` wins.
 
 ## 1. Work graph (depth at most four)
 
@@ -19,6 +19,7 @@ flowchart TD
   R --> C[C Gate review]
   R --> V[V Virtual BIOS-first 0.3]
   R --> H[H Physical read-only on the owner's PC]
+  R --> E[E Emulated machines, D-0005]
 
   D --> D1[D1 D-0003 item 1: environment]
   D --> D2[D2 D-0003 item 2: Windows media]
@@ -51,6 +52,11 @@ flowchart TD
   H --> H5[H5 Debian netinst shell collection]
   H --> H6[H6 Compare the views in I-0004]
 
+  E --> E1[E1 Machine profile format, twin and fictional profiles]
+  E --> E2[E2 Launcher: QEMU SMBIOS from a profile]
+  E --> E3[E3 OVMF build with RELIVE machine driver: ESRT and FMP]
+  E --> E4[E4 Twin fidelity against the physical views, I-0005]
+
   D1 ==> W1
   D2 ==> W1
   W1 ==> W2
@@ -77,9 +83,16 @@ flowchart TD
   H4 ==> H6
   H5 ==> H6
   H6 -.-> I4
+  H3 -.-> E1
+  E1 ==> E2
+  E2 ==> E3
+  E3 ==> E4
+  H6 -.-> E4
+  E3 -.-> I3
+  E3 ==> V3
 ```
 
-D1 to D3 were answered on 2026-12-06 (D-0003 accepted) and H1 is decided (D-0004), so nothing is blocked on a decision now. Critical path for the gate: W1 → W2 → W3 → W4 → C1 → C2 → V2 → V3. W2 is the longest step in wall-clock time. Track H is separate evidence for Q-0001 and Q-0006 and does not count towards the 0.2 gate. It stays read-only under D-0004: no firmware writes, no firmware-setting or variable changes, no writes to internal disks.
+D1 to D3 were answered on 2026-12-06 (D-0003 accepted) and H1 is decided (D-0004), so nothing is blocked on a decision now. Critical path for the gate: W1 → W2 → W3 → W4 → C1 → C2 → V2 → V3. W2 is the longest step in wall-clock time. Track H is separate evidence for Q-0001 and Q-0006 and does not count towards the 0.2 gate. It stays read-only under D-0004: no firmware writes, no firmware-setting or variable changes, no writes to internal disks. Track E (D-0005, owner's direction of 2026-12-06) builds emulated machines: QEMU/OVMF started from small machine profiles, including a twin of the owner's PC built only from recorded observations. E3 becomes the platform for V3, and I3 can use its profiles. Everything observed on an emulated machine is a VM observation, never physical evidence.
 
 ### Order of work (single thread)
 
@@ -87,14 +100,16 @@ One step at a time, each with a preregistration PR before any run and a result P
 
 1. **H3**: Windows-side read-only snapshot. Needs no reboot.
 2. **H2**: prepare the USB stick (backup, erase, partition, UEFI Shell build, collection script). Erasing needs one administrator confirmation from the owner.
-3. **L1**: Debian ordinary boot in the VM, two repeats.
-4. **W1**: answer file and its sources.
-5. **W2**: the long unattended install run, in a detached runner. Do I1, I2, I3 and L2 while it runs.
-6. **H4, H5**: physical runs, whenever the owner can reboot. They are independent of the VM work.
-7. **W3, W4**: Windows boots.
-8. **I4, H6**: identity, update and recovery review, now with the physical view.
-9. **C1, C2**: gate review, then close 0.2 or list the remaining gaps.
-10. **V1 to V3**: virtual BIOS-first 0.3.
+3. **E1, E2** (added 2026-12-06 at the owner's request; moved ahead of L and W): profile format, twin and fictional profiles, QEMU SMBIOS from a profile, and the first I-0005 check.
+4. **E3**: OVMF build with the RELIVE machine driver, giving the twin's ESRT and FMP.
+5. **L1**: Debian ordinary boot in the VM, two repeats.
+6. **W1**: answer file and its sources.
+7. **W2**: the long unattended install run, in a detached runner. Do I1, I2, I3 and L2 while it runs.
+8. **H4, H5**: physical runs, whenever the owner can reboot; the stick is ready. They are independent of the VM work. **E4** follows H6.
+9. **W3, W4**: Windows boots.
+10. **I4, H6**: identity, update and recovery review, now with the physical view.
+11. **C1, C2**: gate review, then close 0.2 or list the remaining gaps.
+12. **V1 to V3**: virtual BIOS-first 0.3, on E3 machines.
 
 ## 2. Subtasks (level 4)
 
@@ -132,6 +147,12 @@ Size is a planning estimate, not a measurement: **S** fits in part of a session,
 | H4.a | Preregister; the owner boots the stick once from the one-time boot menu; the shell runs the inventory, exits, and the firmware continues to Windows. After login, read the log from the stick and Windows' last boot time | Owner, Researcher | S | Log and boot time recorded, or the failure recorded |
 | H5.a | Preregister; the owner boots the "DEBIAN" partition, opens the installer shell and runs the collection script, which writes to the stick; then reboots into Windows. **Changed in H2 (2026-12-06):** H5 runs in the same boot as H4, with no typing. After the inventory the shell starts the netinst kernel; the installer's early command runs the collection script, writes to the stick and reboots into Windows. The installer itself is never used | Owner, Researcher | S | Output recorded, or the failure recorded |
 | H6.a | Compare the UEFI, Linux and Windows views of ESRT, FMP and platform identity in I-0004 | Researcher, Reviewer | S | Comparison merged |
+| E1.a | Machine profile format v1 (`relive-machine-profile=1`, `key=value`): SMBIOS types 0 to 3 without serials or UUIDs, ESRT/FMP entries. A validator with tests, and the format documented | Developer, Reviewer | S | Validator and tests merged |
+| E1.b | Twin profile of the owner's PC from H3 only; fictional profiles for I3 and the 0.3 target | Researcher | S | Profiles merged, each value traced to a record |
+| E2.a | Launcher: profile to QEMU `-smbios` arguments, disposable overlays and variables. Preregister the first I-0005 check (SMBIOS fields of the twin, read by Linux and by the inventory), then run it | Developer, Researcher | S | Result recorded either way |
+| E3.a | `ReliveMachineDxe`: read `opt/org.relive/machine` through fw_cfg; install one read-only FMP instance per entry and the ESRT; refuse every write. OVMF build at edk2-stable202411 with the driver; record the build hash | Developer (UEFI), Reviewer | M | Builds reproducibly; the reviewer confirms that no write path exists |
+| E3.b | Preregister and run the twin ESRT/FMP check (inventory, Linux; Windows after W) | Researcher | S | Result recorded either way |
+| E4.a | Compare the twin with the physical views field by field (H3 to H6); answer Q-0007 for identity | Researcher, Reviewer | S | Comparison merged |
 
 A link without a recorded reading level does not count as read.
 
@@ -184,11 +205,15 @@ Rows marked "earlier plan" use the node IDs of the plan merged in PR #7.
 | P2, P3 (earlier plan) | Done / maintained | PR #7 introduced this file; ledger updated with each result PR. |
 | D1 to D3 | Done | D-0003 accepted 2026-12-06 (items 1 to 3 as proposed) |
 | H1 | Done | D-0004 accepted 2026-12-06 |
-| L, I, W, H2 to H6 | Ready to start | |
+| H2 | Done | Stick written and verified 2026-12-06 (PR #27 to #29); I-0004 |
+| H3 | Done | P1 supported (PR #26) |
+| H4, H5 | Waiting for the owner's reboot | Stick ready; P3 to P7 preregistered |
+| E | Started 2026-12-06 | D-0005, Q-0007 |
+| L, I, W, H6 | Ready to start | |
 | C, V | Not started | |
 
 ## 7. Open points for the owner
 
 1. D-0003 (Windows route) and D-0004 (physical read-only scope) are decided. Their limits stay in force until a new decision.
-2. **Exact hardware identity in records.** D-0004 item 5 keeps the board model and firmware version at class level unless the owner agrees otherwise.
+2. **Exact hardware identity in records.** Answered 2026-12-06: the owner agreed. Model-level and firmware-level values may be recorded; per-unit identifiers stay excluded (D-0004 owner answer, D-0005 item 1).
 3. **Existing worktrees** `RELIVE-work` and `RELIVE-replay` from earlier sessions: still untouched. Both of their branches are merged into `main`. `RELIVE-work` holds one untracked file that is not in `main`, `iterations/logs/A-25-preview.png`, which would have to be kept or reviewed before any removal. Nothing is removed without the owner's word.
