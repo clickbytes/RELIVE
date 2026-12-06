@@ -1,16 +1,18 @@
 # Roadmap (proposed, not released)
 
-Version numbers here are planning labels, not dates or commitments. Research draft 0.1.0 is not a tagged release.
+Version numbers are planning labels, not dates or commitments. Research draft 0.1.0 is not a tagged release. [D-0002](decisions/D-0002.md) establishes BIOS First; existing research records remain valid within their original limits.
 
 | Stage | Deliverable | Exit gate |
 |---|---|---|
-| 0.1 | Theoretical model, diagrams, reproducible simulation | Offline boot, mismatch rejection, interruption/rollback model tests |
-| 0.2 | Read-only UEFI app in OVMF/QEMU | Enumerate devices and expose supported firmware resource info |
-| 0.3 | Local update of one emulated device | Real verification, safe staged update and fault injection |
-| 0.4 | Optional repository discovery | Bounded network operations, offline parity, trusted package import |
-| 1.0 | Minimal consumer pre-boot update profile | Two independent supported device implementations, measured recovery, unchanged Linux/Windows boot |
-| 1.x | Optional identity/recovery/diagnostic profiles | Version and capability negotiation, legacy interoperability |
+| 0.1 | Theoretical model, including distinct platform update/restart/recovery | Offline boot, mismatch rejection, modeled no-POST and interruption/recovery tests |
+| 0.2 | Read-only UEFI app in OVMF/QEMU; prioritize platform firmware identity | Finish I-0002's open inventory gate; separately demonstrate distinguishable platform resource, version and supported/unknown recovery capabilities |
+| 0.3 | Local update of one emulated platform BIOS/UEFI | Authenticated local package, target validation, staged update across reset, fault injection and independent recovery, on disposable VM images only |
+| 0.4 | Optional online BIOS package discovery | Bounded network operations, offline parity, trusted local import, no normal boot dependency |
+| 1.0 | Minimal consumer platform firmware maintenance profile | Two independent supported platform implementations, measured recovery, unchanged Linux/Windows boot, no unsupported raw writes |
+| 1.x | Extend to supported NVMe, GPU, NIC and other components; optional identity/diagnostics | Device-specific evidence, version negotiation and legacy interoperability |
 | 2.x+ | Factory baseline driver profile; selected class interfaces | Demonstrated cross-OS operation and measured performance |
 | Later | Lifecycle and other electronics profiles | Privacy, counter integrity, cost and repair evaluation |
 
 Core, Update, Recovery, Driver, Class, Life and repository software may evolve independently. Every version must preserve normal offline operation. New optional features cannot force a device or host to implement unrelated profiles. Negotiate common supported capabilities and reject unsupported updates, not ordinary operation.
+
+**Status:** I-0002 recorded partial read-only QEMU/OVMF results (A-01–A-03). Its 0.2 gate remains open. 0.3 has not begun. No physical BIOS or device write has been validated.

@@ -6,4 +6,5 @@
 - Add lightweight research records adapted from research-boilerplate.
 - Add architecture, threat model, roadmap, optional lifecycle concept and original SVG diagrams.
 - Add a browser-only theoretical state machine and model test suite.
-- No physical implementation, benchmark, published release or adoption claim.
+- Record partial read-only UEFI enumeration evidence in I-0002; full gate remains open.
+- Establish BIOS First as the primary product direction (D-0002); add platform-specific hypothesis, research question, model and documentation. No physical write, benchmark, published release or adoption claim.
