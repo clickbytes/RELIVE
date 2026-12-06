@@ -10,3 +10,4 @@ iterations/logs/H2-rehearsal/*.out -whitespace
 machines/*.profile text eol=lf
 iterations/logs/I-0005/*.out -whitespace
 machines/tests/* text eol=lf
+iterations/logs/A-*.run-output.txt -whitespace

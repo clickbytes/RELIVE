@@ -41,7 +41,7 @@ python3 "$REPO/scripts/qmp_observe.py" --socket "$W/qmp.sock" --output "$W/captu
   --duration "$DUR" --interval "$INTERVAL"
 obs=$?
 kill "$qpid" 2>/dev/null; wait "$qpid" 2>/dev/null
-echo "observer rc=$obs; qemu stopped after $(( $(date +%s) - start )) s; qemu output: $(tr '\n' ' ' < "$W/qemu-output.txt")"
+echo "observer rc=$obs; qemu stopped after $(( $(date +%s) - start )) s; qemu output: $(tr '\n' ' ' < "$W/qemu-output.txt" | sed 's/ *$//')"
 
 after=$(sum "$BASE")
 echo "base disk sha256 after=$after $([ "$after" = "$BASE_SUM" ] && echo unchanged || echo CHANGED)"

@@ -4,7 +4,6 @@ Updated 2026-12-06. Stage 0.2 (read-only) is still open, and no 0.3 update exper
 
 ## Next, in order
 
-- [ ] **L1** — Debian ordinary offline boot in the VM, two repeats. Each boot uses a fresh overlay over the A-19 disk, whose recorded hash is checked first.
 - [ ] **W1** — read Microsoft's unattended Windows Setup reference and record the reading level in a source record. Then write an answer-file template with a fictional local account and no network.
 - [ ] **W2** — preregister and run the unattended Windows install under TCG, in a detached runner ([D-0003](decisions/D-0003.md)). While it runs:
   - **I1**: read the UEFI and SMBIOS specifications.
@@ -44,4 +43,5 @@ Details and limits are in the linked records.
 - [x] **H3**: Windows-side read-only snapshot of the owner's PC; P1 supported ([I-0004](iterations/I-0004.md)).
 - [x] **H2**: boot stick with the UEFI Shell, the RELIVE inventory and the Debian netinst collection. It was rehearsed in QEMU (over USB, with Secure Boot-capable firmware, and as a SATA negative test), then written and verified on 2026-12-06.
 - [x] **E1, E2**: machine profile format v1 with a validator and tests; twin and fictional profiles; QEMU SMBIOS from a profile. I-0005 T1 supported.
+- [x] **L1**: two ordinary offline Debian boots from fresh overlays over the A-19 disk (A-31, A-32). Both reached the login prompt at about 45 s, and the base disk was unchanged.
 - [x] **E3**: RELIVE OVMF image with a read-only machine driver. It gives the ESRT and FMP from the profile and is fail-closed; the build is reproducible. I-0005 T2 supported for the observed fields.

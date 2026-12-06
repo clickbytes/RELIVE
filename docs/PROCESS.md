@@ -216,7 +216,8 @@ Rows marked "earlier plan" use the node IDs of the plan merged in PR #7.
 | E2 | Done (SMBIOS through `rehearse_usb.sh`) | I-0005 T1: all three predictions supported. The general launcher moves to E3 |
 | E3 | Done | RELIVE OVMF image; two clean builds with identical hashes (`OVMF_CODE.fd` `8372f53d…`). I-0005 T2: twin ESRT and FMP visible to the inventory and to Linux; fail-closed controls supported. The FMP descriptors' lowest and last-attempt fields are not yet observed, because the inventory does not print them (#33, #34) |
 | E4 | Waiting for H4 and H5 | Field-by-field comparison with the physical views |
-| L, I, W, H6 | Ready to start | |
+| L1 | Done | A-31 and A-32: two of two ordinary offline Debian boots reached the login prompt at about 45 s; base disk unchanged (I-0002) |
+| L2, I, W, H6 | Ready to start | |
 | C, V | Not started | |
 
 ## 7. Open points for the owner

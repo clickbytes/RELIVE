@@ -6,6 +6,8 @@ Newest first. All entries belong to the unreleased 0.1.0 research draft; nothing
 
 ### 2026-12-06
 
+- **L1, A-31 and A-32** (#36, #37): new `scripts/boot_disk.sh` boots an installed VM disk through a fresh overlay and checks the base disk hash before and after. In both preregistered runs the installed Debian guest of A-19 boots offline through its own boot entry and shows the login prompt at about 45 s; the prompt frame is identical to A-19's. Two of two; the base disk is unchanged. VM observation.
+
 - **Documentation pass** (#35):
   - README rewritten for the current state, with a project-state table, an index of records and IDs, a repository map and all test commands.
   - VERSIONS, TODO, OPEN_QUESTIONS, RESEARCH_PLAN, PROCESS, `uefi/README.md` and this changelog brought in line: newest first, with PR numbers. Two entries that were missing were added (H3, G2).
