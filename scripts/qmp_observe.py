@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Capture QEMU QMP events, status, and periodic screenshots without guest input."""
+"""Capture QEMU QMP events/status and periodic screenshots; optionally send one timed key."""
 
 import argparse
 import json
@@ -57,16 +57,28 @@ def main():
     parser.add_argument("--output", type=Path, required=True)
     parser.add_argument("--duration", type=int, default=180)
     parser.add_argument("--interval", type=int, default=15)
+    parser.add_argument("--send-key-at", type=float, help="send one QMP qcode at this elapsed second")
+    parser.add_argument("--key", default="ret", help="QMP qcode for the single optional key event")
     args = parser.parse_args()
     if args.duration < 1 or args.interval < 1:
         parser.error("duration and interval must be positive")
+    if args.send_key_at is not None and not 0 <= args.send_key_at <= args.duration:
+        parser.error("send-key-at must fall within the observation window")
     args.output.mkdir(parents=True, exist_ok=True)
     qmp = Qmp(args.socket, args.output / "qmp.jsonl")
     try:
         deadline = time.monotonic() + args.duration
+        key_deadline = qmp.started + args.send_key_at if args.send_key_at is not None else None
+        key_sent = False
         sample = 0
         while True:
             target = qmp.started + min(sample * args.interval, args.duration)
+            if key_deadline is not None and not key_sent and key_deadline <= target:
+                time.sleep(max(0, key_deadline - time.monotonic()))
+                qmp.command("send-key", {"keys": [{"type": "qcode", "data": args.key}], "hold-time": 100})
+                qmp._record({"action": "send-key", "key": args.key})
+                key_sent = True
+                continue
             time.sleep(max(0, target - time.monotonic()))
             status = qmp.command("query-status")
             qmp._record({"sample": sample, "status": status})
