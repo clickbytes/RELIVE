@@ -3,7 +3,7 @@
 const RELIVE = (function modelFactory(){
  const clone=x=>JSON.parse(JSON.stringify(x));
  const devices=()=>[
- {id:"board",name:"Motherboard",revision:"2.0",version:1,recovery:true,baseline:true},
+ {id:"board",name:"Motherboard BIOS / UEFI",revision:"2.0",version:1,recovery:true,independentRecovery:true,baseline:true},
  {id:"ssd",name:"NVMe SSD",revision:"1.1",version:1,recovery:true,baseline:true},
  {id:"gpu",name:"GPU (legacy)",revision:"1.0",version:1,recovery:false,baseline:true}];
  const packages=()=>[{id:"board",revision:"2.0",version:2,trusted:true},{id:"ssd",revision:"1.1",version:2,trusted:true}];
@@ -24,19 +24,36 @@ const RELIVE = (function modelFactory(){
     if(!d||p.revision!==d.revision)return reject("target/revision mismatch");
     if(p.trusted!==true)return reject("untrusted package (modeled)");
     if(!Number.isSafeInteger(p.version)||p.version<=d.version)return reject("invalid or non-increasing version");
-    if(!d.recovery)return reject("no supported recovery");
+    if(!d.recovery||(d.id==="board"&&!d.independentRecovery))return reject("no supported independent recovery");
     if(event.approved!==true)return reject("owner approval required");
     s.pending={id:d.id,previous:d.version,next:p.version};s.phase="staged";log("Staged inactive image; active version unchanged");return s;
    }
-   case "power_loss":if(s.phase!=="staged")return reject("no staged update");s.pending=null;s.phase="post";log("Interrupted write: previous active image preserved (modeled)");return s;
+   case "power_loss":if(s.phase==="platform_confirm"){s.phase="recovery_required";log("Interrupted platform activation: independent recovery required (modeled)");return s;}if(s.phase!=="staged")return reject("no staged update");s.pending=null;s.phase="post";log("Interrupted write: previous active image preserved (modeled)");return s;
+   case "platform_restart":{
+    if(s.phase!=="staged"||s.pending?.id!=="board")return reject("no staged platform update");
+    s.phase=event.postOk===true?"platform_confirm":"recovery_required";
+    log(event.postOk===true?"Candidate BIOS reached POST; confirmation pending (modeled)":"Candidate BIOS failed before POST; coordinator unavailable (modeled)");return s;
+   }
+   case "platform_confirm":{
+    if(s.phase!=="platform_confirm"||s.pending?.id!=="board")return reject("no pending platform confirmation");
+    if(event.selfTest!==true){s.phase="recovery_required";log("Platform confirmation failed; independent recovery required (modeled)");return s;}
+    s.devices.find(x=>x.id==="board").version=s.pending.next;s.pending=null;s.phase="post";log("BIOS activation confirmed across modeled reset");return s;
+   }
+   case "platform_recover":{
+    if(s.phase!=="recovery_required"||s.pending?.id!=="board")return reject("no pending platform recovery");
+    const d=s.devices.find(x=>x.id==="board");
+    if(!d.independentRecovery||event.recoveryOk!==true){s.phase="service_required";log("Independent recovery failed; service required (modeled)");return s;}
+    d.version=s.pending.previous;s.pending=null;s.phase="post";log("Independent recovery restored previous BIOS (modeled)");return s;
+   }
    case "activate":{
     if(s.phase!=="staged"||!s.pending)return reject("no staged update");
     const p=s.pending,d=s.devices.find(x=>x.id===p.id);
+    if(p.id==="board")return reject("BIOS activation requires platform restart");
     if(event.selfTest===true){d.version=p.next;log("Activation successful (modeled)");}
     else{d.version=p.previous;log("Activation failed: previous image restored (modeled)");}
     s.pending=null;s.phase="ready";return s;
    }
-   case "boot":if(s.phase!=="ready"||s.pending)return reject("maintenance pending or discovery incomplete");if(!s.devices.every(d=>d.baseline))return reject("local baseline missing");s.phase="booted";s.booted=true;log("OS handoff; network not consulted");return s;
+   case "boot":if(!["post","ready"].includes(s.phase)||s.pending)return reject("maintenance pending or platform unavailable");if(!s.devices.every(d=>d.baseline))return reject("local baseline missing");s.phase="booted";s.booted=true;log("OS handoff; network not consulted");return s;
    default:return reject("unknown event");
   }
  }
