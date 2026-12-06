@@ -37,6 +37,13 @@ These are source-specific desk-review notes, not device tests. Entries absent fr
 |---|---|---|---|
 | [S-0014](S-0014.md) | Microsoft Learn: [Windows Setup Automation Overview](https://learn.microsoft.com/en-us/windows-hardware/manufacture/desktop/windows-setup-automation-overview) and selected [Unattended Windows Setup Reference](https://learn.microsoft.com/en-us/windows-hardware/customize/desktop/unattend/) pages, online, checked 2026-12-06 | Read the listed pages through verbatim extracts: answer-file search order, GPT partitioning, edition by image index, licence, language, OOBE and local-account settings | Generic pages last updated 2019–2023; nothing specific to Windows 11 build 26300 or offline OOBE. Product-key behaviour without a key is not stated. Details in the record |
 
+## Platform identity for the inventory (PROCESS I1.b, 2026-12-06)
+
+| ID | Version / URL | Reading level and relevant content | Limit |
+|---|---|---|---|
+| [S-0015](S-0015.md) | DMTF DSP0134 SMBIOS Specification 3.10.0 (2026-07-30), [PDF](https://www.dmtf.org/sites/default/files/standards/documents/DSP0134_3.10.0.pdf), sha256 `5da593bc…` | Read: the 2.1 and 3.0 entry points, structure and string rules, and the fields of types 0, 1, 2 and 3 | Only these sections; no chassis-type enumeration; a specification, not a board measurement. Details in the record |
+| [S-0016](S-0016.md) | EDK II MdePkg headers at edk2-stable202411 (`0f3867fa`): `FirmwareManagement.h`, `SmBios.h`, `MdePkg.dec` | Read: FMP descriptor fields by descriptor version (lowest supported, last attempt, hardware instance); SMBIOS entry points and GUIDs | An implementation standing in for UEFI 2.11 chapter 23, which answered HTTP 403 behind a Cloudflare challenge on 2026-12-06 (not bypassed) |
+
 ## BIOS First follow-up reading queue (2026-12-06)
 
 The following vendor documentation entry points are **not read or verified in this iteration**. Confirm model-specific supported update and recovery behavior; do not infer generic compatibility. Compare with S-0001, S-0005, S-0008 and S-0009 for Q-0006.

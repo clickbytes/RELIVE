@@ -3,7 +3,7 @@
   BASE_NAME = ReliveInventory
   FILE_GUID = 204601c9-f28c-49dd-a31b-4db81780d3e1
   MODULE_TYPE = UEFI_APPLICATION
-  VERSION_STRING = 0.2.0
+  VERSION_STRING = 0.3.0
   ENTRY_POINT = UefiMain
 
 [Sources]
@@ -26,3 +26,5 @@
 
 [Guids]
   gEfiSystemResourceTableGuid
+  gEfiSmbiosTableGuid
+  gEfiSmbios3TableGuid

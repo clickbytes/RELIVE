@@ -134,7 +134,7 @@ Size is a planning estimate, not a measurement: **S** fits in part of a session,
 | W4.a | Boot after RELIVE inventory, as in L2 | Developer (UEFI), Researcher | S | Inventory output and the Windows login in one record |
 | I1.a | UEFI specification: FMP, ESRT and capsule update. Source records with version, sections and reading level | Researcher | M | Records in `sources/` |
 | I1.b | SMBIOS reference specification: the platform-identity fields of Types 0, 1 and 2 | Researcher | S | Record in `sources/` |
-| I2.a | Extend `ReliveInventory` to print the SMBIOS Type 0, 1 and 2 strings, read-only and with bounded string handling. Record the build hash | Developer (UEFI), Reviewer | M | Builds; the reviewer confirms there are no writes |
+| I2.a | Extend `ReliveInventory` to print the SMBIOS Type 0, 1, 2 (and 3) strings, read-only and with bounded string handling. Record the build hash | Developer (UEFI), Reviewer | M | Builds; the reviewer confirms there are no writes |
 | I3.a | Preregister a new case linked to A-04: two boots that differ only in a fictional QEMU SMBIOS Type 2 version string. A-04 as written stays unrun | Researcher | S | Preregistration merged |
 | I3.b | Run it and record the result | Researcher | S | Result recorded either way |
 | I4.a | Write a review in I-0002 of what the OVMF/QEMU platform exposes for identity (SMBIOS, ESRT, FMP), for supported platform update and for recovery, with links to the evidence and the unknowns stated | Researcher, Reviewer | M | Review merged |
@@ -218,8 +218,11 @@ Rows marked "earlier plan" use the node IDs of the plan merged in PR #7.
 | E4 | Waiting for H4 and H5 | Field-by-field comparison with the physical views |
 | L1 | Done | A-31 and A-32: two of two ordinary offline Debian boots reached the login prompt at about 45 s; base disk unchanged (I-0002) |
 | W1 | Done | W1.a: source record [S-0014](../sources/S-0014.md). W1.b: answer-file template and media script in `windows/` and `scripts/` (#38) |
-| W2 | Preregistered as A-33 | I-0002; the run starts after this PR is merged |
-| L2, I, H6 | Ready to start | |
+| W2 | Running (A-33) | Preregistered in I-0002 (#38). Started 2026-12-06 at 20:39 UTC in a detached runner, from a snapshot of the scripts at `277f7f2` |
+| I1 | Done, with a limit | I1.b: [S-0015](../sources/S-0015.md), DSP0134 3.10.0, types 0 to 3. I1.a: S-0001, read 2026-12-05, plus [S-0016](../sources/S-0016.md), the EDK II headers. UEFI 2.11 chapter 23 could not be re-read (HTTP 403, Cloudflare challenge, not bypassed). Capsule update was not re-read |
+| I2 | Done | Inventory 0.3.0: SMBIOS types 0 to 3 from a whitelist, plus the FMP lowest and last-attempt fields. Two identical builds (`8b9f8668…`). I-0005: the remainder of T2-P1 is supported; regression clean |
+| I3 | Preregistered as A-34 and A-35 | I-0002; the run starts after the I2 PR is merged |
+| L2, I4, H6 | Ready to start | |
 | C, V | Not started | |
 
 ## 7. Open points for the owner

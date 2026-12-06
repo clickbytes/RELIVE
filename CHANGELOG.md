@@ -6,6 +6,13 @@ Newest first. All entries belong to the unreleased 0.1.0 research draft; nothing
 
 ### 2026-12-06
 
+- **I1 and I2**: source records S-0015 (DMTF DSP0134 SMBIOS 3.10.0, types 0 to 3) and S-0016 (EDK II FMP and SMBIOS headers, standing in for UEFI 2.11 chapter 23, which answered HTTP 403).
+  - `ReliveInventory` 0.3.0 reads SMBIOS through the EFI configuration table, bounded, and prints only whitelisted model-level strings of types 0 to 3; serial numbers, UUIDs, asset tags and SKU numbers are never read. FMP lines add the lowest supported version and the last-attempt fields.
+  - New `scripts/build_inventory.sh`. Two builds give the same hash (`8b9f8668…`).
+  - In I-0005 the remainder of T2-P1 is supported, and the regression against T2 is clean. VM observation.
+  - I3 is preregistered as A-34 and A-35 in I-0002.
+- **W1 and W2** (#38): source record S-0014 (Microsoft unattend reference); `windows/Autounattend.template.xml`, `scripts/make_answer_media.sh` and `scripts/install_windows.sh`. A-33 is preregistered and was started in a detached runner.
+
 - **L1, A-31 and A-32** (#36, #37): new `scripts/boot_disk.sh` boots an installed VM disk through a fresh overlay and checks the base disk hash before and after. In both preregistered runs the installed Debian guest of A-19 boots offline through its own boot entry and shows the login prompt at about 45 s; the prompt frame is identical to A-19's. Two of two; the base disk is unchanged. VM observation.
 
 - **Documentation pass** (#35):
