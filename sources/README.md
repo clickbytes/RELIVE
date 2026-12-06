@@ -44,6 +44,12 @@ These are source-specific desk-review notes, not device tests. Entries absent fr
 | [S-0015](S-0015.md) | DMTF DSP0134 SMBIOS Specification 3.10.0 (2026-07-30), [PDF](https://www.dmtf.org/sites/default/files/standards/documents/DSP0134_3.10.0.pdf), sha256 `5da593bc…` | Read: the 2.1 and 3.0 entry points, structure and string rules, and the fields of types 0, 1, 2 and 3 | Only these sections; no chassis-type enumeration; a specification, not a board measurement. Details in the record |
 | [S-0016](S-0016.md) | EDK II MdePkg headers at edk2-stable202411 (`0f3867fa`): `FirmwareManagement.h`, `SmBios.h`, `MdePkg.dec` | Read: FMP descriptor fields by descriptor version (lowest supported, last attempt, hardware instance); SMBIOS entry points and GUIDs | An implementation standing in for UEFI 2.11 chapter 23, which answered HTTP 403 behind a Cloudflare challenge on 2026-12-06 (not bypassed) |
 
+## Native lab and Windows Setup checks (PROCESS N2, 2026-12-06)
+
+| ID | Version / URL | Reading level and relevant content | Limit |
+|---|---|---|---|
+| [S-0017](S-0017.md) | Microsoft Support, [Windows 11 on devices that don't meet minimum system requirements](https://support.microsoft.com/en-us/windows/installing-windows-11-on-devices-that-don-t-meet-minimum-system-requirements-0b2dc4a2-5933-4ad4-9c09-ef0a331518f1) (updated 2024-12-12); Microsoft Q&A question 2121461; Microsoft Learn `Microsoft-Windows-Setup` `RunSynchronous` | Read: no Microsoft page documents `LabConfig`; the support statement for ineligible hardware; `RunSynchronous` is a documented `windowsPE` setting | The `LabConfig` values come from community sources only. Whether a `reg add` command line is accepted in `Path` is not stated |
+
 ## BIOS First follow-up reading queue (2026-12-06)
 
 The following vendor documentation entry points are **not read or verified in this iteration**. Confirm model-specific supported update and recovery behavior; do not infer generic compatibility. Compare with S-0001, S-0005, S-0008 and S-0009 for Q-0006.
