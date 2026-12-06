@@ -93,7 +93,7 @@ python -m unittest discover -s scripts -p "test_*.py"    # machine profile valid
 python scripts/check_local_links.py                      # local links in Markdown and HTML
 ```
 
-The QEMU/OVMF experiments need WSL or Linux with QEMU, OVMF and EDK II. Their exact commands and hashes are in the iteration records. [Machine profiles](machines/README.md) explains how to start an emulated machine.
+The QEMU/OVMF experiments A-01 to A-38 ran in WSL with QEMU, OVMF and EDK II. From [D-0006](decisions/D-0006.md) on, VMs run under the host's own QEMU with hardware acceleration (WHPX on Windows, KVM on Linux), described by a lab profile. Their exact commands and hashes are in the iteration records. [Machine profiles](machines/README.md) explains how to start an emulated machine.
 
 [Prototype notes](prototype/README.md) · [Demo publication](docs/DEMO_PUBLICATION.md)
 
@@ -112,14 +112,14 @@ A VM observation is never treated as hardware evidence.
 |---|---|---|
 | Model ([I-0001](iterations/I-0001.md)) | Browser prototype of BIOS discovery, approval, restart, POST confirmation and independent recovery, including failures; 22/22 model tests | Abstract only: no real flash, trust, power loss or hardware I/O |
 | Read-only UEFI inventory ([I-0002](iterations/I-0002.md)), VM | `ReliveInventory` 0.3.0 lists PCI identity, whitelisted SMBIOS types 0 to 3, FMP (with lowest and last-attempt fields) and ESRT, and its builds are reproducible. Fictional PCI-linked FMP/ESRT fixtures work, malformed data stays bounded, and a fresh boot shows nothing left behind (A-01 to A-10). Two machines differing only in the fictional board version are told apart exactly, with nothing else changed (A-34, A-35) | A-04 itself, a PCI revision change, is unrun. No malformed-SMBIOS fixture |
-| Ordinary offline boot (the 0.2 gate), VM | Debian 13.8 installed (A-19). It boots offline to the login prompt two of two times (A-31, A-32), and two of two times after the RELIVE inventory in the same boot (A-37, A-38). Windows 11 Setup reads the unattended answer file (A-33) | The Windows unattended install stopped at the product-key page (A-33). A-36 runs without a key, with the page set to stay hidden. Then ordinary Windows boots (W3, W4) ([D-0003](decisions/D-0003.md)) |
+| Ordinary offline boot (the 0.2 gate), VM | Debian 13.8 installed (A-19). It boots offline to the login prompt two of two times (A-31, A-32), and two of two times after the RELIVE inventory in the same boot (A-37, A-38). Windows 11 Setup reads the unattended answer file (A-33). It installs without a key and without the product-key page, through its first reboot (A-36) | A-36 was stopped by the owner after 69 minutes, during the second Setup phase. Under TCG it was too slow, so W2 continues under WHPX ([D-0006](decisions/D-0006.md)) after new baselines. Then ordinary Windows boots (W3, W4) |
 | Physical read-only ([I-0004](iterations/I-0004.md), [D-0004](decisions/D-0004.md)), physical | Windows-side snapshot of the owner's PC: Gigabyte Z690 GAMING X DDR4, AMI BIOS F31b, four ESRT entries (H3). Boot stick built, rehearsed in QEMU, written, and amended to inventory 0.3.0 before the session (H2) | UEFI-shell and Linux views (H4, H5) wait for one reboot by the owner. A source reading found a risk to P7: a menu may appear after the shell returns |
 | Emulated machines ([I-0005](iterations/I-0005.md), [D-0005](decisions/D-0005.md)), VM | Machine profile format v1 with a validator. A twin of the owner's PC whose SMBIOS (T1), ESRT and FMP, including the lowest and last-attempt fields (T2), match the recorded Windows view. The RELIVE OVMF image builds reproducibly and installs nothing without a valid profile | Comparison with the physical H4/H5 views, preregistered (E4, T3). SMBIOS version 3.0 against 3.6 on the PC; types 1 and 3. Windows' view of the twin |
 | BIOS update, stage 0.3 | – | Not started. No write experiment, even virtual, before 0.2 closes |
 
 Next steps, in order:
 
-1. The Windows unattended install, A-36 (W2). If the product-key page remains, the owner chooses a key or evaluation media.
+1. The native lab ([D-0006](decisions/D-0006.md)): the lab profile, the `RELIVE-LAB` partition, a host-native runner under WHPX and new baselines. Then the Windows unattended install continues there (W2).
 2. The physical H4/H5 run when the owner reboots, then the twin comparison (E4).
 3. Ordinary Windows boots (W3, W4), then the identity, update and recovery review (I4) and the 0.2 gate (C1, C2).
 
@@ -160,6 +160,7 @@ Every claim, question, decision and iteration has a stable ID and is never delet
 | [D-0003](decisions/D-0003.md) | Route to installed-Windows evidence for the 0.2 gate | accepted |
 | [D-0004](decisions/D-0004.md) | Physical read-only experiments on the owner's PC with a dedicated USB stick | accepted |
 | [D-0005](decisions/D-0005.md) | Emulated machines: QEMU/OVMF machine profiles, including a twin of the owner's PC | accepted |
+| [D-0006](decisions/D-0006.md) | Lab environment: host-native QEMU with hardware acceleration, VM images on the lab USB disk, host-native builds | accepted |
 | [I-0001](iterations/I-0001.md) | Model the minimal maintenance state machine (Q-0001) | open |
 | [I-0002](iterations/I-0002.md) | Read-only UEFI inventory in controlled OVMF configurations (Q-0001) | in progress |
 | I-0003 | Reserved for the virtual BIOS-first 0.3 iteration (Q-0002, Q-0006) | not opened |

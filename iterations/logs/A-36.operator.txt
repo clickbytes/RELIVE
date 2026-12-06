@@ -1,0 +1,1 @@
+2026-12-06T23:11:34Z QMP quit sent on control.sock: run stopped by owner decision (2026-12-07, Polish: stop it now), not by a stop rule; last progress 4084 19037093888

@@ -20,6 +20,7 @@ flowchart TD
   R --> V[V Virtual BIOS-first 0.3]
   R --> H[H Physical read-only on the owner's PC]
   R --> E[E Emulated machines, D-0005]
+  R --> N[N Native lab, D-0006]
 
   D --> D1[D1 D-0003 item 1: environment]
   D --> D2[D2 D-0003 item 2: Windows media]
@@ -57,9 +58,16 @@ flowchart TD
   E --> E3[E3 OVMF build with RELIVE machine driver: ESRT and FMP]
   E --> E4[E4 Twin fidelity against the physical views, I-0005]
 
+  N --> N1[N1 Lab profile and RELIVE-LAB partition]
+  N --> N2[N2 Host-native QEMU runner and new baselines]
+  N --> N3[N3 Host-native EDK II build]
+
   D1 ==> W1
   D2 ==> W1
   W1 ==> W2
+  N1 ==> N2
+  N2 ==> W2
+  N3 -.-> V3
   W2 ==> W3
   W3 ==> W4
   D3 -.-> L2
@@ -108,6 +116,12 @@ One step at a time, each with a preregistration PR before any run and a result P
 5. **L1**: Debian ordinary boot in the VM, two repeats.
 6. **W1**: answer file and its sources.
 7. **W2**: the long unattended install run, in a detached runner. Do I1, I2, I3 and L2 while it runs.
+7a. **N1 to N3** (owner decision 2026-12-06, [D-0006](../decisions/D-0006.md); A-36 stopped):
+   - the lab profile and the `RELIVE-LAB` partition on the lab USB disk;
+   - a host-native runner under WHPX, with new baselines for the Debian boot, the Setup screen and the inventory;
+   - host-native builds.
+
+   W2 then continues on the new platform.
 8. **H4, H5**: physical runs, whenever the owner can reboot; the stick is ready. They are independent of the VM work. **E4** follows H6.
 9. **W3, W4**: Windows boots.
 10. **I4, H6**: identity, update and recovery review, now with the physical view.
@@ -130,6 +144,12 @@ Size is a planning estimate, not a measurement: **S** fits in part of a session,
 | W1.b | Draft the answer file. The account is fictional and its password is generated at run time and kept outside Git; the repo gets a template with a placeholder. Only the new VM disk is targeted; no network | Developer, Reviewer | S | Template merged after review |
 | W2.a | Preregister the install run: the A-29 configuration plus a new 64 GiB qcow2 and the answer-file media; a detached runner (tmux or a systemd user unit) so the run does not depend on the agent session; a screenshot every 60 s; an upper bound of 12 h | Researcher | S | Preregistration merged before the run |
 | W2.b | Run it. Record the duration, the outcome and the hashes of the disk and the variables; keep the disk image outside Git | Researcher | L | Result recorded either way |
+| W2.c | Re-run the unattended install on the D-0006 platform, with a new run ID and preregistration, after N2.b | Researcher | M | Result recorded either way |
+| N1.a | Lab profile `lab/lab.json` (`relive-lab/1`) with a validator and tests. Scripts find the lab partition by volume label | Developer | S | Profile, validator and tests merged |
+| N1.b | Add the `RELIVE-LAB` NTFS partition to the lab disk, with guards read from the profile. Verify the I-0004 stick files again afterwards | Developer; owner (UAC) | S | Partition present, stick `SHA256SUMS` all OK, recorded in I-0004 |
+| N2.a | Host-native runner in Python for Windows and Linux: the QEMU command from the profile, WHPX/KVM/TCG detection, QMP over TCP on Windows, the same observer | Developer | M | Runner and tests merged |
+| N2.b | Preregister and run new baselines on the D-0006 platform: Debian ordinary boot, Windows Setup screen, one inventory run | Researcher | M | Results recorded |
+| N3.a | Host-native EDK II build: detect the host; on Windows a Visual Studio toolchain at the pinned revision; two clean builds compared | Developer | M | Reproducibility recorded per toolchain |
 | W3.a | Two ordinary offline boots of the installed guest, from fresh overlays | Researcher | S | Two desktop or login screens captured, or the failure recorded |
 | W4.a | Boot after RELIVE inventory, as in L2 | Developer (UEFI), Researcher | S | Inventory output and the Windows login in one record |
 | I1.a | UEFI specification: FMP, ESRT and capsule update. Source records with version, sections and reading level | Researcher | M | Records in `sources/` |
@@ -218,7 +238,9 @@ Rows marked "earlier plan" use the node IDs of the plan merged in PR #7.
 | E4 | Preregistered (I-0005 T3); waiting for H4 and H5 | Field-by-field comparison with the physical views. The stick carries inventory 0.3.0 (I-0004 H2 amendment, #41 and #42), so the twin side is I2-twin |
 | L1 | Done | A-31 and A-32: two of two ordinary offline Debian boots reached the login prompt at about 45 s; base disk unchanged (I-0002) |
 | W1 | Done | W1.a: source record [S-0014](../sources/S-0014.md). W1.b: answer-file template and media script in `windows/` and `scripts/` (#38) |
-| W2 | A-33 refuted; A-36 preregistered | A-33 (I-0002) stopped at Setup's product-key page from 2 minutes in, and the stall rule applied at 60 minutes. The answer file was found, since the language page was skipped. A-36 tests `ProductKey`/`WillShowUI` `Never` without a key. If that fails too, the owner chooses between a key and evaluation media (D-0003 item 2) |
+| W2 | A-33 refuted; A-36 P1 supported, P2 inconclusive; continues after N2 | A-33 (I-0002) stopped at Setup's product-key page. A-36 (`WillShowUI` `Never`, no key) passed that page, partitioned the disk and reached the first reboot at 51 minutes. The owner stopped it at 69 minutes because TCG is too slow (D-0006). W2.c re-runs it under WHPX |
+| N | Decided 2026-12-06 ([D-0006](../decisions/D-0006.md)) | Host-native QEMU with WHPX, VM images on `RELIVE-LAB`, host-native builds, configurable through `lab/lab.json` |
+| N1, N2, N3 | N1 next | |
 | I1 | Done, with a limit | I1.b: [S-0015](../sources/S-0015.md), DSP0134 3.10.0, types 0 to 3. I1.a: S-0001, read 2026-12-05, plus [S-0016](../sources/S-0016.md), the EDK II headers. UEFI 2.11 chapter 23 could not be re-read (HTTP 403, Cloudflare challenge, not bypassed). Capsule update was not re-read |
 | I2 | Done | Inventory 0.3.0: SMBIOS types 0 to 3 from a whitelist, plus the FMP lowest and last-attempt fields. Two identical builds (`8b9f8668…`). I-0005: the remainder of T2-P1 is supported; regression clean |
 | I3 | Done | A-34 and A-35 (I-0002): two machines differing only in the fictional type 2 board version. The inventory and Linux report 1.0 and 1.1 exactly, and nothing else changed. All three predictions supported |
