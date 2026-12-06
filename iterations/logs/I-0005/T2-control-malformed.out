@@ -1,0 +1,83 @@
+fw_cfg override (unvalidated, test only): /mnt/d/Git/RELIVE/machines/tests/malformed-lowest-above-version.txt
+fw_cfg opt/org.relive/machine sha256=9759921b678595745227ec0244b8e75242ea1d49249548853ff22b81409468cf
+rehearsal workdir=T2-control-malformed bus=usb firmware=relive code=$HOME/relive-tools/edk2/Build/ReliveOvmfX64/DEBUG_GCC5/FV/OVMF_CODE.fd profile=none
+firmware code sha256=8372f53ddcc9f4a5e9c425c9b06d7dce70d3226391432563ae79f7f5af6a88f7 vars template sha256=5d2ac383371b408398accee7ec27c8c09ea5b74a0de0ceea6513388b15be5d1e
+QEMU emulator version 8.2.2 (Debian 1:8.2.2+ds-0ubuntu1.20)
+--- boot 1: qemu ended after 27 s 
+BdsDxe: starting Boot0001 "UEFI QEMU QEMU USB HARDDRIVE 1-0000:00:02.0-1" from PciRoot(0x0)/Pci(0x2,0x0)/USB(0
+RELIVE: H4 inventory written
+RELIVE: starting the Debian netinst kernel for the H5 read-only collection
+EFI stub: Loaded initrd from command line option
+debugcon: RELIVE machine: malformed profile; nothing installed
+--- boot 2: qemu ended after 64 s qemu-system-x86_64: terminating on signal 15 from pid 77789 (timeout)
+BdsDxe: starting Boot0001 "UEFI QEMU QEMU USB HARDDRIVE 1-0000:00:02.0-1" from PciRoot(0x0)/Pci(0x2,0x0)/USB(0
+RELIVE: H4 inventory written
+RELIVE: returning to firmware
+BdsDxe: starting Boot0000 "UiApp" from Fv(7CB8BDC9-F8EB-4F34-AAEA-3EE4AF6516A1)/FvFile(462CAA21-7614-4503-836E
+debugcon: RELIVE machine: malformed profile; nothing installed
+--- files in \relive and \relive\logs:
+::/relive/RELIVE.TAG
+::/relive/ReliveInventory.efi
+::/relive/logs/
+::/relive/logs/README.txt
+::/relive/logs/h4-inventory-repeat.txt
+::/relive/logs/h4-inventory.txt
+::/relive/logs/h5-linux.txt
+::/relive/run.nsh
+=== h4-inventory.txt
+RELIVE-H4
+UEFI Interactive Shell v2.2
+EDK II
+UEFI v2.70 (EDK II, 0x00010000)
+12/06/2026
+19:14:25 (LOCAL)
+RELIVE inventory 0.2.0 read-only begin
+PCI count=6
+FMP count=0
+ESRT absent
+RELIVE inventory end; returning to boot manager
+=== h4-inventory-repeat.txt
+RELIVE-H4 repeat
+UEFI Interactive Shell v2.2
+EDK II
+UEFI v2.70 (EDK II, 0x00010000)
+12/06/2026
+19:14:52 (LOCAL)
+RELIVE inventory 0.2.0 read-only begin
+PCI count=6
+FMP count=0
+ESRT absent
+RELIVE inventory end; returning to boot manager
+=== h5-linux.txt
+RELIVE-H5 version=1
+kernel=6.12.117+deb13-amd64
+rtc_utc=2026-12-06T19:14:40Z
+stick=/dev/sda1
+efi_fw_platform_size=64
+esrt_fw_resource_count=
+esrt_fw_resource_count_max=
+esrt_fw_resource_version=
+dmi bios_vendor=EDK II
+dmi bios_version=unknown
+dmi bios_date=02/02/2022
+dmi bios_release=0.0
+dmi board_vendor=
+dmi board_name=
+dmi board_version=
+dmi sys_vendor=QEMU
+dmi product_name=Standard PC (Q35 + ICH9, 2009)
+dmi product_version=pc-q35-8.2
+dmi product_family=
+dmi chassis_type=1
+efivarfs=mounted
+var SecureBoot absent
+var BootCurrent base64=BgAAAAEA
+var BootOrder base64=BwAAAAAAAQACAA==
+var BootNext absent
+=== decoded variables (attributes, then value)
+BootCurrent:  06 00 00 00 01 00
+BootOrder:  07 00 00 00 00 00 01 00 02 00
+=== sha256 of logs (absent file: hash of empty input)
+36675d371c1e7a4a423ddbda1e68bfdeae8718a160cdfdfdbd4ffcf6b50df511  h4-inventory.txt
+2c17c0698edbc903ea3d1fa2c69a27d272987cb36f0d0a3c6c6be12fe45cd924  h4-inventory-repeat.txt
+0458470bc5dc6ddb7a9b6e60148e397a02d88c68212b56d1fe096870b0c1b2b4  h5-linux.txt

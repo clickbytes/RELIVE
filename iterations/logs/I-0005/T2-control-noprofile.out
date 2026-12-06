@@ -1,0 +1,81 @@
+rehearsal workdir=T2-control-noprofile bus=usb firmware=relive code=$HOME/relive-tools/edk2/Build/ReliveOvmfX64/DEBUG_GCC5/FV/OVMF_CODE.fd profile=none
+firmware code sha256=8372f53ddcc9f4a5e9c425c9b06d7dce70d3226391432563ae79f7f5af6a88f7 vars template sha256=5d2ac383371b408398accee7ec27c8c09ea5b74a0de0ceea6513388b15be5d1e
+QEMU emulator version 8.2.2 (Debian 1:8.2.2+ds-0ubuntu1.20)
+--- boot 1: qemu ended after 27 s 
+BdsDxe: starting Boot0001 "UEFI QEMU QEMU USB HARDDRIVE 1-0000:00:02.0-1" from PciRoot(0x0)/Pci(0x2,0x0)/USB(0
+RELIVE: H4 inventory written
+RELIVE: starting the Debian netinst kernel for the H5 read-only collection
+EFI stub: Loaded initrd from command line option
+debugcon: RELIVE machine: no profile in fw_cfg; nothing installed
+--- boot 2: qemu ended after 64 s qemu-system-x86_64: terminating on signal 15 from pid 77676 (timeout)
+BdsDxe: starting Boot0001 "UEFI QEMU QEMU USB HARDDRIVE 1-0000:00:02.0-1" from PciRoot(0x0)/Pci(0x2,0x0)/USB(0
+RELIVE: H4 inventory written
+RELIVE: returning to firmware
+BdsDxe: starting Boot0000 "UiApp" from Fv(7CB8BDC9-F8EB-4F34-AAEA-3EE4AF6516A1)/FvFile(462CAA21-7614-4503-836E
+debugcon: RELIVE machine: no profile in fw_cfg; nothing installed
+--- files in \relive and \relive\logs:
+::/relive/RELIVE.TAG
+::/relive/ReliveInventory.efi
+::/relive/logs/
+::/relive/logs/README.txt
+::/relive/logs/h4-inventory-repeat.txt
+::/relive/logs/h4-inventory.txt
+::/relive/logs/h5-linux.txt
+::/relive/run.nsh
+=== h4-inventory.txt
+RELIVE-H4
+UEFI Interactive Shell v2.2
+EDK II
+UEFI v2.70 (EDK II, 0x00010000)
+12/06/2026
+19:12:52 (LOCAL)
+RELIVE inventory 0.2.0 read-only begin
+PCI count=6
+FMP count=0
+ESRT absent
+RELIVE inventory end; returning to boot manager
+=== h4-inventory-repeat.txt
+RELIVE-H4 repeat
+UEFI Interactive Shell v2.2
+EDK II
+UEFI v2.70 (EDK II, 0x00010000)
+12/06/2026
+19:13:19 (LOCAL)
+RELIVE inventory 0.2.0 read-only begin
+PCI count=6
+FMP count=0
+ESRT absent
+RELIVE inventory end; returning to boot manager
+=== h5-linux.txt
+RELIVE-H5 version=1
+kernel=6.12.117+deb13-amd64
+rtc_utc=2026-12-06T19:13:09Z
+stick=/dev/sda1
+efi_fw_platform_size=64
+esrt_fw_resource_count=
+esrt_fw_resource_count_max=
+esrt_fw_resource_version=
+dmi bios_vendor=EDK II
+dmi bios_version=unknown
+dmi bios_date=02/02/2022
+dmi bios_release=0.0
+dmi board_vendor=
+dmi board_name=
+dmi board_version=
+dmi sys_vendor=QEMU
+dmi product_name=Standard PC (Q35 + ICH9, 2009)
+dmi product_version=pc-q35-8.2
+dmi product_family=
+dmi chassis_type=1
+efivarfs=mounted
+var SecureBoot absent
+var BootCurrent base64=BgAAAAEA
+var BootOrder base64=BwAAAAAAAQACAA==
+var BootNext absent
+=== decoded variables (attributes, then value)
+BootCurrent:  06 00 00 00 01 00
+BootOrder:  07 00 00 00 00 00 01 00 02 00
+=== sha256 of logs (absent file: hash of empty input)
+d62415ec5ffc5c3b1c05bfc1ea8e251a4e3dd2aaa5f6bf53c3b5eab5650429c4  h4-inventory.txt
+d00df2efef9216271d228292976a49e76dd7b34b50f9bd7f58c0e5fa1e4229a1  h4-inventory-repeat.txt
+eb7e3833d842108ba8224ba85250ffa99ebba62fc33099f725dfe1af8d2b301a  h5-linux.txt

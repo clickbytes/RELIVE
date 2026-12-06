@@ -211,6 +211,8 @@ Rows marked "earlier plan" use the node IDs of the plan merged in PR #7.
 | E | Started 2026-12-06 | D-0005, Q-0007 |
 | E1 | Done | Profile format v1, validator and tests, twin and fictional profiles (PR #31) |
 | E2 | Done (SMBIOS through `rehearse_usb.sh`) | I-0005 T1: all three predictions supported. The general launcher moves to E3 |
+| E3 | Done | RELIVE OVMF image; two clean builds with identical hashes (`OVMF_CODE.fd` `8372f53d…`). I-0005 T2: twin ESRT and FMP visible to the inventory and to Linux; fail-closed controls supported. The FMP descriptors' lowest and last-attempt fields are not yet observed, because the inventory does not print them (#33 and this PR) |
+| E4 | Waiting for H4 and H5 | Field-by-field comparison with the physical views |
 | L, I, W, H6 | Ready to start | |
 | C, V | Not started | |
 
