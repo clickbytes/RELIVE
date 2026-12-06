@@ -6,6 +6,8 @@ Newest first. All entries belong to the unreleased 0.1.0 research draft; nothing
 
 ### 2026-12-06
 
+- **A-43 (Windows Setup screen, key at 2 s)**: refuted. The key reached the prompt, so the DVD boot started, but the screen then stayed on the boot manager's logo for the whole window, with the guest running. A-44 changes only the CPU model to `host`.
+
 - **N2.b, native baselines (A-39 to A-42)**:
   - Debian boots to its login prompt within 15 s under WHPX, two of two (A-39, A-40), against about 45 s under TCG. It also does so after the RELIVE inventory runs first (A-41). The base disk is unchanged in all three.
   - QEMU 11.1 reports SMBIOS 2.8 in a 2.1 entry point and `pc-q35-11.1`.
