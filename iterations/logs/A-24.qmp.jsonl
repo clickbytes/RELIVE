@@ -1,0 +1,54 @@
+{"QMP": {"capabilities": ["oob"], "version": {"package": "Debian 1:8.2.2+ds-0ubuntu1.20", "qemu": {"major": 8, "micro": 2, "minor": 2}}}, "elapsed_seconds": 0.0}
+{"elapsed_seconds": 0.0, "id": "cmd-3785664928632562", "return": {}}
+{"elapsed_seconds": 0.001, "id": "cmd-3785664928920255", "return": {"running": true, "singlestep": false, "status": "running"}}
+{"elapsed_seconds": 0.001, "sample": 0, "status": {"running": true, "singlestep": false, "status": "running"}}
+{"elapsed_seconds": 0.003, "id": "cmd-3785664929157943", "return": ""}
+{"elapsed_seconds": 0.003, "sample": 0, "screenshot": "screen-00.png"}
+{"elapsed_seconds": 15.001, "id": "cmd-3785679928492369", "return": {"running": true, "singlestep": false, "status": "running"}}
+{"elapsed_seconds": 15.001, "sample": 1, "status": {"running": true, "singlestep": false, "status": "running"}}
+{"elapsed_seconds": 15.004, "id": "cmd-3785679929063650", "return": ""}
+{"elapsed_seconds": 15.004, "sample": 1, "screenshot": "screen-01.png"}
+{"elapsed_seconds": 30.0, "id": "cmd-3785694928483578", "return": {"running": true, "singlestep": false, "status": "running"}}
+{"elapsed_seconds": 30.0, "sample": 2, "status": {"running": true, "singlestep": false, "status": "running"}}
+{"elapsed_seconds": 30.003, "id": "cmd-3785694928917802", "return": ""}
+{"elapsed_seconds": 30.003, "sample": 2, "screenshot": "screen-02.png"}
+{"elapsed_seconds": 45.0, "id": "cmd-3785709928468618", "return": {"running": true, "singlestep": false, "status": "running"}}
+{"elapsed_seconds": 45.001, "sample": 3, "status": {"running": true, "singlestep": false, "status": "running"}}
+{"elapsed_seconds": 45.004, "id": "cmd-3785709928968214", "return": ""}
+{"elapsed_seconds": 45.004, "sample": 3, "screenshot": "screen-03.png"}
+{"elapsed_seconds": 60.0, "id": "cmd-3785724928485069", "return": {"running": true, "singlestep": false, "status": "running"}}
+{"elapsed_seconds": 60.0, "sample": 4, "status": {"running": true, "singlestep": false, "status": "running"}}
+{"elapsed_seconds": 60.003, "id": "cmd-3785724928886768", "return": ""}
+{"elapsed_seconds": 60.003, "sample": 4, "screenshot": "screen-04.png"}
+{"elapsed_seconds": 75.0, "id": "cmd-3785739928479019", "return": {"running": true, "singlestep": false, "status": "running"}}
+{"elapsed_seconds": 75.001, "sample": 5, "status": {"running": true, "singlestep": false, "status": "running"}}
+{"elapsed_seconds": 75.003, "id": "cmd-3785739928955274", "return": ""}
+{"elapsed_seconds": 75.003, "sample": 5, "screenshot": "screen-05.png"}
+{"elapsed_seconds": 90.0, "id": "cmd-3785754928476297", "return": {"running": true, "singlestep": false, "status": "running"}}
+{"elapsed_seconds": 90.001, "sample": 6, "status": {"running": true, "singlestep": false, "status": "running"}}
+{"elapsed_seconds": 90.003, "id": "cmd-3785754928949696", "return": ""}
+{"elapsed_seconds": 90.003, "sample": 6, "screenshot": "screen-06.png"}
+{"elapsed_seconds": 105.0, "id": "cmd-3785769928485887", "return": {"running": true, "singlestep": false, "status": "running"}}
+{"elapsed_seconds": 105.0, "sample": 7, "status": {"running": true, "singlestep": false, "status": "running"}}
+{"elapsed_seconds": 105.003, "id": "cmd-3785769928937372", "return": ""}
+{"elapsed_seconds": 105.003, "sample": 7, "screenshot": "screen-07.png"}
+{"elapsed_seconds": 120.0, "id": "cmd-3785784928484055", "return": {"running": true, "singlestep": false, "status": "running"}}
+{"elapsed_seconds": 120.0, "sample": 8, "status": {"running": true, "singlestep": false, "status": "running"}}
+{"elapsed_seconds": 120.003, "id": "cmd-3785784928923323", "return": ""}
+{"elapsed_seconds": 120.004, "sample": 8, "screenshot": "screen-08.png"}
+{"elapsed_seconds": 135.0, "id": "cmd-3785799928462187", "return": {"running": true, "singlestep": false, "status": "running"}}
+{"elapsed_seconds": 135.001, "sample": 9, "status": {"running": true, "singlestep": false, "status": "running"}}
+{"elapsed_seconds": 135.004, "id": "cmd-3785799928986093", "return": ""}
+{"elapsed_seconds": 135.004, "sample": 9, "screenshot": "screen-09.png"}
+{"elapsed_seconds": 150.0, "id": "cmd-3785814928467751", "return": {"running": true, "singlestep": false, "status": "running"}}
+{"elapsed_seconds": 150.0, "sample": 10, "status": {"running": true, "singlestep": false, "status": "running"}}
+{"elapsed_seconds": 150.003, "id": "cmd-3785814928887262", "return": ""}
+{"elapsed_seconds": 150.003, "sample": 10, "screenshot": "screen-10.png"}
+{"elapsed_seconds": 165.0, "id": "cmd-3785829928500240", "return": {"running": true, "singlestep": false, "status": "running"}}
+{"elapsed_seconds": 165.001, "sample": 11, "status": {"running": true, "singlestep": false, "status": "running"}}
+{"elapsed_seconds": 165.003, "id": "cmd-3785829928975389", "return": ""}
+{"elapsed_seconds": 165.003, "sample": 11, "screenshot": "screen-11.png"}
+{"elapsed_seconds": 180.0, "id": "cmd-3785844928487416", "return": {"running": true, "singlestep": false, "status": "running"}}
+{"elapsed_seconds": 180.0, "sample": 12, "status": {"running": true, "singlestep": false, "status": "running"}}
+{"elapsed_seconds": 180.003, "id": "cmd-3785844928938798", "return": ""}
+{"elapsed_seconds": 180.003, "sample": 12, "screenshot": "screen-12.png"}

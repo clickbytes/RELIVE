@@ -5,9 +5,9 @@
 ```mermaid
 flowchart TD
   S[Safeguard prior work and reconcile with main] --> A[Reconcile I-0002 evidence and correct A-23 interpretation]
-  A --> B[Build state-driven QEMU observation harness]
-  B --> C[Pre-register A-24: Windows boot prompt and EFI start]
-  C --> D{Setup visible within the preregistered window?}
+  A --> B[Build QMP observation harness]
+  B --> C[Pre-register A-24: untouched Windows optical boot]
+  C --> D{Setup visible in 180 seconds?}
   D -- no --> E[Record inconclusive/failure and limits]
   E --> F{One testable cause remains?}
   F -- yes --> G[Pre-register one-factor retry] --> C
@@ -33,13 +33,13 @@ flowchart TD
 
 | Node | State | Evidence / next action |
 |---|---|---|
-| S — Reconcile prior work with current `main` | Complete locally | BIOS restart, POST confirmation and independent recovery are represented in the model and UI; historical records and fixture sources are in the worktree. PR review/merge remains. |
+| S — Reconcile prior work with current `main` | Complete | PR #5 was reviewed and merged as `35eeff3`; BIOS restart, POST confirmation and independent recovery are represented in the model and UI, with historical records retained. |
 | A — Review I-0002 / A-23 | Corrected | A-23 ended at ~37s and ~140s, before 180s. It is inconclusive; earlier records and original captures are retained. |
-| B — Observation harness | Pending | No QMP event-driven harness exists yet. The next attempt must capture state changes and input timing within the complete registered window. |
-| C — A-24 | Not run | Preregister before execution. Use fresh OVMF vars and swtpm state; original ISO read-only; no network or installation disk. |
+| B — Observation harness | Complete locally | `scripts/qmp_observe.py` records QMP events/status and a screenshot every 15 seconds without sending guest input. |
+| C — A-24 | Falsified | The 180-second no-input run showed the optical prompt and OVMF's Boot0001 timeout, not Setup. Repeated-key interference is not a sufficient explanation; preregister one timed keypress as the next one-factor retry. |
 | H–L — Windows ordinary boot and 0.2 gate | Open | Per the approved gate criterion, ordinary boot of installed Windows offline is required; Setup is only an intermediate milestone. Repeat Debian and Windows normal boots before closure. Require repeatable Windows and Debian normal boots plus reviewed platform identity/FMP/ESRT evidence. |
-| M — Q-0006 primary-source review | Pending 0.2 | Read cited standards and model-specific OEM documentation; record exact versions, sections read and limits before changing claim status. |
-| N–U — virtual BIOS-first 0.3 | Conditional | Start only after 0.2 closes and Q-0006 establishes an emulated platform update path with independent recovery. Preregister I-0003; repeat B-01–B-06 and B-02a from identical snapshots. |
+| M — Q-0002 primary-source review | Pending 0.2 | After 0.2 closes, read the relevant UEFI/PI and recovery specifications; record exact versions, sections read and limits before changing claim status or coding. |
+| N–U — virtual BIOS-first 0.3 | Conditional | After 0.2 closes, preregister I-0003 for Q-0002; build only a virtual platform update target with independent recovery and repeat B-01–B-06 and B-02a from identical snapshots. |
 
 ## Recording and merge rules
 
