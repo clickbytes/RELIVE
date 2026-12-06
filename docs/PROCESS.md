@@ -217,7 +217,9 @@ Rows marked "earlier plan" use the node IDs of the plan merged in PR #7.
 | E3 | Done | RELIVE OVMF image; two clean builds with identical hashes (`OVMF_CODE.fd` `8372f53d…`). I-0005 T2: twin ESRT and FMP visible to the inventory and to Linux; fail-closed controls supported. The FMP descriptors' lowest and last-attempt fields are not yet observed, because the inventory does not print them (#33, #34) |
 | E4 | Waiting for H4 and H5 | Field-by-field comparison with the physical views |
 | L1 | Done | A-31 and A-32: two of two ordinary offline Debian boots reached the login prompt at about 45 s; base disk unchanged (I-0002) |
-| L2, I, W, H6 | Ready to start | |
+| W1 | Done | W1.a: source record [S-0014](../sources/S-0014.md). W1.b: answer-file template and media script in `windows/` and `scripts/` (#38) |
+| W2 | Preregistered as A-33 | I-0002; the run starts after this PR is merged |
+| L2, I, H6 | Ready to start | |
 | C, V | Not started | |
 
 ## 7. Open points for the owner
