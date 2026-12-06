@@ -1,22 +1,47 @@
 # Outstanding work
 
-The active sequence and decision graph are in [RESEARCH_PLAN](docs/RESEARCH_PLAN.md). Current work is still in stage 0.2; no 0.3 update experiment has started.
+Updated 2026-12-06. Stage 0.2 (read-only) is still open, and no 0.3 update experiment has started. The order of work and the work graph are in [PROCESS](docs/PROCESS.md); research decisions are in [RESEARCH_PLAN](docs/RESEARCH_PLAN.md). Bold IDs are PROCESS nodes, unless marked as RESEARCH_PLAN nodes.
 
-- [x] **B — QMP observation harness** records VM status/events and screenshots on schedule without repeated blind key input.
-- [x] **C — A-24** used fresh OVMF vars and swtpm state, Windows ISO read-only, no network or installation disk, with 180 seconds of QMP/screenshots and no key input. See [I-0002](iterations/I-0002.md).
-- [x] **A-25 — Run the preregistered one-key test** (done: falsified, no Setup in 180 s; boot advanced to a spinner, then black; see [I-0002](iterations/I-0002.md)). Original item: after the visible Windows optical prompt. Change no other boot condition; success is a readable Setup screen. If it fails, document the remaining EFI start blocker and keep 0.2 open.
-- [x] **A-26 — same as A-25 but 900 s observation window**: run and falsified (56 identical black frames from 75 s to 900 s; see [I-0002](iterations/I-0002.md)). Next: preregister exactly one different factor (CPU model, SMM, display device or acceleration); no run before its prediction and falsifier are committed.
-- [x] **A-27 — read-only register probe** (A-26 conditions plus `info registers -a` from 90 s): prediction supported. The guest executes in ring 0 at high-half addresses while the screen stays black. Display output, not a halted guest, is now the leading question; see [I-0002](iterations/I-0002.md). Next: preregister one display-device change before running.
-- [x] **A-28 — virtio-vga instead of the default display** (everything else as A-27, 480 s): falsified; 29 identical black frames, guest still executing. Next: one different single factor (CPU model, SMM or acceleration), preregistered first; see [I-0002](iterations/I-0002.md).
-- [x] **A-29 — `-cpu Haswell` instead of `-cpu max`** (300 s): prediction supported; the Windows 11 Setup language screen is readable from about 105 s. One run only; see [I-0002](iterations/I-0002.md). Next: repeat to test repeatability, then preregister installation to a new VM disk and ordinary offline boot of the installed guest.
-- [x] **A-30 — repeat of A-29** (150 s): prediction supported; Setup screen again at 105 s, identical frame hash. Two of two with `-cpu Haswell`. Next: preregister Windows installation to a new VM disk, then ordinary offline boot of the installed guest; see [I-0002](iterations/I-0002.md).
-- [x] **Decide how to obtain an installed Windows guest:** decided in [D-0003](decisions/D-0003.md) (accepted 2026-12-06): TCG in the existing WSL environment, the current ISO as a disposable unactivated test VM, two ordinary boots plus one boot after RELIVE inventory per OS. Work order in [PROCESS](docs/PROCESS.md).
-- [ ] **Physical read-only on the owner's PC** under [D-0004](decisions/D-0004.md): prepare the USB stick, take the Windows-side snapshot, run the UEFI-shell inventory with handoff to Windows and the Debian netinst collection; record in I-0004. No firmware writes, setting or variable changes, or internal-disk writes. Progress: the H3 Windows snapshot is done (P1 supported). The H2 media are built and rehearsed in QEMU, P3 to P7 are preregistered, and the stick was written and verified on 2026-12-06. Next: one owner reboot through the one-time boot menu for H4 and H5.
-- [ ] **Emulated machines** under [D-0005](decisions/D-0005.md) (PROCESS track E): profile format and validator, a twin profile of the owner's PC from H3, fictional profiles, QEMU SMBIOS from a profile, then an OVMF build with a read-only RELIVE machine driver for the ESRT and FMP. Fidelity against the physical views is Q-0007 / I-0005. Progress: E1 to E3 are done. T1 (SMBIOS) and T2 (ESRT/FMP) are supported in the VM. Next: E4, the comparison with H4 and H5 after the owner's reboot. A small inventory extension would print the FMP descriptors' lowest and last-attempt fields.
-- [ ] Repeat and record ordinary offline boot of installed Windows. Setup alone is an intermediate milestone, not the 0.2 exit criterion.
+## Next, in order
+
+- [ ] **L1** — Debian ordinary offline boot in the VM, two repeats. Each boot uses a fresh overlay over the A-19 disk, whose recorded hash is checked first.
+- [ ] **W1** — read Microsoft's unattended Windows Setup reference and record the reading level in a source record. Then write an answer-file template with a fictional local account and no network.
+- [ ] **W2** — preregister and run the unattended Windows install under TCG, in a detached runner ([D-0003](decisions/D-0003.md)). While it runs:
+  - **I1**: read the UEFI and SMBIOS specifications.
+  - **I2**: make the inventory print SMBIOS types 0 to 2, read-only. It can also print the FMP descriptors' lowest and last-attempt fields, which I-0005 T2 left unobserved.
+  - **I3**: the fictional board-version pair from `machines/`.
+  - **L2**: Debian boot after the RELIVE inventory.
+- [ ] **H4, H5** — physical read-only run on the owner's PC under [D-0004](decisions/D-0004.md): one reboot through the one-time boot menu. The stick is written and verified, and P3 to P7 are preregistered in [I-0004](iterations/I-0004.md). No firmware writes, no setting or variable changes, no internal-disk writes. Then **H6**: compare the three views in I-0004.
+- [ ] **E4** — compare the twin with the physical views field by field ([I-0005](iterations/I-0005.md), [Q-0007](questions/Q-0007.md)). Extend the twin profile only from recorded observations, for example SMBIOS types 1 and 3.
+- [ ] **W3, W4** — repeat and record ordinary offline boot of the installed Windows, then a boot after the RELIVE inventory. Setup alone is an intermediate milestone, not the 0.2 exit criterion.
+- [ ] **I4** — review the observed Debian and Windows boot paths and the platform FMP/ESRT identity against primary specifications and model-specific OEM documentation.
+- [ ] **C1, C2** — close 0.2 only after repeatable ordinary offline Debian and Windows boots and reviewed platform identity, FMP/ESRT, supported-update and independent-recovery evidence. Otherwise list the gaps.
+- [ ] **V1 to V3** — after 0.2 closes:
+  1. Open I-0003 for Q-0002 and Q-0006.
+  2. Read the relevant UEFI/PI and recovery specifications before any implementation.
+  3. Preregister the virtual BIOS-first 0.3 target, its independent recovery and the failure points B-01 to B-06 and B-02a.
+  4. Run only against disposable VM images (E3 machines). No real firmware writes.
+
+## Standing
+
 - [ ] Complete A-04 only if a controlled revision-only device fixture becomes available; otherwise keep it explicitly unrun.
-- [ ] Review the observed Debian and Windows boot paths and platform FMP/ESRT identity against primary specifications and model-specific OEM documentation.
-- [ ] Close 0.2 only after repeatable ordinary offline Debian and Windows boots and reviewed platform identity, FMP/ESRT, supported-update and independent-recovery evidence.
-- [ ] After 0.2 closes, open I-0003 for Q-0002 and read the relevant UEFI/PI and recovery specifications before implementation.
-- [ ] Preregister the virtual BIOS-first 0.3 target, independent recovery and failure points B-01–B-06/B-02a; then run only against disposable VM images. No real firmware writes.
 - [ ] Keep later cost/support, repository trust and offline import, driver, licensing and lifecycle questions deferred until evidence and scope justify them.
+
+## Done
+
+Details and limits are in the linked records.
+
+- [x] **RESEARCH_PLAN B — QMP observation harness**: records VM status, events and screenshots on a schedule, without repeated blind key input.
+- [x] **RESEARCH_PLAN C — A-24**: fresh OVMF variables and swtpm state, Windows ISO read-only, no network or installation disk, 180 s of QMP observation and screenshots, no key input. Optical prompt only, no Setup. [I-0002](iterations/I-0002.md)
+- [x] **A-25**: one key at the optical prompt. Falsified: a spinner, then black, and no Setup in 180 s.
+- [x] **A-26**: A-25 with a 900 s window. Falsified: black from 75 s to 900 s.
+- [x] **A-27**: read-only register probe. Supported: the guest executes in ring 0 while the screen is black.
+- [x] **A-28**: `virtio-vga` instead of the default display. Falsified: still black, and the guest keeps executing.
+- [x] **A-29**: `-cpu Haswell` instead of `-cpu max`. Supported: the Windows 11 Setup screen is readable from about 105 s.
+- [x] **A-30**: repeat of A-29. Supported: the same screen at 105 s, with an identical frame hash.
+- [x] **D1 to D3**: the route to an installed Windows guest was decided in [D-0003](decisions/D-0003.md). It uses TCG in the existing WSL environment and the current ISO as a disposable, unactivated test VM. The evidence per OS is two ordinary boots plus one boot after the RELIVE inventory.
+- [x] **H1**: physical read-only scope decided in [D-0004](decisions/D-0004.md).
+- [x] **H3**: Windows-side read-only snapshot of the owner's PC; P1 supported ([I-0004](iterations/I-0004.md)).
+- [x] **H2**: boot stick with the UEFI Shell, the RELIVE inventory and the Debian netinst collection. It was rehearsed in QEMU (over USB, with Secure Boot-capable firmware, and as a SATA negative test), then written and verified on 2026-12-06.
+- [x] **E1, E2**: machine profile format v1 with a validator and tests; twin and fictional profiles; QEMU SMBIOS from a profile. I-0005 T1 supported.
+- [x] **E3**: RELIVE OVMF image with a read-only machine driver. It gives the ESRT and FMP from the profile and is fail-closed; the build is reproducible. I-0005 T2 supported for the observed fields.

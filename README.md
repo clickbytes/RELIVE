@@ -8,9 +8,15 @@ An open, offline-first research project for simpler BIOS/UEFI updates, hardware 
 
 > Your hardware. One maintenance path. A history you can read.
 
-**Status:** v0.1.0 research draft. Browser simulation and read-only QEMU/OVMF experiments include Debian offline login and synthetic FMP/ESRT fixtures; Windows ordinary boot and the 0.2 gate remain open. No physical firmware update, recovery or manufacturer adoption is validated.
+**Status (2026-12-06):** v0.1.0 research draft; stage 0.2 is open. The evidence so far:
 
-[Prototype](#try-it) · [BIOS first](#bios-first) · [Architecture](#where-relive-lives) · [Second-hand hardware](#hardware-should-have-a-mileage-too) · [Roadmap](#roadmap)
+- a browser model;
+- read-only experiments in QEMU/OVMF, including an emulated twin of a real PC;
+- one read-only snapshot of that PC, taken from Windows.
+
+No firmware has been written, and no physical update, recovery or manufacturer adoption has been validated. [Project state](#project-state)
+
+[Prototype](#try-it) · [Project state](#project-state) · [BIOS first](#bios-first) · [Architecture](#where-relive-lives) · [Second-hand hardware](#hardware-should-have-a-mileage-too) · [Roadmap](#roadmap) · [Records](#records-and-ids)
 
 ## BIOS first
 
@@ -82,22 +88,102 @@ Clone the repository, open [prototype/index.html](prototype/index.html) locally 
 ```sh
 git clone https://github.com/clickbytes/RELIVE.git
 cd RELIVE
-node --test prototype/model.test.js
+node --test prototype/model.test.js                      # model tests
+python -m unittest discover -s scripts -p "test_*.py"    # machine profile validator tests
+python scripts/check_local_links.py                      # local links in Markdown and HTML
 ```
 
-**Research evidence:** read-only QEMU/OVMF evidence through A-24 is recorded in [I-0002](iterations/I-0002.md) and [the execution record](docs/EMULATED_ALPHA_RUNS.md). Debian offline login was observed; Windows ordinary boot remains unverified, so stage 0.2 is open. See the [active research plan](docs/RESEARCH_PLAN.md). No physical BIOS writes or hardware recovery are validated. GPU lifetime counters and factory drivers are future work.
+The QEMU/OVMF experiments need WSL or Linux with QEMU, OVMF and EDK II. Their exact commands and hashes are in the iteration records. [Machine profiles](machines/README.md) explains how to start an emulated machine.
 
 [Prototype notes](prototype/README.md) · [Demo publication](docs/DEMO_PUBLICATION.md)
+
+## Project state
+
+Updated 2026-12-06 (`main` after PR #34). Each piece of evidence is labelled as one of:
+
+- **model**: the JavaScript simulation;
+- **VM**: an observation in QEMU/OVMF;
+- **spec**: a reading of a specification;
+- **physical**: something read on the owner's PC.
+
+A VM observation is never treated as hardware evidence.
+
+| Area | Works | Open |
+|---|---|---|
+| Model ([I-0001](iterations/I-0001.md)) | Browser prototype of BIOS discovery, approval, restart, POST confirmation and independent recovery, including failures; 22/22 model tests | Abstract only: no real flash, trust, power loss or hardware I/O |
+| Read-only UEFI inventory ([I-0002](iterations/I-0002.md)), VM | `ReliveInventory` lists PCI identity, FMP and ESRT. Fictional PCI-linked FMP/ESRT fixtures work, malformed data stays bounded, and a fresh boot shows nothing left behind (A-01 to A-10) | A-04 unrun: no revision-only device fixture |
+| Ordinary offline boot (the 0.2 gate), VM | Debian 13.8 installed and booted offline to a login prompt (A-19). The Windows 11 Setup screen was reached with `-cpu Haswell` in two of two runs (A-29, A-30) | Debian repeats (L1). Windows install and ordinary boot of the installed system (track W, [D-0003](decisions/D-0003.md)) |
+| Physical read-only ([I-0004](iterations/I-0004.md), [D-0004](decisions/D-0004.md)), physical | Windows-side snapshot of the owner's PC: Gigabyte Z690 GAMING X DDR4, AMI BIOS F31b, four ESRT entries (H3). Boot stick built, rehearsed in QEMU and written (H2) | UEFI-shell and Linux views (H4, H5) wait for one reboot by the owner |
+| Emulated machines ([I-0005](iterations/I-0005.md), [D-0005](decisions/D-0005.md)), VM | Machine profile format v1 with a validator. A twin of the owner's PC whose SMBIOS (T1), ESRT and FMP (T2) match the recorded Windows view. The RELIVE OVMF image builds reproducibly and installs nothing without a valid profile | Comparison with the physical H4/H5 views (E4). SMBIOS types 1 and 3. Windows' view of the twin |
+| BIOS update, stage 0.3 | – | Not started. No write experiment, even virtual, before 0.2 closes |
+
+Next steps, in order:
+
+1. Debian repeats (L1).
+2. Windows answer file and unattended install (W1, W2).
+3. The physical H4/H5 run when the owner reboots, then the twin comparison (E4).
+
+The full work graph is in [PROCESS](docs/PROCESS.md), and research decisions are in [RESEARCH_PLAN](docs/RESEARCH_PLAN.md). GPU lifetime counters and factory drivers are future work.
 
 ## Research & contribute
 
 | Area | Read more |
 | --- | --- |
 | Hypothesis and BIOS-first decision | [HYPOTHESIS](HYPOTHESIS.md) · [D-0002](decisions/D-0002.md) |
-| Research questions and work | [OPEN_QUESTIONS](OPEN_QUESTIONS.md) · [TODO](TODO.md) |
-| Experiment design and results | [Scenarios](docs/EMULATED_ALPHA_SCENARIOS.md) · [Execution record](docs/EMULATED_ALPHA_RUNS.md) · [I-0001](iterations/I-0001.md) |
+| Research questions and work | [OPEN_QUESTIONS](OPEN_QUESTIONS.md) · [TODO](TODO.md) · [Changelog](CHANGELOG.md) |
+| Plan, roles and review | [PROCESS](docs/PROCESS.md) (work graph, git flow, progress ledger) · [RESEARCH_PLAN](docs/RESEARCH_PLAN.md) · [Version gates](VERSIONS.md) |
+| Experiment design and results | [Scenarios](docs/EMULATED_ALPHA_SCENARIOS.md) · [Execution record](docs/EMULATED_ALPHA_RUNS.md) · [I-0002](iterations/I-0002.md) · [I-0004](iterations/I-0004.md) · [I-0005](iterations/I-0005.md) |
+| Emulated machines | [Machine profiles](machines/README.md) · [UEFI code](uefi/README.md) |
 | Contribution and visual guidelines | [AGENTS](AGENTS.md) · [Design guidelines](docs/DESIGN_GUIDELINES.md) |
 
 Firmware developers, hardware engineers, repair specialists and researchers are welcome. Finish the open read-only gate and investigate [Q-0006](questions/Q-0006.md) before any write experiment. Record evidence, failures and limitations.
+
+## Records and IDs
+
+Every claim, question, decision and iteration has a stable ID and is never deleted. A refuted or superseded record stays, with its evidence appended. [IDS.txt](IDS.txt) lists the IDs in the order they were allocated, and [templates/](templates/) holds the record formats.
+
+| ID | Title | Status |
+| --- | --- | --- |
+| [C-0001](claims/C-0001.md) | Pre-boot coordination may update a supported subset without kernel changes | open |
+| [C-0002](claims/C-0002.md) | Normal boot must be independent of external services | assumed |
+| [C-0003](claims/C-0003.md) | Common device interfaces may reduce per-vendor OS drivers | open |
+| [C-0004](claims/C-0004.md) | A recoverable pre-boot motherboard BIOS update path is feasible | open |
+| [Q-0001](questions/Q-0001.md) | Which consumer components expose pre-boot updates? | open |
+| [Q-0002](questions/Q-0002.md) | What recovery and trust profile is sufficient? | open |
+| [Q-0003](questions/Q-0003.md) | Can factory baseline support be OS-independent? | open, deferred |
+| [Q-0004](questions/Q-0004.md) | Can repository trust survive vendor exit? | open, deferred |
+| [Q-0005](questions/Q-0005.md) | Which lifecycle counters are reliable and private? | open, deferred |
+| [Q-0006](questions/Q-0006.md) | Can a motherboard safely update its own BIOS/UEFI before OS boot? | open; primary product question |
+| [Q-0007](questions/Q-0007.md) | How faithfully can an emulated machine reproduce a real PC's pre-boot identity? | open |
+| [D-0001](decisions/D-0001.md) | Start with optional offline-first UEFI maintenance | accepted |
+| [D-0002](decisions/D-0002.md) | BIOS First: platform firmware before peripheral expansion | accepted |
+| [D-0003](decisions/D-0003.md) | Route to installed-Windows evidence for the 0.2 gate | accepted |
+| [D-0004](decisions/D-0004.md) | Physical read-only experiments on the owner's PC with a dedicated USB stick | accepted |
+| [D-0005](decisions/D-0005.md) | Emulated machines: QEMU/OVMF machine profiles, including a twin of the owner's PC | accepted |
+| [I-0001](iterations/I-0001.md) | Model the minimal maintenance state machine (Q-0001) | open |
+| [I-0002](iterations/I-0002.md) | Read-only UEFI inventory in controlled OVMF configurations (Q-0001) | in progress |
+| I-0003 | Reserved for the virtual BIOS-first 0.3 iteration (Q-0002, Q-0006) | not opened |
+| [I-0004](iterations/I-0004.md) | Physical read-only views of the owner's PC: Windows, UEFI shell and Debian (Q-0001) | in progress |
+| [I-0005](iterations/I-0005.md) | Twin fidelity: the emulated twin of the owner's PC against the physical views (Q-0007) | in progress |
+
+Other numbering schemes:
+
+- `S-0001`…: sources, in [sources/README.md](sources/README.md).
+- `A-01`… and `B-01`…: alpha experiment cases, in [EMULATED_ALPHA_SCENARIOS](docs/EMULATED_ALPHA_SCENARIOS.md). The A cases are the read-only 0.2 runs recorded in I-0002, and the B cases are the planned 0.3 update and failure cases.
+- Plan nodes such as `H2`, `E3` and `W1`: tracks and tasks of the work graph in [PROCESS](docs/PROCESS.md). They also name branches, commit scopes and PR titles.
+- Predictions are numbered inside their iteration, for example `P3` in I-0004 or `T2-P1` in I-0005.
+
+## Repository map
+
+| Path | Contents |
+| --- | --- |
+| [`claims/`](claims/), [`questions/`](questions/), [`decisions/`](decisions/), [`iterations/`](iterations/) | Research records; raw logs for the iterations are in `iterations/logs/` |
+| [`docs/`](docs/) | Design, process, plan, scenarios and execution record |
+| [`prototype/`](prototype/) | Browser model and its tests (offline) |
+| [`uefi/`](uefi/) | EDK II code: the read-only inventory, FMP/ESRT fixtures, the RELIVE machine driver and the files for the boot stick |
+| [`machines/`](machines/) | Machine profiles for emulated machines, with their format |
+| [`scripts/`](scripts/) | Profile validator, OVMF build, stick staging and rehearsal, QMP observer, link checker |
+| [`sources/`](sources/) | Prior-art and specification reading queue |
+| [`assets/`](assets/) | Original SVG figures |
 
 Research workflow adapted from [clickbytes/research-boilerplate](https://github.com/clickbytes/research-boilerplate). Code and original graphics: MIT; research documentation: CC BY 4.0. Third-party firmware is not included or relicensed. [Licenses](LICENSES/).

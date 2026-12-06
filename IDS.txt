@@ -1,4 +1,5 @@
-# Record identifiers (lightweight bootstrap)
+# Record identifiers (lightweight bootstrap), in allocation order.
+# Titles and status: README.md, section "Records and IDs".
 C-0001
 C-0002
 C-0003

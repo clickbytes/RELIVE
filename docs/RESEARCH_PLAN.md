@@ -2,6 +2,10 @@
 
 **Status:** active research plan; updated 2026-12-06. BIOS First is the accepted direction in [D-0002](../decisions/D-0002.md). Evidence stays in the iteration and execution records; this graph identifies the next observable decision.
 
+**Current position:** past D. The Windows Setup screen was reached (A-29, A-30), so the next node on this graph is H, installing Windows to a new VM disk. Done nodes are shaded, including the retry loop E to G that A-25 to A-28 went through.
+
+The letters in this graph and its ledger belong to this file only. The work graph in [PROCESS](PROCESS.md) uses its own track IDs: D, L, W, I, C, V, H and E. Rows below that refer to it say "PROCESS", for example "PROCESS E". Where the two files disagree about research content, this file wins.
+
 ```mermaid
 flowchart TD
   S[Safeguard prior work and reconcile with main] --> A[Reconcile I-0002 evidence and correct A-23 interpretation]
@@ -27,6 +31,8 @@ flowchart TD
   Q --> R{All results repeat from same baseline?}
   R -- no --> T[Record failure and next hypothesis] --> O
   R -- yes --> U[Close virtual 0.3 with review]
+  classDef done fill:#d9ead3,stroke:#6a9955,color:#1b1b1b
+  class S,A,B,C,D,E,F,G done
 ```
 
 ## Work ledger
@@ -43,8 +49,9 @@ flowchart TD
 | C4 — A-28 | Falsified | `virtio-vga` instead of the default display, 480 s: still black from 60 s; guest keeps executing in ring 0. Display device is not sufficient. Next one-factor retry (CPU model, SMM or acceleration) must be preregistered first. |
 | C5 — A-29 | Prediction supported | `-cpu Haswell` instead of `-cpu max`: readable Windows 11 Setup screen from about 105 s (first ever). Single run; repeat before relying on it. Then H: install to a new VM disk. |
 | C6 — A-30 | Prediction supported | Repeat of A-29: Setup again at 105 s, identical frame hash; two of two with `-cpu Haswell`. Next: H (install to a new VM disk) and ordinary offline boot. |
-| H–L — Windows ordinary boot and 0.2 gate | Open | Route to an installed Windows guest is accepted in [D-0003](../decisions/D-0003.md) (2026-12-06); the work order is in [PROCESS](PROCESS.md). Physical read-only work is separate evidence under [D-0004](../decisions/D-0004.md). Per the approved gate criterion, ordinary boot of installed Windows offline is required; Setup is only an intermediate milestone. Repeat Debian and Windows normal boots before closure. Require repeatable Windows and Debian normal boots plus reviewed platform identity/FMP/ESRT evidence. |
-| E — Emulated machines (PROCESS track E) | Started 2026-12-06 | Owner's direction, recorded in [D-0005](../decisions/D-0005.md): QEMU/OVMF machine profiles, including a twin of the owner's PC built from recorded observations. The twin's fidelity is question [Q-0007](../questions/Q-0007.md). It becomes the disposable platform for N–U. VM observations only. |
+| H–L — Windows ordinary boot and 0.2 gate | Open; next is H | Route to an installed Windows guest is accepted in [D-0003](../decisions/D-0003.md) (2026-12-06); the work order is in [PROCESS](PROCESS.md). Physical read-only work is separate evidence under [D-0004](../decisions/D-0004.md). Per the approved gate criterion, ordinary boot of installed Windows offline is required; Setup is only an intermediate milestone. Repeat Debian and Windows normal boots before closure. Require repeatable Windows and Debian normal boots plus reviewed platform identity/FMP/ESRT evidence. |
+| PROCESS H — Physical read-only on the owner's PC | H1 to H3 done; H4 and H5 wait for the owner's reboot | Under [D-0004](../decisions/D-0004.md), recorded in [I-0004](../iterations/I-0004.md). The Windows-side snapshot is recorded (H3), and the boot stick is written and verified (H2). This is separate evidence for Q-0001 and Q-0006 and does not count towards the 0.2 gate. |
+| PROCESS E — Emulated machines | E1 to E3 done; E4 waits for H4 and H5 | Owner's direction, recorded in [D-0005](../decisions/D-0005.md): QEMU/OVMF machine profiles, including a twin of the owner's PC built from recorded observations. The twin's fidelity is question [Q-0007](../questions/Q-0007.md), studied in [I-0005](../iterations/I-0005.md). T1 (SMBIOS) and T2 (ESRT and FMP) were supported, and the RELIVE OVMF image builds reproducibly. It becomes the disposable platform for N–U. VM observations only. |
 | M — Q-0002 primary-source review | Pending 0.2 | After 0.2 closes, read the relevant UEFI/PI and recovery specifications; record exact versions, sections read and limits before changing claim status or coding. |
 | N–U — virtual BIOS-first 0.3 | Conditional | After 0.2 closes, preregister I-0003 for Q-0002; build only a virtual platform update target with independent recovery and repeat B-01–B-06 and B-02a from identical snapshots. |
 
