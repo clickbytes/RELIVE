@@ -17,3 +17,6 @@ D-0003
 D-0004
 # I-0003 is reserved for the 0.3 iteration (Q-0002, Q-0006)
 I-0004
+D-0005
+Q-0007
+# I-0005 is reserved for Q-0007 (track E, D-0005)
