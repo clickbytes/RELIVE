@@ -4,67 +4,80 @@
 
 **Resilient Electronics Lifecycle, Initialization & Versioning Ecosystem**
 
-An open, offline-first research project that starts with simpler motherboard BIOS/UEFI updates and gradually expands to other hardware.
+An open, offline-first research project for simpler BIOS/UEFI updates, hardware maintenance and long-term device independence.
 
-> What if updating your motherboard BIOS was as simple as opening its setup screen, checking for a compatible update and approving it — without an operating system?
+> Your hardware. One maintenance path. A history you can read.
 
-**Status: v0.1.0 research draft / theoretical prototype.** No physical firmware has been flashed, hardware compatibility certified or manufacturer adoption demonstrated.
+**Status:** v0.1.0 research draft. Browser simulation and partial read-only QEMU/OVMF experiments exist; no physical firmware update, recovery or manufacturer adoption is validated.
 
-[Try the prototype](#try-the-theoretical-prototype) · [Architecture](docs/ARCHITECTURE.md) · [Roadmap](VERSIONS.md) · [Contribute](#contribute)
-
-## The problem
-
-Updating a PC assembled from different manufacturers often means identifying exact hardware revisions, locating separate utilities and handling incompatible update or recovery procedures. RELIVE explores a common owner-facing maintenance path that uses existing device mechanisms wherever possible.
-
-![Figure 4 — Typical fragmented maintenance compared with the proposed single RELIVE maintenance path](assets/04-relive-before-after.svg)
-
-The first practical goal is deliberately narrow: a recoverable, owner-approved BIOS/UEFI update path for a **supported subset of motherboards**. Then extend the same maintenance experience to supported SSDs, graphics cards and other components. The long-term goal is hardware that remains useful independently of vendor servers, accounts and the availability of the internet.
+[Prototype](#try-it) · [BIOS first](#bios-first) · [Architecture](#where-relive-lives) · [Second-hand hardware](#hardware-should-have-a-mileage-too) · [Roadmap](#roadmap)
 
 ## BIOS first
 
-![Figure 6 — The motherboard updates itself before the coordinator expands to peripheral devices](assets/06-relive-bios-first.svg)
+Updating a motherboard should be as simple as opening its setup screen, finding the right BIOS and approving the update. RELIVE starts here, then expands to supported SSDs, GPUs and other components.
 
-RELIVE would identify the exact motherboard model and revision, check the installed BIOS version, find an authorized compatible package online or locally, and ask the owner before applying it through the platform's supported update mechanism. A restart confirms the result; independent recovery must remain available if the new firmware cannot boot. Existing OEM tools and UEFI mechanisms are the starting point, not something to bypass. See [BIOS update design](docs/BIOS_UPDATE.md).
+![Figure 4 — Conventional maintenance and the proposed RELIVE experience](assets/04-relive-before-after.svg)
+
+![Figure 6 — Platform firmware first, independent recovery, then component expansion](assets/06-relive-bios-first.svg)
+
+The first goal is safe, recoverable BIOS/UEFI maintenance for supported motherboards, not a universal updater. [BIOS update design](docs/BIOS_UPDATE.md)
 
 ## Where RELIVE lives
 
-![Figure 1 — Proposed motherboard UEFI placement and normal offline boot bypass](assets/01-relive-placement.svg)
+![Figure 1 — Proposed UEFI placement and normal offline boot path](assets/01-relive-placement.svg)
 
-RELIVE is proposed as an optional maintenance application late in UEFI DXE/BDS, after essential platform initialization and before OS handoff. It is not a new operating system, a kernel driver or a mandatory extra processor. Ordinary boot bypasses maintenance and does not query the network; existing operational buses and OS drivers remain unchanged.
+An optional maintenance layer after essential platform initialization and before OS handoff. No new operating system, kernel driver or mandatory extra processor. Ordinary boot bypasses maintenance and never needs the internet.
 
-This is the initial placement candidate, not an installed motherboard feature. A post-POST application cannot repair every no-POST failure. See the [architecture and alternatives](docs/ARCHITECTURE.md) and [conditional research plan](docs/ROADMAP_2027_2031.md).
+![Figure 2 — Online and local package discovery, verification, approval and recovery](assets/02-relive-update-flow.svg)
 
-## How it works
+Repositories supply packages, not control. RELIVE verifies exact hardware compatibility and authorized firmware, asks the owner, and delegates to a supported update engine. Unknown compatibility or recovery means no write.
 
-![Figure 2 — Proposed repository, local import, verification, approval, activation and recovery flow](assets/02-relive-update-flow.svg)
+[Architecture](docs/ARCHITECTURE.md) · [Security](docs/SECURITY.md)
 
-RELIVE would discover devices locally, match exact hardware and firmware identities, verify authenticated metadata and publisher authorization, and obtain owner approval before any supported write. Updates may be imported from a local package or discovered through optional federated repositories. Unsupported devices remain unmanaged, not falsely reported as current.
+## Better hardware. Your choice.
 
-Repositories distribute packages; they do not control the machine. Unknown compatibility, insufficient recovery support or an untrusted package must prevent a write, not ordinary offline use. Actual recovery depends on the device and platform. See the [security and failure model](docs/SECURITY.md).
+![Figure 5 — Conventional and optional RELIVE-enabled motherboards](assets/05-relive-optional-hardware.svg)
 
-## Design principles
+Manufacturers could sell conventional and RELIVE-enabled hardware side by side. A possible small premium pays for additional engineering, recovery and support — never for permission to use the device. Actual costs and demand are unknown.
 
-| Principle | Requirement |
-| --- | --- |
-| Offline first | No network, account, activation, subscription or vendor availability required for ordinary operation. Local package import remains possible. |
-| Open standard | Public specification, open reference implementations and repository software; third-party firmware may remain proprietary. |
-| Owner controlled | No forced updates, remote lock or resale restriction. Local trust policy and explicit maintenance approval. |
-| Safe by design | Exact target matching, authenticated packages and supported recovery; reject unsafe writes. |
-| Factory ready | New conforming hardware should provide locally available baseline operational support, through firmware and a documented class interface or an appropriate embedded default driver. A compatible host implementation is still needed. |
-| Evolutionary | Reuse existing standards, preserve legacy operation and independently version optional capabilities. |
-| Repair and privacy | Local, optional condition reporting with no application logs or owner tracking; protect repair and resale freedom. |
+## Hardware should have a mileage, too.
 
-## Optional hardware feature
+When buying a used car, you can check its mileage. When buying a used GPU, its operating history is often unknown.
 
-![Figure 5 — Two illustrative motherboards for sale, conventional and RELIVE-enabled](assets/05-relive-optional-hardware.svg)
+![Figure 7 — Four illustrative new and used GPU listings with and without RELIVE](assets/07-relive-market-comparison.svg)
 
-Manufacturers could sell conventional and RELIVE-enabled motherboards side by side. The latter might cost a little more for additional engineering, safer recovery and longer support. The exact premium and demand are unknown; compatibility and features would need validation. Both products remain functional offline, without subscriptions or activation.
+An optional RELIVE Life profile could provide local operating hours, workload and temperature exposure, and maintenance history. The data stays with the device, not a cloud account or previous owner.
 
-**Pay for better hardware, not for permission to use it.**
+![Figure 9 — Two equally priced used GPUs with different illustrative operating histories](assets/09-relive-used-gpu-comparison.svg)
 
-## Try the theoretical prototype
+<details>
+<summary>Explore the proposed lifetime report and device lifecycle</summary>
 
-Clone the repository and open [prototype/index.html](prototype/index.html) in a browser. No installation, backend, internet or hardware access is required.
+![Figure 8 — Example device lifetime report with odometer and exposure distributions](assets/08-relive-hardware-odometer.svg)
+
+![Figure 10 — Device history through production, ownership, maintenance and resale](assets/10-relive-device-lifecycle.svg)
+
+</details>
+
+All prices, devices and counters above are fictional. Exposure is not proof of damage, mining or remaining lifespan. Reports need defined measurement coverage, provenance and integrity checks. No resale restrictions. [Lifecycle design](docs/LIFECYCLE.md)
+
+## Principles
+
+**Offline first · Open source · Owner controlled · Safe updates · Right to repair · Voluntary adoption**
+
+No mandatory account, activation, subscription, telemetry or vendor availability. New conforming hardware should eventually provide locally available baseline operational support, through firmware, documented class interfaces or appropriate factory-resident drivers. Compatible host support is still required. Existing devices retain their normal operation.
+
+## Roadmap
+
+![Figure 3 — BIOS-first evidence-gated roadmap and later optional profiles](assets/03-relive-roadmap.svg)
+
+Build on UEFI/FMP/ESRT and compare with fwupd/LVFS; reuse standards before inventing new protocols. Expand only after reproducible evidence. Version labels are planning stages, not released versions or dates.
+
+[Version gates](VERSIONS.md) · [2027–2031 research plan](docs/ROADMAP_2027_2031.md) · [Prior art](sources/README.md)
+
+## Try it
+
+Clone the repository, open [prototype/index.html](prototype/index.html) locally and simulate BIOS discovery, approval, restart and independent recovery — including failure. No hardware, firmware, network or cryptography is accessed.
 
 ```sh
 git clone https://github.com/clickbytes/RELIVE.git
@@ -72,66 +85,19 @@ cd RELIVE
 node --test prototype/model.test.js
 ```
 
-Open `prototype/index.html` to simulate a BIOS update: local discovery, optional online/local package selection, exact revision checks, modeled trust checks, owner approval, staging, restart, POST confirmation and independent recovery (including failure). Peripheral examples remain future scope. Normal offline boot can bypass maintenance.
+**Research evidence:** partial read-only UEFI enumeration (A-01–A-03) is recorded in [I-0002](iterations/I-0002.md). Stage 0.2 is still open; actual BIOS writes, authenticated update implementation and hardware recovery are unvalidated. GPU lifetime counters and factory drivers are future work.
 
-All devices and packages in the demo are fictional. Signature verification and power failure are abstract model inputs, not cryptographic or electrical implementations. See [prototype notes](prototype/README.md) and [optional demo publication](docs/DEMO_PUBLICATION.md).
+[Prototype notes](prototype/README.md) · [Demo publication](docs/DEMO_PUBLICATION.md)
 
-## Current evidence
+## Research & contribute
 
-| Capability | State |
+| Area | Read more |
 | --- | --- |
-| Research documentation and HTML / JavaScript state machine | Present |
-| Offline boot, rejection and rollback | Modeled; not hardware evidence |
-| Read-only UEFI enumeration | Partial QEMU/OVMF results A-01–A-03 recorded; 0.2 gate open ([I-0002](iterations/I-0002.md)) |
-| BIOS/UEFI self-update across reset and no-POST recovery | Theoretical model only; no platform write validated |
-| Authenticated package verification and safe firmware writes | Proposed, not implemented in the theoretical model |
-| Factory baseline drivers, class interfaces and lifetime counters | Future research |
-| Physical compatibility, recovery measurements and manufacturer adoption | Unverified |
+| Hypothesis and BIOS-first decision | [HYPOTHESIS](HYPOTHESIS.md) · [D-0002](decisions/D-0002.md) |
+| Research questions and work | [OPEN_QUESTIONS](OPEN_QUESTIONS.md) · [TODO](TODO.md) |
+| Experiment design and results | [Scenarios](docs/EMULATED_ALPHA_SCENARIOS.md) · [Execution record](docs/EMULATED_ALPHA_RUNS.md) · [I-0001](iterations/I-0001.md) |
+| Contribution and visual guidelines | [AGENTS](AGENTS.md) · [Design guidelines](docs/DESIGN_GUIDELINES.md) |
 
-## Roadmap
+Firmware developers, hardware engineers, repair specialists and researchers are welcome. Finish the open read-only gate and investigate [Q-0006](questions/Q-0006.md) before any write experiment. Record evidence, failures and limitations.
 
-![Figure 3 — Conditional version roadmap from 0.1 research draft through future optional profiles](assets/03-relive-roadmap.svg)
-
-Version labels are planning stages, not released versions or calendar promises. Each stage must justify the next with reproducible evidence. Core, Update, Recovery, Driver, Class, Life and repository software may evolve independently. Every stage must preserve ordinary offline operation.
-
-Read [version gates](VERSIONS.md) and the [conditional 2027–2031 roadmap](docs/ROADMAP_2027_2031.md).
-
-## Building on existing standards
-
-RELIVE is not intended to replace technologies that already solve parts of the problem.
-
-| Existing technology | Candidate role |
-| --- | --- |
-| UEFI / FMP / ESRT | Pre-boot environment and firmware resource management where exposed |
-| fwupd / LVFS | Existing firmware distribution and OS-based maintenance ecosystem; compare or integrate rather than duplicate |
-| NVMe | Documented firmware and health interfaces for a candidate device class |
-| MCTP / PLDM / SPDM | Later candidates for sideband management and attestation |
-| USB HID / VirtIO | Precedents for class-based interfaces, not universal driver replacements |
-
-See [prior art and reading queue](sources/README.md). Actual support, safe update paths and incremental value over existing tools must be measured.
-
-## Documentation and research
-
-| Topic | Document |
-| --- | --- |
-| Vision and falsifiable hypothesis | [HYPOTHESIS.md](HYPOTHESIS.md) |
-| BIOS First decision and update design | [D-0002](decisions/D-0002.md) · [BIOS_UPDATE.md](docs/BIOS_UPDATE.md) |
-| Architecture and minimal protocol | [ARCHITECTURE.md](docs/ARCHITECTURE.md) |
-| Security and failure model | [SECURITY.md](docs/SECURITY.md) |
-| Roadmap and compatibility | [VERSIONS.md](VERSIONS.md) · [2027–2031](docs/ROADMAP_2027_2031.md) |
-| Hypothetical and emulated scenarios | [EMULATED_ALPHA_SCENARIOS.md](docs/EMULATED_ALPHA_SCENARIOS.md) |
-| Open research questions | [OPEN_QUESTIONS.md](OPEN_QUESTIONS.md) |
-| Prior art | [sources/README.md](sources/README.md) |
-| First recorded experiment | [I-0001](iterations/I-0001.md) |
-| Research workflow | [AGENTS.md](AGENTS.md) |
-| Visual conventions | [DESIGN_GUIDELINES.md](docs/DESIGN_GUIDELINES.md) |
-
-## Contribute
-
-Firmware developers, hardware engineers, kernel developers, repair specialists and researchers are welcome to challenge assumptions and investigate supported interfaces. Start with [open questions](OPEN_QUESTIONS.md) and [research instructions](AGENTS.md). Record reproducible commands, evidence, failures and limitations; do not treat simulations as hardware validation.
-
-The immediate priority is to finish the open read-only QEMU/OVMF gate and investigate platform firmware identity and recovery ([Q-0006](questions/Q-0006.md)), not flashing a real device. The record layout is adapted from [clickbytes/research-boilerplate](https://github.com/clickbytes/research-boilerplate); this is a lightweight draft, not a full installation of its tooling.
-
-## Licensing
-
-Code and original graphics: MIT. Research documentation: CC BY 4.0. Third-party firmware is not included or relicensed. See [LICENSES](LICENSES/).
+Research workflow adapted from [clickbytes/research-boilerplate](https://github.com/clickbytes/research-boilerplate). Code and original graphics: MIT; research documentation: CC BY 4.0. Third-party firmware is not included or relicensed. [Licenses](LICENSES/).

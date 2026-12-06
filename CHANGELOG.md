@@ -8,3 +8,5 @@
 - Add a browser-only theoretical state machine and model test suite.
 - Record partial read-only UEFI enumeration evidence in I-0002; full gate remains open.
 - Establish BIOS First as the primary product direction (D-0002); add platform-specific hypothesis, research question, model and documentation. No physical write, benchmark, published release or adoption claim.
+
+- Condense the visual README while preserving all existing figures; add four fictional GPU purchase/lifetime examples for the deferred Life profile. No change to implementation scope or evidence status.
