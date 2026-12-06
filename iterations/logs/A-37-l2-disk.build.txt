@@ -1,0 +1,6 @@
+0aff3e828f3f1df263c4c659e4ec8e0ae2fc5610ba125b2e25f4c6414d06d8e8  ./EFI/BOOT/BOOTX64.EFI
+80efe3824d97b0da7b628d99a23cd56997dcba2ade34b3fd997e6d295e754bf9  ./EFI/BOOT/startup.nsh
+13551b8dfb31291f887bc2d3644d0bc990f3eede1bd8fd8cedbbad627eef926e  ./relive/RELIVE-L2.TAG
+8b9f8668ed134119cd719dd12344646529af9867924ff77d1e6b0ddd23cbc356  ./relive/ReliveInventory.efi
+80efe3824d97b0da7b628d99a23cd56997dcba2ade34b3fd997e6d295e754bf9  ./startup.nsh
+image sha256=842f731df5d368c53e46344a0aca35ef381b35f9f2dfbf1285dfb5e2d2a37f0c (not reproducible: FAT timestamps and the GPT GUIDs differ per build)

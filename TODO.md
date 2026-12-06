@@ -5,7 +5,6 @@ Updated 2026-12-06. Stage 0.2 (read-only) is still open, and no 0.3 update exper
 ## Next, in order
 
 - [ ] **W2** — the unattended Windows install A-33 is running in a detached runner (started 2026-12-06, at most 12 h, [D-0003](decisions/D-0003.md)). Apply the preregistered stop rules from the screenshots, then record the result. While it runs:
-  - **L2**: Debian boot after the RELIVE inventory.
 - [ ] **H4, H5** — physical read-only run on the owner's PC under [D-0004](decisions/D-0004.md): one reboot through the one-time boot menu. The stick is written and verified, and P3 to P7 are preregistered in [I-0004](iterations/I-0004.md). No firmware writes, no setting or variable changes, no internal-disk writes. Then **H6**: compare the three views in I-0004.
 - [ ] **E4** — compare the twin with the physical views field by field ([I-0005](iterations/I-0005.md), [Q-0007](questions/Q-0007.md)). Extend the twin profile only from recorded observations, for example SMBIOS types 1 and 3.
 - [ ] **W3, W4** — repeat and record ordinary offline boot of the installed Windows, then a boot after the RELIVE inventory. Setup alone is an intermediate milestone, not the 0.2 exit criterion.
@@ -42,6 +41,7 @@ Details and limits are in the linked records.
 - [x] **W1**: Microsoft's unattend reference read ([S-0014](sources/S-0014.md)); answer-file template and answer-media script (#38).
 - [x] **I1**: SMBIOS DSP0134 3.10.0 read for types 0 to 3 ([S-0015](sources/S-0015.md)); EDK II headers for FMP ([S-0016](sources/S-0016.md)). UEFI 2.11 chapter 23 could not be re-read on 2026-12-06 (HTTP 403).
 - [x] **I2**: inventory 0.3.0 prints SMBIOS types 0 to 3 from a whitelist and the FMP lowest and last-attempt fields. Reproducible build; the remainder of I-0005 T2-P1 is supported.
+- [x] **L2**: Debian boot after the RELIVE inventory (A-37, A-38). The shell runs the inventory, then starts the installed loader; the login prompt appears at about 45 s, two of two.
 - [x] **I3**: fictional board-version pair (A-34, A-35). The board version is reported exactly, and nothing else changed.
 - [x] **L1**: two ordinary offline Debian boots from fresh overlays over the A-19 disk (A-31, A-32). Both reached the login prompt at about 45 s, and the base disk was unchanged.
 - [x] **E3**: RELIVE OVMF image with a read-only machine driver. It gives the ESRT and FMP from the profile and is fail-closed; the build is reproducible. I-0005 T2 supported for the observed fields.

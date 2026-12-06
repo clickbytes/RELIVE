@@ -6,6 +6,8 @@ Newest first. All entries belong to the unreleased 0.1.0 research draft; nothing
 
 ### 2026-12-06
 
+- **L2, A-37 and A-38** (#44): a separate read-only FAT disk boots first (`bootindex`). Its UEFI Shell runs inventory 0.3.0 to the console and then starts the installed `\EFI\debian\grubx64.efi`. In both runs the full inventory block is in the serial log and the login prompt appears at about 45 s, as without the inventory; the base disk is unchanged. The design follows from EDK II's BDS, which ends `BootOrder` processing in its menu when a `Boot####` returns `EFI_SUCCESS`. VM observation.
+
 - **I3, A-34 and A-35**: two RELIVE OVMF machines differing only in the fictional SMBIOS type 2 board version (1.0 and 1.1). Inventory 0.3.0 and Linux report the version exactly; the other 48 compared lines are identical; SMBIOS types 1 and 3 and the BIOS release pass through QEMU options. All three predictions supported. VM observation.
 
 - **I1 and I2**: source records S-0015 (DMTF DSP0134 SMBIOS 3.10.0, types 0 to 3) and S-0016 (EDK II FMP and SMBIOS headers, standing in for UEFI 2.11 chapter 23, which answered HTTP 403).
