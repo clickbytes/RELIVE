@@ -1,13 +1,14 @@
 # Outstanding work
 
-- [ ] Read and compare relevant normative sections of UEFI FMP, ESRT, PI and NVMe.
-- [ ] Inventory actual motherboard, NVMe, NIC and GPU pre-boot update support without writing.
-- [ ] Build minimal EDK II/OVMF read-only UEFI application.
-- [ ] Complete I-0002 open cases and OS handoff; report observed versus unknown platform firmware identity.
-- [ ] Q-0006: compare platform capsule/FMP and existing OEM BIOS update/recovery paths; select a disposable emulated platform target.
-- [ ] Define platform reset, no-POST, independent recovery, settings/TPM preservation and fault injection plan before any emulated write.
-- [ ] Compare conventional versus optional RELIVE motherboard cost/support value; no unverified premium or compatibility claims.
-- [ ] Specify production manifest canonicalization, trust/key rotation and offline repository import.
-- [ ] Measure ordinary boot latency and verify unmodified Linux and Windows handoff.
-- [ ] Review licensing, patent/standards obligations and naming collisions before public release.
-- [ ] Consider integration with full research-boilerplate tooling and clickbytes findings index.
+The active sequence and decision graph are in [RESEARCH_PLAN](docs/RESEARCH_PLAN.md). Current work is still in stage 0.2; no 0.3 update experiment has started.
+
+- [ ] **B — Build a QMP observation harness** that captures VM state changes, EFI load status, prompt timing and screenshots without repeated blind key input.
+- [ ] **C — Preregister A-24** with fresh OVMF vars and swtpm state, Windows ISO read-only, no network or installation disk; then run the full 180-second observation window.
+- [ ] Determine whether the Windows EFI loader starts and reach Windows Setup; retain command, hashes, serial output and readable captures. If inconclusive, state one testable cause and preregister a single-factor retry.
+- [ ] Repeat and record ordinary offline boot of installed Windows. Setup alone is an intermediate milestone, not the 0.2 exit criterion.
+- [ ] Complete A-04 only if a controlled revision-only device fixture becomes available; otherwise keep it explicitly unrun.
+- [ ] Review the observed Debian and Windows boot paths and platform FMP/ESRT identity against primary specifications and model-specific OEM documentation.
+- [ ] Close 0.2 only after repeatable ordinary offline Debian and Windows boots and reviewed platform identity, FMP/ESRT, supported-update and independent-recovery evidence.
+- [ ] After 0.2 closes, answer Q-0006 from primary sources and decide whether a disposable BIOS update target with independent recovery can be modeled.
+- [ ] Only after that decision, preregister I-0003 and run the virtual BIOS-first 0.3 failure/recovery sequence. No real firmware writes.
+- [ ] Keep later cost/support, repository trust and offline import, driver, licensing and lifecycle questions deferred until evidence and scope justify them.

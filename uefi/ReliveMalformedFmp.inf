@@ -1,0 +1,22 @@
+[Defines]
+  INF_VERSION = 0x00010005
+  BASE_NAME = ReliveMalformedFmp
+  FILE_GUID = 9f015708-c522-4d4a-b734-8d0b32eebdf0
+  MODULE_TYPE = UEFI_DRIVER
+  VERSION_STRING = 0.2.0
+  ENTRY_POINT = MalformedFmpEntry
+
+[Sources]
+  ReliveMalformedFmp.c
+
+[Packages]
+  MdePkg/MdePkg.dec
+
+[LibraryClasses]
+  UefiDriverEntryPoint
+  UefiBootServicesTableLib
+  UefiLib
+  StackCheckLib
+
+[Protocols]
+  gEfiFirmwareManagementProtocolGuid
