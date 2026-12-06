@@ -1,0 +1,54 @@
+{
+  "format": "relive-lab/1",
+  "description": "RELIVE lab profile (D-0006). Read by scripts/lab.py and scripts/lab_media.ps1. Model-level values only: no serial numbers or other per-unit identifiers.",
+  "media": {
+    "role": "Lab USB disk: the I-0004 stick partition plus the lab partition for VM images",
+    "bus": "USB",
+    "model": "Kingston DataTraveler Max",
+    "size_bytes": 256060514304,
+    "partition_style": "GPT",
+    "keep": [
+      {
+        "number": 1,
+        "role": "Microsoft reserved partition, created with the GPT layout"
+      },
+      {
+        "number": 2,
+        "label": "RELIVE",
+        "filesystem": "FAT32",
+        "role": "I-0004 stick (D-0004); never modified by lab scripts",
+        "verify": "SHA256SUMS"
+      }
+    ],
+    "add": [
+      {
+        "label": "RELIVE-LAB",
+        "filesystem": "NTFS",
+        "size_gib": 200,
+        "role": "VM disk images and run work directories (D-0006 item 2)"
+      }
+    ]
+  },
+  "lab_volume_label": "RELIVE-LAB",
+  "layout": {
+    "images": "images",
+    "runs": "runs",
+    "media": "media"
+  },
+  "hosts": {
+    "windows": {
+      "qemu": "C:/Program Files/qemu/qemu-system-x86_64.exe",
+      "qemu_img": "C:/Program Files/qemu/qemu-img.exe",
+      "firmware_dir": "C:/Program Files/qemu/share",
+      "accelerators": ["whpx", "tcg"],
+      "media_dir": "C:/Temp/RELIVE-media"
+    },
+    "linux": {
+      "qemu": "qemu-system-x86_64",
+      "qemu_img": "qemu-img",
+      "firmware_dir": "/usr/share/OVMF",
+      "accelerators": ["kvm", "tcg"],
+      "media_dir": "~/RELIVE-media"
+    }
+  }
+}

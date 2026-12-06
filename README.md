@@ -93,7 +93,7 @@ python -m unittest discover -s scripts -p "test_*.py"    # machine profile valid
 python scripts/check_local_links.py                      # local links in Markdown and HTML
 ```
 
-The QEMU/OVMF experiments A-01 to A-38 ran in WSL with QEMU, OVMF and EDK II. From [D-0006](decisions/D-0006.md) on, VMs run under the host's own QEMU with hardware acceleration (WHPX on Windows, KVM on Linux), described by a lab profile. Their exact commands and hashes are in the iteration records. [Machine profiles](machines/README.md) explains how to start an emulated machine.
+The QEMU/OVMF experiments A-01 to A-38 ran in WSL with QEMU, OVMF and EDK II. From [D-0006](decisions/D-0006.md) on, VMs run under the host's own QEMU with hardware acceleration (WHPX on Windows, KVM on Linux), described by the [lab profile](lab/README.md). Their exact commands and hashes are in the iteration records. [Machine profiles](machines/README.md) explains how to start an emulated machine.
 
 [Prototype notes](prototype/README.md) · [Demo publication](docs/DEMO_PUBLICATION.md)
 

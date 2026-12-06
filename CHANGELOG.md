@@ -6,6 +6,13 @@ Newest first. All entries belong to the unreleased 0.1.0 research draft; nothing
 
 ### 2026-12-06
 
+- **N1, the lab profile**:
+  - `lab/lab.json` (`relive-lab/1`) describes the lab USB disk and, per host, the QEMU binary, accelerators and directories.
+  - `scripts/lab.py` validates the profile and checks the host. Its probe found WHPX usable.
+  - `scripts/lab_media.ps1` adds the `RELIVE-LAB` partition. It is guarded by the profile, never clears or changes an existing partition, and checks the stick files before and after.
+  - The check-only run passed: 10 of 10 stick files are intact.
+  - I-0004 H2 amendment 2 records the plan and prediction before the partition is created.
+
 - **W2, A-36 result; D-0006, the native lab**:
   - **A-36.** With `WillShowUI` `Never` and no key, Setup did not show the product-key page. It partitioned the disk, which passed 1 GiB at 328 s, and reached its first reboot at 51 minutes. A36-P1 is supported.
   - **The stop.** The owner stopped the run at 69 minutes, in Setup's second phase, because TCG under WSL is too slow. A36-P2 is inconclusive.
