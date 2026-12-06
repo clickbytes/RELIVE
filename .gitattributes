@@ -1,1 +1,8 @@
 ﻿*.serial.log -whitespace
+# Scripts and stick files keep LF line endings, so that WSL, the initrd and the
+# recorded stick hashes do not depend on the checkout.
+*.sh text eol=lf
+*.py text eol=lf
+uefi/usb/* text eol=lf
+# Raw rehearsal output is kept byte-for-byte as evidence.
+iterations/logs/H2-rehearsal/*.out -whitespace
