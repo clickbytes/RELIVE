@@ -1,0 +1,116 @@
+fw_cfg opt/org.relive/machine sha256=fece0c8c6b66cd0cc970ce45e2667eb9321e8de9e76c2440f6e81f4ac6ca7b80
+rehearsal workdir=$HOME/relive-tools/i3/A-35 bus=usb firmware=relive code=$HOME/relive-tools/edk2/Build/ReliveOvmfX64/DEBUG_GCC5/FV/OVMF_CODE.fd profile=machines/fictional-board-a-rev11.profile
+firmware code sha256=8372f53ddcc9f4a5e9c425c9b06d7dce70d3226391432563ae79f7f5af6a88f7 vars template sha256=5d2ac383371b408398accee7ec27c8c09ea5b74a0de0ceea6513388b15be5d1e
+profile arg: -smbios
+profile arg: type=0,vendor=RELIVE Fictional Firmware,version=A100,date=01/15/2026,release=1.0
+profile arg: -smbios
+profile arg: type=1,manufacturer=RELIVE Fictional Systems,product=Fictional Desktop A,version=1.0,family=Fictional
+profile arg: -smbios
+profile arg: type=2,manufacturer=RELIVE Fictional Boards,product=FB-A,version=1.1
+profile arg: -smbios
+profile arg: type=3,manufacturer=RELIVE Fictional Systems,version=1.0
+QEMU emulator version 8.2.2 (Debian 1:8.2.2+ds-0ubuntu1.20)
+--- boot 1: qemu ended after 24 s
+BdsDxe: starting Boot0001 "UEFI QEMU QEMU USB HARDDRIVE 1-0000:00:02.0-1" from PciRoot(0x0)/Pci(0x2,0x0)/USB(0
+RELIVE: H4 inventory written
+RELIVE: starting the Debian netinst kernel for the H5 read-only collection
+EFI stub: Loaded initrd from command line option
+debugcon: RELIVE machine: 2 read-only FMP instances and ESRT installed
+--- boot 2: qemu ended after 65 s qemu-system-x86_64: terminating on signal 15 from pid 81927 (timeout)
+BdsDxe: starting Boot0001 "UEFI QEMU QEMU USB HARDDRIVE 1-0000:00:02.0-1" from PciRoot(0x0)/Pci(0x2,0x0)/USB(0
+RELIVE: H4 inventory written
+RELIVE: returning to firmware
+BdsDxe: starting Boot0000 "UiApp" from Fv(7CB8BDC9-F8EB-4F34-AAEA-3EE4AF6516A1)/FvFile(462CAA21-7614-4503-836E
+debugcon: RELIVE machine: 2 read-only FMP instances and ESRT installed
+--- files in \relive and \relive\logs:
+::/relive/RELIVE.TAG
+::/relive/ReliveInventory.efi
+::/relive/logs/
+::/relive/logs/README.txt
+::/relive/logs/h4-inventory-repeat.txt
+::/relive/logs/h4-inventory.txt
+::/relive/logs/h5-linux.txt
+::/relive/run.nsh
+=== h4-inventory.txt
+RELIVE-H4
+UEFI Interactive Shell v2.2
+EDK II
+UEFI v2.70 (EDK II, 0x00010000)
+12/06/2026
+20:48:54 (LOCAL)
+RELIVE inventory 0.3.0 read-only begin
+PCI count=6
+SMBIOS entry=3.0 version=3.0 table_size=456
+SMBIOS type=0 vendor="RELIVE Fictional Firmware" version="A100" date="01/15/2026" release=1.0
+SMBIOS type=1 manufacturer="RELIVE Fictional Systems" product="Fictional Desktop A" version="1.0" family="Fictional"
+SMBIOS type=2 manufacturer="RELIVE Fictional Boards" product="FB-A" version="1.1"
+SMBIOS type=3 manufacturer="RELIVE Fictional Systems" chassis_type=1 version="1.0"
+SMBIOS structures=10
+FMP count=2
+FMP index=0 descriptor_version=4 count=1 package_version=4294967295
+FMP image=1 type=BDF987B6-5CC1-4422-BD4C-12AD62083A9A id=1 version=100 supported=0 setting=0 lowest=90 last_attempt_version=100 last_attempt_status=0 hardware_instance=0
+FMP index=1 descriptor_version=4 count=1 package_version=4294967295
+FMP image=1 type=01EAAF65-6F7B-4155-84CE-DF2983DF3B61 id=1 version=7 supported=0 setting=0 lowest=0 last_attempt_version=0 last_attempt_status=0 hardware_instance=0
+ESRT count=2
+ESRT class=BDF987B6-5CC1-4422-BD4C-12AD62083A9A type=1 version=100 lowest=90 flags=00000000 last_attempt_version=100 last_attempt_status=0
+ESRT class=01EAAF65-6F7B-4155-84CE-DF2983DF3B61 type=2 version=7 lowest=0 flags=00000000 last_attempt_version=0 last_attempt_status=0
+RELIVE inventory end; returning to boot manager
+=== h4-inventory-repeat.txt
+RELIVE-H4 repeat
+UEFI Interactive Shell v2.2
+EDK II
+UEFI v2.70 (EDK II, 0x00010000)
+12/06/2026
+20:49:21 (LOCAL)
+RELIVE inventory 0.3.0 read-only begin
+PCI count=6
+SMBIOS entry=3.0 version=3.0 table_size=456
+SMBIOS type=0 vendor="RELIVE Fictional Firmware" version="A100" date="01/15/2026" release=1.0
+SMBIOS type=1 manufacturer="RELIVE Fictional Systems" product="Fictional Desktop A" version="1.0" family="Fictional"
+SMBIOS type=2 manufacturer="RELIVE Fictional Boards" product="FB-A" version="1.1"
+SMBIOS type=3 manufacturer="RELIVE Fictional Systems" chassis_type=1 version="1.0"
+SMBIOS structures=10
+FMP count=2
+FMP index=0 descriptor_version=4 count=1 package_version=4294967295
+FMP image=1 type=BDF987B6-5CC1-4422-BD4C-12AD62083A9A id=1 version=100 supported=0 setting=0 lowest=90 last_attempt_version=100 last_attempt_status=0 hardware_instance=0
+FMP index=1 descriptor_version=4 count=1 package_version=4294967295
+FMP image=1 type=01EAAF65-6F7B-4155-84CE-DF2983DF3B61 id=1 version=7 supported=0 setting=0 lowest=0 last_attempt_version=0 last_attempt_status=0 hardware_instance=0
+ESRT count=2
+ESRT class=BDF987B6-5CC1-4422-BD4C-12AD62083A9A type=1 version=100 lowest=90 flags=00000000 last_attempt_version=100 last_attempt_status=0
+ESRT class=01EAAF65-6F7B-4155-84CE-DF2983DF3B61 type=2 version=7 lowest=0 flags=00000000 last_attempt_version=0 last_attempt_status=0
+RELIVE inventory end; returning to boot manager
+=== h5-linux.txt
+RELIVE-H5 version=1
+kernel=6.12.117+deb13-amd64
+rtc_utc=2026-12-06T20:49:08Z
+stick=/dev/sda1
+efi_fw_platform_size=64
+esrt_fw_resource_count=2
+esrt_fw_resource_count_max=2
+esrt_fw_resource_version=1
+esrt entry0 fw_class=bdf987b6-5cc1-4422-bd4c-12ad62083a9a fw_type=1 fw_version=100 lowest_supported_fw_version=90 capsule_flags=0x0 last_attempt_version=100 last_attempt_status=0
+esrt entry1 fw_class=01eaaf65-6f7b-4155-84ce-df2983df3b61 fw_type=2 fw_version=7 lowest_supported_fw_version=0 capsule_flags=0x0 last_attempt_version=0 last_attempt_status=0
+dmi bios_vendor=RELIVE Fictional Firmware
+dmi bios_version=A100
+dmi bios_date=01/15/2026
+dmi bios_release=1.0
+dmi board_vendor=RELIVE Fictional Boards
+dmi board_name=FB-A
+dmi board_version=1.1
+dmi sys_vendor=RELIVE Fictional Systems
+dmi product_name=Fictional Desktop A
+dmi product_version=1.0
+dmi product_family=Fictional
+dmi chassis_type=1
+efivarfs=mounted
+var SecureBoot absent
+var BootCurrent base64=BgAAAAEA
+var BootOrder base64=BwAAAAAAAQACAA==
+var BootNext absent
+=== decoded variables (attributes, then value)
+BootCurrent:  06 00 00 00 01 00
+BootOrder:  07 00 00 00 00 00 01 00 02 00
+=== sha256 of logs (absent file: hash of empty input)
+0ca69717199f768b3f891380b906a55971b384b58c36f02cf648c0e7842ee2ec  h4-inventory.txt
+71f7a6c827452a8df318d9a4868da5adeab1272d3c6c64da85491eb20954dd4b  h4-inventory-repeat.txt
+eadd49493c5d934f78d6e3a8b1dfb6bf24dac7868e6d2be13faab38ac2bc1203  h5-linux.txt

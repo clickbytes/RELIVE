@@ -6,6 +6,8 @@ Newest first. All entries belong to the unreleased 0.1.0 research draft; nothing
 
 ### 2026-12-06
 
+- **I3, A-34 and A-35**: two RELIVE OVMF machines differing only in the fictional SMBIOS type 2 board version (1.0 and 1.1). Inventory 0.3.0 and Linux report the version exactly; the other 48 compared lines are identical; SMBIOS types 1 and 3 and the BIOS release pass through QEMU options. All three predictions supported. VM observation.
+
 - **I1 and I2**: source records S-0015 (DMTF DSP0134 SMBIOS 3.10.0, types 0 to 3) and S-0016 (EDK II FMP and SMBIOS headers, standing in for UEFI 2.11 chapter 23, which answered HTTP 403).
   - `ReliveInventory` 0.3.0 reads SMBIOS through the EFI configuration table, bounded, and prints only whitelisted model-level strings of types 0 to 3; serial numbers, UUIDs, asset tags and SKU numbers are never read. FMP lines add the lowest supported version and the last-attempt fields.
   - New `scripts/build_inventory.sh`. Two builds give the same hash (`8b9f8668…`).

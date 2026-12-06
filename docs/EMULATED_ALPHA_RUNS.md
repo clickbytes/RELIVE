@@ -76,6 +76,8 @@ After the UEFI 2.11 §23.1 and §23.4 review, the fixture attached FMP to the ED
 
 A-04 remains unrun. The available QEMU EDU device does not expose a PCI revision property, and no alternate controlled device with a revision-only change was built. Do not infer this case from the fixed revision in A-02/A-07.
 
+A linked case with a different varied factor, the fictional SMBIOS type 2 board version, was preregistered and run as A-34 and A-35 (PROCESS I3, [I-0002](../iterations/I-0002.md)). The reader reported the version exactly and nothing else changed. A-04 itself, a PCI revision change, stays unrun.
+
 ### A-11: exploratory local Linux disk probe
 
 Searching local disk images found `C:\Temp\Debian.vmdk` (230 GiB virtual size, 4.65 GiB stream-optimized; SHA-256 `203ba5dfa8f22489b1be1a0734a6d264b35b6b34e74df7fa8c9d683c87357884`). This was an exploratory check without a preregistered prediction. QEMU used a temporary qcow2 overlay backed by the VMDK, fresh copied OVMF variables, no network and a virtio disk. The first boot opened the UEFI shell. After adding a Debian GRUB entry to the copied OVMF variables and resetting, OVMF started `EFI\Debian\grubx64.efi`; GRUB then requested a passphrase for the encrypted second partition. The VM was stopped there. No Linux kernel or userspace handoff was observed; the source VMDK hash remained unchanged. The initial shell serial log is retained outside the repository because it contains the disk partition GUID. This image does not satisfy the Linux handoff check. No Windows installation medium or target was found.
