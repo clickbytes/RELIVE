@@ -129,7 +129,7 @@ The repository already works as topic branch → pull request → merge into `ma
 | Node | State | Evidence |
 |---|---|---|
 | P1.a | Done | Backup branch `backup/local-uncommitted-2026-12-06` at `81e73d8`; `main` fast-forwarded to `24638d7`. Checks on `main`: 22/22 model tests; 129 local links, 0 missing |
-| P1.b | Open | Backup compared to `main` for non-log content: it lacks later `main` work; unique items to review are its older `docs/PLAN.md`, root `*.pem` copies of OVMF certificates and `A-19-preseed.cfg` |
+| P1.b | Done | Backup `backup/local-uncommitted-2026-12-06` compared with `main` by file list (2026-12-06). Only in backup: older `docs/PLAN.md` (superseded by this file), nine root `*.pem` copies of public OVMF Secure Boot certificates (not needed; they stay only in the backup branch) and `iterations/logs/A-19-preseed.cfg` (not ported: it contains a root password hash and `main` does not reference it). Nothing was ported. |
 | G1 | Preregistered, not run | `research/a25-windows-prompt` at `09b683a`, not yet merged into `main` |
 | G2 to G6, V, H | Not started | |
 | P2, P3 | This PR | |
