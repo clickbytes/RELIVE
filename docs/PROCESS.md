@@ -130,9 +130,10 @@ The repository already works as topic branch → pull request → merge into `ma
 |---|---|---|
 | P1.a | Done | Backup branch `backup/local-uncommitted-2026-12-06` at `81e73d8`; `main` fast-forwarded to `24638d7`. Checks on `main`: 22/22 model tests; 129 local links, 0 missing |
 | P1.b | Done | Backup `backup/local-uncommitted-2026-12-06` compared with `main` by file list (2026-12-06). Only in backup: older `docs/PLAN.md` (superseded by this file), nine root `*.pem` copies of public OVMF Secure Boot certificates (not needed; they stay only in the backup branch) and `iterations/logs/A-19-preseed.cfg` (not ported: it contains a root password hash and `main` does not reference it). Nothing was ported. |
-| G1 | In progress, no Setup yet | A-25 (one key), A-26 (900 s), A-28 (virtio-vga) falsified; A-27 register probe supported (guest executes in ring 0 while the screen is black); A-27 first launch aborted by a harness fault, no observation. Details and limits in I-0002. A-29 (`-cpu Haswell`) supported: Windows 11 Setup screen readable (one run). Next: repeat, then G2 (install to a new VM disk). |
-| G2 to G6, V, H | Not started | |
-| P2, P3 | This PR | |
+| G1 | Setup screen reached (2 of 2 with `-cpu Haswell`) | A-25 (one key), A-26 (900 s), A-28 (virtio-vga) falsified; A-27 register probe supported (guest executes in ring 0 while the screen is black); A-27 first launch aborted by a harness fault, no observation. Details and limits in I-0002. A-29 (`-cpu Haswell`) supported: Windows 11 Setup screen readable (one run). Repeated in A-30. Next: G2, see below. |
+| G2 | Blocked by environment, owner decision needed | Setup screen reached (A-29, A-30); installing and booting Windows needs acceleration this WSL lacks (no vmx/svm, no kvm modules). Options in I-0002; see TODO. |
+| G3 to G6, V, H | Not started | |
+| P2, P3 | Done / maintained | PR #7 introduced this file; ledger updated with each result PR. |
 
 ## 7. Open points for the owner
 
