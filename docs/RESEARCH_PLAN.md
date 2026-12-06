@@ -38,7 +38,7 @@ flowchart TD
 | B — Observation harness | Complete locally | `scripts/qmp_observe.py` records QMP events/status and a screenshot every 15 seconds; it sends no input by default and can record one explicit timed key event. |
 | A-24 — no-input Windows probe | Falsified | The 180-second run showed the optical prompt and OVMF's Boot0001 timeout, not Setup. Repeated-key interference is not a sufficient explanation. |
 | C — A-25 | Falsified | One `ret` at 5 s moved boot past the prompt to a spinner, then black from 75 s; no Setup in 180 s. Slow TCG is untested. See I-0002. |
-| C2 — A-26 | Preregistered; not run | Same as A-25 with a 900 s window; the only changed factor. |
+| C2 — A-26 | Falsified | Same as A-25 with a 900 s window: black from 75 s to 900 s, no Setup. Slow TCG alone is not sufficient. Next: one different single factor, preregistered first. |
 | H–L — Windows ordinary boot and 0.2 gate | Open | Per the approved gate criterion, ordinary boot of installed Windows offline is required; Setup is only an intermediate milestone. Repeat Debian and Windows normal boots before closure. Require repeatable Windows and Debian normal boots plus reviewed platform identity/FMP/ESRT evidence. |
 | M — Q-0002 primary-source review | Pending 0.2 | After 0.2 closes, read the relevant UEFI/PI and recovery specifications; record exact versions, sections read and limits before changing claim status or coding. |
 | N–U — virtual BIOS-first 0.3 | Conditional | After 0.2 closes, preregister I-0003 for Q-0002; build only a virtual platform update target with independent recovery and repeat B-01–B-06 and B-02a from identical snapshots. |
