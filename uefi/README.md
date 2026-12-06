@@ -30,7 +30,7 @@ build -p /path/to/RELIVE/uefi/RelivePkg.dsc \
     - type 3: manufacturer, chassis type and version.
   - Serial numbers, UUIDs, asset tags and SKU numbers are never read.
   - Strings are cut at 64 characters, and characters outside printable ASCII, as well as `"`, become `?`.
-  - A field beyond the structure's length prints `absent`; string number 0 prints `none`.
+  - A field beyond the structure's length prints `absent`; string number 0, or a number with no matching string, prints `none`.
   - A malformed table prints `SMBIOS status=invalid …` and stops the SMBIOS part only.
 - **FMP.** Each descriptor line adds `lowest=` (descriptor version 2 or later) and `last_attempt_version=` and `last_attempt_status=` (version 3 or later), next to `hardware_instance=`. Older descriptors print `unknown` ([S-0016](../sources/S-0016.md)).
 
