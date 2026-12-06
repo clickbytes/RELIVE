@@ -3,11 +3,12 @@
 # Stages the files, writes them into a GPT disk image with the stick's layout
 # (one 4 GiB FAT32 "RELIVE" partition, Basic Data), boots it, then reads the logs back.
 #
-# Usage: scripts/rehearse_usb.sh WORKDIR usb|sata [plain|secboot]
+# Usage: scripts/rehearse_usb.sh WORKDIR usb|sata [plain|secboot [PROFILE]]
 #   usb : boot 1 runs H4 and H5; boot 2 must run only the H4 repeat (MODE-DEBIAN gone)
 #   sata: the same tagged disk on AHCI; the Linux side must find no USB stick and write nothing
 #   plain  : OVMF_CODE_4M.fd (no Secure Boot support)
 #   secboot: OVMF_CODE_4M.secboot.fd with an empty variable store (Secure Boot off)
+#   PROFILE: a RELIVE machine profile (D-0005); its SMBIOS values become QEMU -smbios options
 # Needs qemu-system-x86_64, OVMF in /usr/share/OVMF, sgdisk, mkfs.fat and mtools.
 # FAT_TOOLS_ROOT may name a directory holding usr/sbin/mkfs.fat and usr/bin/mcopy
 # (for example packages unpacked with dpkg -x, without installing them).
@@ -16,10 +17,16 @@ REPO=$(cd "$(dirname "$0")/.." && pwd)
 T=${1:?usage: rehearse_usb.sh WORKDIR usb|sata [plain|secboot]}
 BUS=${2:?usage: rehearse_usb.sh WORKDIR usb|sata [plain|secboot]}
 FW=${3:-plain}
+PROFILE=${4:-}
 if [ -n "${FAT_TOOLS_ROOT:-}" ]; then PATH=$FAT_TOOLS_ROOT/usr/sbin:$FAT_TOOLS_ROOT/usr/bin:$PATH; fi
 export PATH MTOOLS_SKIP_CHECK=1
 
 test ! -e "$T" || { echo "WORKDIR exists: $T"; exit 1; }
+PROFILE_ARGS=()
+if [ -n "$PROFILE" ]; then
+  ARGS_TEXT=$(python3 "$REPO/scripts/machine_profile.py" qemu-args "$PROFILE") || { echo "invalid profile: $PROFILE"; exit 1; }
+  [ -n "$ARGS_TEXT" ] && mapfile -t PROFILE_ARGS <<< "$ARGS_TEXT"
+fi
 mkdir -p "$T"
 sh "$REPO/scripts/stage_usb.sh" "$T/stage" > "$T/stage-sums.txt" || { echo "stage failed"; exit 1; }
 
@@ -42,7 +49,8 @@ case $BUS in
   *) echo "unknown bus: $BUS"; exit 1 ;;
 esac
 
-echo "rehearsal workdir=$T bus=$BUS firmware=$FW code=$CODE"
+echo "rehearsal workdir=$T bus=$BUS firmware=$FW code=$CODE profile=${PROFILE:-none}"
+for arg in "${PROFILE_ARGS[@]}"; do echo "profile arg: $arg"; done
 qemu-system-x86_64 --version | head -1
 boot() {
   start=$(date +%s)
@@ -52,7 +60,7 @@ boot() {
     -net none -no-reboot -serial file:"$T/serial-$1.log" \
     -drive if=pflash,format=raw,readonly=on,file="$CODE" \
     -drive if=pflash,format=raw,file="$T/vars.fd" \
-    -drive if=none,id=stick,format=raw,file="$IMG" $DEV 2>&1 | grep -v "TCG doesn't support" > "$T/qemu-stderr-$1.txt"
+    -drive if=none,id=stick,format=raw,file="$IMG" $DEV "${PROFILE_ARGS[@]}" 2>&1 | grep -v "TCG doesn't support" > "$T/qemu-stderr-$1.txt"
   echo "--- boot $1: qemu ended after $(( $(date +%s) - start )) s $(cat "$T/qemu-stderr-$1.txt")"
   tr -d '\033' < "$T/serial-$1.log" | grep -a -E "RELIVE|EFI stub|starting Boot" | cut -c1-110
 }

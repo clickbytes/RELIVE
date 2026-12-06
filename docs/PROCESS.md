@@ -181,7 +181,7 @@ The repository already works as topic branch → pull request → merge into `ma
   3. Commands, versions, environment and hashes recorded; raw logs kept?
   4. Evidence labelled correctly; refuted and unresolved results retained?
   5. Normal offline boot unaffected; nothing written to real firmware?
-  6. `node --test prototype/model.test.js`, `python scripts/check_local_links.py` and `git diff --check` run, results quoted as actually observed.
+  6. `node --test prototype/model.test.js`, `python -m unittest discover -s scripts -p "test_*.py"`, `python scripts/check_local_links.py` and `git diff --check` run, results quoted as actually observed.
   7. README, VERSIONS, TODO, RESEARCH_PLAN and the ledger still agree?
   8. No real device identifiers, personal telemetry or secrets?
 
