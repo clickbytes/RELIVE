@@ -44,4 +44,19 @@ python scripts/machine_profile.py normalized machines/fictional-board-a.profile 
 FAT_TOOLS_ROOT=... scripts/rehearse_usb.sh WORKDIR usb plain machines/twin-z690-gaming-x-ddr4.profile
 ```
 
-QEMU needs commas inside option values doubled, and `qemu-args` does that. The ESRT and FMP entries are not used yet. They are for the RELIVE machine driver in the OVMF build (PROCESS E3), which will receive the normalized text through fw_cfg as `opt/org.relive/machine`.
+QEMU needs commas inside option values doubled, and `qemu-args` does that.
+
+## ESRT and FMP: the RELIVE OVMF image (PROCESS E3)
+
+`scripts/build_relive_ovmf.sh` builds stock `OvmfPkgX64` at the pinned EDK II revision plus one driver, [`uefi/ReliveMachineDxe.c`](../uefi/ReliveMachineDxe.c).
+
+- The driver reads the normalized profile from fw_cfg (`opt/org.relive/machine`). For each `esrt.N` entry it installs one read-only FMP instance, then it publishes the ESRT.
+- It is fail-closed. Without the fw_cfg file, or with any malformed line, it installs nothing and the image behaves like stock OVMF. [`tests/malformed-lowest-above-version.txt`](tests/malformed-lowest-above-version.txt) is the fixture for that check; the host validator rejects it too.
+- `SetImage`, `SetPackageInfo`, `GetImage` and `CheckImage` all return `EFI_UNSUPPORTED`.
+
+```sh
+scripts/build_relive_ovmf.sh DEBUG
+FAT_TOOLS_ROOT=... scripts/rehearse_usb.sh WORKDIR usb relive machines/twin-z690-gaming-x-ddr4.profile
+```
+
+The build needs every EDK II submodule at its pinned commit, OpenSSL and mbedtls included, even though Secure Boot is off.

@@ -15,6 +15,8 @@
 
 - 2026-12-06 (later): A-29 and A-30 show the Windows 11 Setup language screen with `-cpu Haswell` in two of two VM runs (TCG); `-cpu max` showed none in A-25 to A-28. Mechanism not established; no installation or installed-Windows boot yet; the 0.2 gate remains open.
 
+- 2026-12-06 (E3): RELIVE OVMF image. `uefi/ReliveMachineDxe.c` reads the machine profile from QEMU fw_cfg and installs read-only FMP instances and the ESRT. It is fail-closed: without a profile, or with a malformed one, it installs nothing. `scripts/build_relive_ovmf.sh` builds it into stock OvmfPkgX64 at edk2-stable202411, using generation steps the script checks. `rehearse_usb.sh` gains the `relive` firmware variant, the fw_cfg profile and capture of the firmware debug port. I-0005 T2 is preregistered before the first boot of the image.
+
 - 2026-12-06 (I-0005 T1): in a QEMU VM started from the twin profile, Linux reads the PC's BIOS vendor, version and date and its board vendor, name and version exactly as Windows reported them on the PC (H3). Fields outside the profile keep QEMU's values. A control run without a profile is unchanged. All three predictions were supported. VM observation; ESRT and FMP come in T2 (E3).
 
 - 2026-12-06 (E1, E2): machine profile format v1, with a validator and 8 unit tests (`scripts/machine_profile.py`, `scripts/test_machine_profile.py`). Profiles are in `machines/`: the twin of the owner's PC (H3 values only) and a fictional pair that differs only in board version (for I3). `rehearse_usb.sh` accepts a profile and passes its SMBIOS values to QEMU. I-0005 opened, with T1 preregistered before any profile boot.
