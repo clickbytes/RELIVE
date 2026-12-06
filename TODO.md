@@ -9,6 +9,6 @@ The active sequence and decision graph are in [RESEARCH_PLAN](docs/RESEARCH_PLAN
 - [ ] Complete A-04 only if a controlled revision-only device fixture becomes available; otherwise keep it explicitly unrun.
 - [ ] Review the observed Debian and Windows boot paths and platform FMP/ESRT identity against primary specifications and model-specific OEM documentation.
 - [ ] Close 0.2 only after repeatable ordinary offline Debian and Windows boots and reviewed platform identity, FMP/ESRT, supported-update and independent-recovery evidence.
-- [ ] After 0.2 closes, answer Q-0006 from primary sources and decide whether a disposable BIOS update target with independent recovery can be modeled.
-- [ ] Only after that decision, preregister I-0003 and run the virtual BIOS-first 0.3 failure/recovery sequence. No real firmware writes.
+- [ ] After 0.2 closes, open I-0003 for Q-0002 and read the relevant UEFI/PI and recovery specifications before implementation.
+- [ ] Preregister the virtual BIOS-first 0.3 target, independent recovery and failure points B-01–B-06/B-02a; then run only against disposable VM images. No real firmware writes.
 - [ ] Keep later cost/support, repository trust and offline import, driver, licensing and lifecycle questions deferred until evidence and scope justify them.
