@@ -1,0 +1,89 @@
+rehearsal workdir=I2-stock bus=usb firmware=plain code=/usr/share/OVMF/OVMF_CODE_4M.fd profile=none
+firmware code sha256=ad23261d43116abc3747d59a7837fbf578c9586a8993f4eeba064cd07eccb083 vars template sha256=5d2ac383371b408398accee7ec27c8c09ea5b74a0de0ceea6513388b15be5d1e
+QEMU emulator version 8.2.2 (Debian 1:8.2.2+ds-0ubuntu1.20)
+--- boot 1: qemu ended after 27 s 
+BdsDxe: starting Boot0001 "UEFI QEMU QEMU USB HARDDRIVE 1-0000:00:02.0-1" from PciRoot(0x0)/Pci(0x2,0x0)/USB(0
+RELIVE: H4 inventory written
+RELIVE: starting the Debian netinst kernel for the H5 read-only collection
+EFI stub: Loaded initrd from command line option
+--- boot 2: qemu ended after 65 s qemu-system-x86_64: terminating on signal 15 from pid 81230 (timeout)
+BdsDxe: starting Boot0001 "UEFI QEMU QEMU USB HARDDRIVE 1-0000:00:02.0-1" from PciRoot(0x0)/Pci(0x2,0x0)/USB(0
+RELIVE: H4 inventory written
+RELIVE: returning to firmware
+BdsDxe: starting Boot0000 "UiApp" from Fv(7CB8BDC9-F8EB-4F34-AAEA-3EE4AF6516A1)/FvFile(462CAA21-7614-4503-836E
+--- files in \relive and \relive\logs:
+::/relive/RELIVE.TAG
+::/relive/ReliveInventory.efi
+::/relive/logs/
+::/relive/logs/README.txt
+::/relive/logs/h4-inventory-repeat.txt
+::/relive/logs/h4-inventory.txt
+::/relive/logs/h5-linux.txt
+::/relive/run.nsh
+=== h4-inventory.txt
+RELIVE-H4
+UEFI Interactive Shell v2.2
+EDK II
+UEFI v2.70 (Ubuntu distribution of EDK II, 0x00010000)
+12/06/2026
+20:42:00 (LOCAL)
+RELIVE inventory 0.3.0 read-only begin
+PCI count=6
+SMBIOS entry=3.0 version=3.0 table_size=403
+SMBIOS type=1 manufacturer="QEMU" product="Standard PC (Q35 + ICH9, 2009)" version="pc-q35-8.2" family=none
+SMBIOS type=3 manufacturer="QEMU" chassis_type=1 version="pc-q35-8.2"
+SMBIOS type=0 vendor="Ubuntu distribution of EDK II" version="2024.02-2ubuntu0.10" date="09/23/2026" release=0.0
+SMBIOS structures=9
+FMP count=0
+ESRT absent
+RELIVE inventory end; returning to boot manager
+=== h4-inventory-repeat.txt
+RELIVE-H4 repeat
+UEFI Interactive Shell v2.2
+EDK II
+UEFI v2.70 (Ubuntu distribution of EDK II, 0x00010000)
+12/06/2026
+20:42:27 (LOCAL)
+RELIVE inventory 0.3.0 read-only begin
+PCI count=6
+SMBIOS entry=3.0 version=3.0 table_size=403
+SMBIOS type=1 manufacturer="QEMU" product="Standard PC (Q35 + ICH9, 2009)" version="pc-q35-8.2" family=none
+SMBIOS type=3 manufacturer="QEMU" chassis_type=1 version="pc-q35-8.2"
+SMBIOS type=0 vendor="Ubuntu distribution of EDK II" version="2024.02-2ubuntu0.10" date="09/23/2026" release=0.0
+SMBIOS structures=9
+FMP count=0
+ESRT absent
+RELIVE inventory end; returning to boot manager
+=== h5-linux.txt
+RELIVE-H5 version=1
+kernel=6.12.117+deb13-amd64
+rtc_utc=2026-12-06T20:42:14Z
+stick=/dev/sda1
+efi_fw_platform_size=64
+esrt_fw_resource_count=
+esrt_fw_resource_count_max=
+esrt_fw_resource_version=
+dmi bios_vendor=Ubuntu distribution of EDK II
+dmi bios_version=2024.02-2ubuntu0.10
+dmi bios_date=09/23/2026
+dmi bios_release=0.0
+dmi board_vendor=
+dmi board_name=
+dmi board_version=
+dmi sys_vendor=QEMU
+dmi product_name=Standard PC (Q35 + ICH9, 2009)
+dmi product_version=pc-q35-8.2
+dmi product_family=
+dmi chassis_type=1
+efivarfs=mounted
+var SecureBoot absent
+var BootCurrent base64=BgAAAAEA
+var BootOrder base64=BwAAAAAAAQACAA==
+var BootNext absent
+=== decoded variables (attributes, then value)
+BootCurrent:  06 00 00 00 01 00
+BootOrder:  07 00 00 00 00 00 01 00 02 00
+=== sha256 of logs (absent file: hash of empty input)
+223865dbe1ad94db580e49fecf437967750aa7ea2e73f3555b495b86da017304  h4-inventory.txt
+a5f3b291f08df080e95e46c485ce073c37214bcfd2e3ef2045910a0733cb8f23  h4-inventory-repeat.txt
+cb0c012a86b1fede91bac0760531f5af64e9803dcbe480b5258d29a37f52b730  h5-linux.txt

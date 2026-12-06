@@ -1,0 +1,126 @@
+fw_cfg opt/org.relive/machine sha256=134954650a7fa1325797e9422e2697d7e75cfc89aeb07b245d7c95faa8a875b5
+rehearsal workdir=I2-twin bus=usb firmware=relive code=$HOME/relive-tools/edk2/Build/ReliveOvmfX64/DEBUG_GCC5/FV/OVMF_CODE.fd profile=/mnt/d/Git/RELIVE/machines/twin-z690-gaming-x-ddr4.profile
+firmware code sha256=8372f53ddcc9f4a5e9c425c9b06d7dce70d3226391432563ae79f7f5af6a88f7 vars template sha256=5d2ac383371b408398accee7ec27c8c09ea5b74a0de0ceea6513388b15be5d1e
+profile arg: -smbios
+profile arg: type=0,vendor=American Megatrends International,, LLC.,version=F31b,date=05/16/2025
+profile arg: -smbios
+profile arg: type=2,manufacturer=Gigabyte Technology Co.,, Ltd.,product=Z690 GAMING X DDR4,version=x.x
+QEMU emulator version 8.2.2 (Debian 1:8.2.2+ds-0ubuntu1.20)
+--- boot 1: qemu ended after 29 s 
+BdsDxe: starting Boot0001 "UEFI QEMU QEMU USB HARDDRIVE 1-0000:00:02.0-1" from PciRoot(0x0)/Pci(0x2,0x0)/USB(0
+RELIVE: H4 inventory written
+RELIVE: starting the Debian netinst kernel for the H5 read-only collection
+EFI stub: Loaded initrd from command line option
+debugcon: RELIVE machine: 4 read-only FMP instances and ESRT installed
+--- boot 2: qemu ended after 65 s qemu-system-x86_64: terminating on signal 15 from pid 81073 (timeout)
+BdsDxe: starting Boot0001 "UEFI QEMU QEMU USB HARDDRIVE 1-0000:00:02.0-1" from PciRoot(0x0)/Pci(0x2,0x0)/USB(0
+RELIVE: H4 inventory written
+RELIVE: returning to firmware
+BdsDxe: starting Boot0000 "UiApp" from Fv(7CB8BDC9-F8EB-4F34-AAEA-3EE4AF6516A1)/FvFile(462CAA21-7614-4503-836E
+debugcon: RELIVE machine: 4 read-only FMP instances and ESRT installed
+--- files in \relive and \relive\logs:
+::/relive/RELIVE.TAG
+::/relive/ReliveInventory.efi
+::/relive/logs/
+::/relive/logs/README.txt
+::/relive/logs/h4-inventory-repeat.txt
+::/relive/logs/h4-inventory.txt
+::/relive/logs/h5-linux.txt
+::/relive/run.nsh
+=== h4-inventory.txt
+RELIVE-H4
+UEFI Interactive Shell v2.2
+EDK II
+UEFI v2.70 (EDK II, 0x00010000)
+12/06/2026
+20:40:24 (LOCAL)
+RELIVE inventory 0.3.0 read-only begin
+PCI count=6
+SMBIOS entry=3.0 version=3.0 table_size=465
+SMBIOS type=0 vendor="American Megatrends International, LLC." version="F31b" date="05/16/2025" release=0.0
+SMBIOS type=1 manufacturer="QEMU" product="Standard PC (Q35 + ICH9, 2009)" version="pc-q35-8.2" family=none
+SMBIOS type=2 manufacturer="Gigabyte Technology Co., Ltd." product="Z690 GAMING X DDR4" version="x.x"
+SMBIOS type=3 manufacturer="QEMU" chassis_type=1 version="pc-q35-8.2"
+SMBIOS structures=10
+FMP count=4
+FMP index=0 descriptor_version=4 count=1 package_version=4294967295
+FMP image=1 type=00000000-0000-0000-0000-000000000000 id=1 version=3102 supported=0 setting=0 lowest=3102 last_attempt_version=3102 last_attempt_status=0 hardware_instance=0
+FMP index=1 descriptor_version=4 count=1 package_version=4294967295
+FMP image=1 type=2FE2CBFC-B9AA-4A93-AB5B-40173B581C42 id=1 version=1 supported=0 setting=0 lowest=0 last_attempt_version=0 last_attempt_status=0 hardware_instance=0
+FMP index=2 descriptor_version=4 count=1 package_version=4294967295
+FMP image=1 type=7AA69739-8F78-41CB-BF44-854E2CB516BD id=1 version=19073533 supported=0 setting=0 lowest=0 last_attempt_version=0 last_attempt_status=0 hardware_instance=0
+FMP index=3 descriptor_version=4 count=1 package_version=4294967295
+FMP image=1 type=86A885EE-D71E-2ED6-0FC1-9D6CCC9677EB id=1 version=1 supported=0 setting=0 lowest=0 last_attempt_version=0 last_attempt_status=0 hardware_instance=0
+ESRT count=4
+ESRT class=00000000-0000-0000-0000-000000000000 type=1 version=3102 lowest=3102 flags=00000000 last_attempt_version=3102 last_attempt_status=0
+ESRT class=2FE2CBFC-B9AA-4A93-AB5B-40173B581C42 type=2 version=1 lowest=0 flags=00000000 last_attempt_version=0 last_attempt_status=0
+ESRT class=7AA69739-8F78-41CB-BF44-854E2CB516BD type=2 version=19073533 lowest=0 flags=00000000 last_attempt_version=0 last_attempt_status=0
+ESRT class=86A885EE-D71E-2ED6-0FC1-9D6CCC9677EB type=2 version=1 lowest=0 flags=00000000 last_attempt_version=0 last_attempt_status=0
+RELIVE inventory end; returning to boot manager
+=== h4-inventory-repeat.txt
+RELIVE-H4 repeat
+UEFI Interactive Shell v2.2
+EDK II
+UEFI v2.70 (EDK II, 0x00010000)
+12/06/2026
+20:40:53 (LOCAL)
+RELIVE inventory 0.3.0 read-only begin
+PCI count=6
+SMBIOS entry=3.0 version=3.0 table_size=465
+SMBIOS type=0 vendor="American Megatrends International, LLC." version="F31b" date="05/16/2025" release=0.0
+SMBIOS type=1 manufacturer="QEMU" product="Standard PC (Q35 + ICH9, 2009)" version="pc-q35-8.2" family=none
+SMBIOS type=2 manufacturer="Gigabyte Technology Co., Ltd." product="Z690 GAMING X DDR4" version="x.x"
+SMBIOS type=3 manufacturer="QEMU" chassis_type=1 version="pc-q35-8.2"
+SMBIOS structures=10
+FMP count=4
+FMP index=0 descriptor_version=4 count=1 package_version=4294967295
+FMP image=1 type=00000000-0000-0000-0000-000000000000 id=1 version=3102 supported=0 setting=0 lowest=3102 last_attempt_version=3102 last_attempt_status=0 hardware_instance=0
+FMP index=1 descriptor_version=4 count=1 package_version=4294967295
+FMP image=1 type=2FE2CBFC-B9AA-4A93-AB5B-40173B581C42 id=1 version=1 supported=0 setting=0 lowest=0 last_attempt_version=0 last_attempt_status=0 hardware_instance=0
+FMP index=2 descriptor_version=4 count=1 package_version=4294967295
+FMP image=1 type=7AA69739-8F78-41CB-BF44-854E2CB516BD id=1 version=19073533 supported=0 setting=0 lowest=0 last_attempt_version=0 last_attempt_status=0 hardware_instance=0
+FMP index=3 descriptor_version=4 count=1 package_version=4294967295
+FMP image=1 type=86A885EE-D71E-2ED6-0FC1-9D6CCC9677EB id=1 version=1 supported=0 setting=0 lowest=0 last_attempt_version=0 last_attempt_status=0 hardware_instance=0
+ESRT count=4
+ESRT class=00000000-0000-0000-0000-000000000000 type=1 version=3102 lowest=3102 flags=00000000 last_attempt_version=3102 last_attempt_status=0
+ESRT class=2FE2CBFC-B9AA-4A93-AB5B-40173B581C42 type=2 version=1 lowest=0 flags=00000000 last_attempt_version=0 last_attempt_status=0
+ESRT class=7AA69739-8F78-41CB-BF44-854E2CB516BD type=2 version=19073533 lowest=0 flags=00000000 last_attempt_version=0 last_attempt_status=0
+ESRT class=86A885EE-D71E-2ED6-0FC1-9D6CCC9677EB type=2 version=1 lowest=0 flags=00000000 last_attempt_version=0 last_attempt_status=0
+RELIVE inventory end; returning to boot manager
+=== h5-linux.txt
+RELIVE-H5 version=1
+kernel=6.12.117+deb13-amd64
+rtc_utc=2026-12-06T20:40:39Z
+stick=/dev/sda1
+efi_fw_platform_size=64
+esrt_fw_resource_count=4
+esrt_fw_resource_count_max=4
+esrt_fw_resource_version=1
+esrt entry0 fw_class=00000000-0000-0000-0000-000000000000 fw_type=1 fw_version=3102 lowest_supported_fw_version=3102 capsule_flags=0x0 last_attempt_version=3102 last_attempt_status=0
+esrt entry1 fw_class=2fe2cbfc-b9aa-4a93-ab5b-40173b581c42 fw_type=2 fw_version=1 lowest_supported_fw_version=0 capsule_flags=0x0 last_attempt_version=0 last_attempt_status=0
+esrt entry2 fw_class=7aa69739-8f78-41cb-bf44-854e2cb516bd fw_type=2 fw_version=19073533 lowest_supported_fw_version=0 capsule_flags=0x0 last_attempt_version=0 last_attempt_status=0
+esrt entry3 fw_class=86a885ee-d71e-2ed6-0fc1-9d6ccc9677eb fw_type=2 fw_version=1 lowest_supported_fw_version=0 capsule_flags=0x0 last_attempt_version=0 last_attempt_status=0
+dmi bios_vendor=American Megatrends International, LLC.
+dmi bios_version=F31b
+dmi bios_date=05/16/2025
+dmi bios_release=0.0
+dmi board_vendor=Gigabyte Technology Co., Ltd.
+dmi board_name=Z690 GAMING X DDR4
+dmi board_version=x.x
+dmi sys_vendor=QEMU
+dmi product_name=Standard PC (Q35 + ICH9, 2009)
+dmi product_version=pc-q35-8.2
+dmi product_family=
+dmi chassis_type=1
+efivarfs=mounted
+var SecureBoot absent
+var BootCurrent base64=BgAAAAEA
+var BootOrder base64=BwAAAAAAAQACAA==
+var BootNext absent
+=== decoded variables (attributes, then value)
+BootCurrent:  06 00 00 00 01 00
+BootOrder:  07 00 00 00 00 00 01 00 02 00
+=== sha256 of logs (absent file: hash of empty input)
+e39205911eb0294878af22c4268acc4e4da1b2c2aedbb48e4d603047b052ef11  h4-inventory.txt
+4d68d933eaa85cfc4be35a3287e76aaeb44ce1146fad12ea351081489dc3cb90  h4-inventory-repeat.txt
+0cd587ad61b07f9e248d5ef8549bc0e1285d3259c6abf63038201da208349d83  h5-linux.txt
