@@ -222,7 +222,7 @@ Rows marked "earlier plan" use the node IDs of the plan merged in PR #7.
 | I1 | Done, with a limit | I1.b: [S-0015](../sources/S-0015.md), DSP0134 3.10.0, types 0 to 3. I1.a: S-0001, read 2026-12-05, plus [S-0016](../sources/S-0016.md), the EDK II headers. UEFI 2.11 chapter 23 could not be re-read (HTTP 403, Cloudflare challenge, not bypassed). Capsule update was not re-read |
 | I2 | Done | Inventory 0.3.0: SMBIOS types 0 to 3 from a whitelist, plus the FMP lowest and last-attempt fields. Two identical builds (`8b9f8668…`). I-0005: the remainder of T2-P1 is supported; regression clean |
 | I3 | Done | A-34 and A-35 (I-0002): two machines differing only in the fictional type 2 board version. The inventory and Linux report 1.0 and 1.1 exactly, and nothing else changed. All three predictions supported |
-| L2 | Preregistered as A-37 and A-38 | I-0002: the inventory from a separate FAT disk through the UEFI Shell, then the installed Debian loader started by the shell. BDS would show its menu after a returning `Boot####` |
+| L2 | Done | A-37 and A-38 (I-0002): the inventory runs from a separate FAT disk through the UEFI Shell, and the shell then starts the installed Debian loader. The login prompt appears at about 45 s, two of two; base disk unchanged |
 | I4, H6 | Ready to start | |
 | C, V | Not started | |
 
