@@ -4,9 +4,9 @@
 
 **Resilient Electronics Lifecycle, Initialization & Versioning Ecosystem**
 
-An open, offline-first research project for hardware maintenance, firmware management and long-term device independence.
+An open, offline-first research project that starts with simpler motherboard BIOS/UEFI updates and gradually expands to other hardware.
 
-> What if a self-built computer could maintain supported components through a single interface — before any operating system starts?
+> What if updating your motherboard BIOS was as simple as opening its setup screen, checking for a compatible update and approving it — without an operating system?
 
 **Status: v0.1.0 research draft / theoretical prototype.** No physical firmware has been flashed, hardware compatibility certified or manufacturer adoption demonstrated.
 
@@ -18,7 +18,13 @@ Updating a PC assembled from different manufacturers often means identifying exa
 
 ![Figure 4 — Typical fragmented maintenance compared with the proposed single RELIVE maintenance path](assets/04-relive-before-after.svg)
 
-The first practical goal is deliberately narrow: one recoverable, owner-approved pre-boot firmware update path for a **supported subset** of PC components. The long-term goal is hardware that remains useful independently of vendor servers, accounts and the availability of the internet.
+The first practical goal is deliberately narrow: a recoverable, owner-approved BIOS/UEFI update path for a **supported subset of motherboards**. Then extend the same maintenance experience to supported SSDs, graphics cards and other components. The long-term goal is hardware that remains useful independently of vendor servers, accounts and the availability of the internet.
+
+## BIOS first
+
+![Figure 6 — The motherboard updates itself before the coordinator expands to peripheral devices](assets/06-relive-bios-first.svg)
+
+RELIVE would identify the exact motherboard model and revision, check the installed BIOS version, find an authorized compatible package online or locally, and ask the owner before applying it through the platform's supported update mechanism. A restart confirms the result; independent recovery must remain available if the new firmware cannot boot. Existing OEM tools and UEFI mechanisms are the starting point, not something to bypass. See [BIOS update design](docs/BIOS_UPDATE.md).
 
 ## Where RELIVE lives
 
@@ -48,6 +54,14 @@ Repositories distribute packages; they do not control the machine. Unknown compa
 | Evolutionary | Reuse existing standards, preserve legacy operation and independently version optional capabilities. |
 | Repair and privacy | Local, optional condition reporting with no application logs or owner tracking; protect repair and resale freedom. |
 
+## Optional hardware feature
+
+![Figure 5 — Two illustrative motherboards for sale, conventional and RELIVE-enabled](assets/05-relive-optional-hardware.svg)
+
+Manufacturers could sell conventional and RELIVE-enabled motherboards side by side. The latter might cost a little more for additional engineering, safer recovery and longer support. The exact premium and demand are unknown; compatibility and features would need validation. Both products remain functional offline, without subscriptions or activation.
+
+**Pay for better hardware, not for permission to use it.**
+
 ## Try the theoretical prototype
 
 Clone the repository and open [prototype/index.html](prototype/index.html) in a browser. No installation, backend, internet or hardware access is required.
@@ -68,7 +82,8 @@ All devices and packages in the demo are fictional. Signature verification and p
 | --- | --- |
 | Research documentation and HTML / JavaScript state machine | Present |
 | Offline boot, rejection and rollback | Modeled; not hardware evidence |
-| Read-only UEFI enumeration | Next experiment; not yet demonstrated here |
+| Read-only UEFI enumeration | Partial QEMU/OVMF results A-01–A-03 recorded; 0.2 gate open ([I-0002](iterations/I-0002.md)) |
+| BIOS/UEFI self-update across reset and no-POST recovery | Theoretical model only; no platform write validated |
 | Authenticated package verification and safe firmware writes | Proposed, not implemented in the theoretical model |
 | Factory baseline drivers, class interfaces and lifetime counters | Future research |
 | Physical compatibility, recovery measurements and manufacturer adoption | Unverified |
@@ -100,6 +115,7 @@ See [prior art and reading queue](sources/README.md). Actual support, safe updat
 | Topic | Document |
 | --- | --- |
 | Vision and falsifiable hypothesis | [HYPOTHESIS.md](HYPOTHESIS.md) |
+| BIOS First decision and update design | [D-0002](decisions/D-0002.md) · [BIOS_UPDATE.md](docs/BIOS_UPDATE.md) |
 | Architecture and minimal protocol | [ARCHITECTURE.md](docs/ARCHITECTURE.md) |
 | Security and failure model | [SECURITY.md](docs/SECURITY.md) |
 | Roadmap and compatibility | [VERSIONS.md](VERSIONS.md) · [2027–2031](docs/ROADMAP_2027_2031.md) |
@@ -114,7 +130,7 @@ See [prior art and reading queue](sources/README.md). Actual support, safe updat
 
 Firmware developers, hardware engineers, kernel developers, repair specialists and researchers are welcome to challenge assumptions and investigate supported interfaces. Start with [open questions](OPEN_QUESTIONS.md) and [research instructions](AGENTS.md). Record reproducible commands, evidence, failures and limitations; do not treat simulations as hardware validation.
 
-The immediate priority is read-only UEFI enumeration in QEMU/OVMF, not flashing a real device. The record layout is adapted from [clickbytes/research-boilerplate](https://github.com/clickbytes/research-boilerplate); this is a lightweight draft, not a full installation of its tooling.
+The immediate priority is to finish the open read-only QEMU/OVMF gate and investigate platform firmware identity and recovery ([Q-0006](questions/Q-0006.md)), not flashing a real device. The record layout is adapted from [clickbytes/research-boilerplate](https://github.com/clickbytes/research-boilerplate); this is a lightweight draft, not a full installation of its tooling.
 
 ## Licensing
 

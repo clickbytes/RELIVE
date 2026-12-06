@@ -10,6 +10,8 @@ The README is a visual overview, not the normative specification. Keep all label
 | 02-relive-update-flow.svg | Repository/local package flow and trust boundary | ARCHITECTURE.md, SECURITY.md |
 | 03-relive-roadmap.svg | Evidence-gated versions | ../VERSIONS.md |
 | 04-relive-before-after.svg | Illustrative owner experience | ../HYPOTHESIS.md |
+| 05-relive-optional-hardware.svg | Voluntary motherboard purchase choice; illustrative pricing | BIOS_UPDATE.md, ROADMAP_2027_2031.md |
+| 06-relive-bios-first.svg | Platform-first scope, independent recovery and later peripheral expansion | BIOS_UPDATE.md, ../VERSIONS.md |
 | relive-banner.svg | Project identity | ../README.md |
 | architecture.svg | Existing detailed architecture illustration | ARCHITECTURE.md |
 

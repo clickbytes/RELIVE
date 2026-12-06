@@ -63,3 +63,7 @@ The Life profile is a separate fixture with fictional counters, missing interval
 ## Recording template for each future execution
 
 Record scenario ID, question ID, prediction and falsifier written before execution, QEMU/OVMF and application versions, fixture image hash, exact launch command, environment, serial output, observed result, deviations, limits and next question. Keep failed cases in the record. Distinguish a software model assertion, a virtual-machine observation and a physical measurement.
+
+## BIOS First follow-up (D-0002)
+
+Existing scenario definitions and I-0002 predictions/results remain historical and must not be retroactively changed. Finish the open 0.2 gate, then create a new Q-0006 iteration with explicit platform identity, reset/activation and independent recovery fixtures before any write. The initial software FMP fixture is read-only and not proof of platform recovery. The proposed 0.3 target is disposable emulated platform firmware, not a peripheral. See [BIOS_UPDATE.md](BIOS_UPDATE.md).
