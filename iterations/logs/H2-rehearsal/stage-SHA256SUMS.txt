@@ -1,0 +1,10 @@
+0aff3e828f3f1df263c4c659e4ec8e0ae2fc5610ba125b2e25f4c6414d06d8e8  ./EFI/BOOT/BOOTX64.EFI
+7792e6636eb5d3c46c6a621890d1824c3e791cc22e80f8c77ece16f3842a60f6  ./EFI/BOOT/startup.nsh
+e8df3e94a582a65a83da85381c6b102c1edfb7ea0496f0150189280fa424c895  ./debian/initrd.gz
+2eec780f4114bb8d2867d9584ebecfc95a60bc22a758d0a3eb41f2ff9d822e0e  ./debian/relive.cpio.gz
+14159c607ad9762133db41e479dafecde1d6a5fe715a8d65d292a3262e4b6bed  ./debian/vmlinuz.efi
+a1f5a885353c10ce277945deb6b7e15c8da235db095f9cfaaf2dc81bde2b14a8  ./relive/MODE-DEBIAN
+8702316eda1c0234585e374ed211f75d37d76e2c4ea3c12bea6a212130616d3f  ./relive/RELIVE.TAG
+f73fbff1dc7746a5616dd9ed442c8679016eada23e940f3b281d5405cf1da777  ./relive/ReliveInventory.efi
+fbcb2f9961799f7a9a42e0ea9c7e801d64a0e5b706f85be2a5f6343d5e36569a  ./relive/run.nsh
+7792e6636eb5d3c46c6a621890d1824c3e791cc22e80f8c77ece16f3842a60f6  ./startup.nsh

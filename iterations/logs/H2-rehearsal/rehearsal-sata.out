@@ -1,0 +1,36 @@
+rehearsal workdir=rehearsal-sata bus=sata firmware=plain code=/usr/share/OVMF/OVMF_CODE_4M.fd
+QEMU emulator version 8.2.2 (Debian 1:8.2.2+ds-0ubuntu1.20)
+--- boot 1: qemu ended after 60 s 
+BdsDxe: starting Boot0001 "UEFI QEMU HARDDISK QM00001 " from PciRoot(0x0)/Pci(0x1F,0x2)/Sata(0x0,0xFFFF,0x0)
+RELIVE: H4 inventory written
+RELIVE: starting the Debian netinst kernel for the H5 read-only collection
+EFI stub: Loaded initrd from command line option
+--- files in \relive and \relive\logs:
+::/relive/MODE-DEBIAN
+::/relive/RELIVE.TAG
+::/relive/ReliveInventory.efi
+::/relive/logs/
+::/relive/logs/README.txt
+::/relive/logs/h4-inventory.txt
+::/relive/run.nsh
+=== h4-inventory.txt
+RELIVE-H4
+UEFI Interactive Shell v2.2
+EDK II
+UEFI v2.70 (Ubuntu distribution of EDK II, 0x00010000)
+12/06/2026
+18:37:12 (LOCAL)
+RELIVE inventory 0.2.0 read-only begin
+PCI count=5
+FMP count=0
+ESRT absent
+RELIVE inventory end; returning to boot manager
+=== h4-inventory-repeat.txt
+mtype: File "::/relive/logs/h4-inventory-repeat.txt" not found
+=== h5-linux.txt
+mtype: File "::/relive/logs/h5-linux.txt" not found
+=== decoded variables (attributes, then value)
+=== sha256 of logs (absent file: hash of empty input)
+2f192842c3fdbe532e568eea76a80588c6b5d3bfb86bd1a52e15d7f5d8229d44  h4-inventory.txt
+e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855  h4-inventory-repeat.txt
+e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855  h5-linux.txt
