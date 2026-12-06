@@ -6,6 +6,12 @@ Newest first. All entries belong to the unreleased 0.1.0 research draft; nothing
 
 ### 2026-12-06
 
+- **W2, A-36 result; D-0006, the native lab**:
+  - **A-36.** With `WillShowUI` `Never` and no key, Setup did not show the product-key page. It partitioned the disk, which passed 1 GiB at 328 s, and reached its first reboot at 51 minutes. A36-P1 is supported.
+  - **The stop.** The owner stopped the run at 69 minutes, in Setup's second phase, because TCG under WSL is too slow. A36-P2 is inconclusive.
+  - **D-0006.** It replaces D-0003 item 1: VMs run under the host's QEMU 11.1 with WHPX, which a probe showed to be usable without elevation, and no longer inside WSL. VM images go on a new `RELIVE-LAB` NTFS partition on the lab USB disk, with the I-0004 stick partition untouched. The lab is configurable through `lab/lab.json`, and builds use the host's own toolchain.
+  - New PROCESS track N.
+
 - **W2, A-33 result and A-36 preregistration**: the unattended install reached Windows Setup's product-key page 2 minutes in and waited there. The stall rule applied after 60 minutes; WinPE ignored the ACPI power button, so QMP `quit` was used. Nothing was written to the disk. The answer file was found, since the language page was skipped.
   - Refuted; the cause is the answer file, so it does not count towards the D-0003 reversal.
   - S-0014 second reading: the full Microsoft pages for `ProductKey`, `Key`, `WillShowUI` and `EI.cfg`. The template now asks Setup to keep the product-key page hidden, still with no key.
