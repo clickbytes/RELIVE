@@ -31,6 +31,12 @@ These are source-specific desk-review notes, not device tests. Entries absent fr
 | S-0012 | [EDK II](https://github.com/tianocore/edk2) / [QEMU](https://gitlab.com/qemu-project/qemu) | Q-0001 |
 | S-0013 | [FreeBSD Architecture Handbook](https://docs.freebsd.org/en/books/arch-handbook/) | Q-0003 |
 
+## Windows unattended Setup (PROCESS W1.a, 2026-12-06)
+
+| ID | Version / URL | Reading level and relevant content | Limit |
+|---|---|---|---|
+| [S-0014](S-0014.md) | Microsoft Learn: [Windows Setup Automation Overview](https://learn.microsoft.com/en-us/windows-hardware/manufacture/desktop/windows-setup-automation-overview) and selected [Unattended Windows Setup Reference](https://learn.microsoft.com/en-us/windows-hardware/customize/desktop/unattend/) pages, online, checked 2026-12-06 | Read the listed pages through verbatim extracts: answer-file search order, GPT partitioning, edition by image index, licence, language, OOBE and local-account settings | Generic pages last updated 2019–2023; nothing specific to Windows 11 build 26300 or offline OOBE. Product-key behaviour without a key is not stated. Details in the record |
+
 ## BIOS First follow-up reading queue (2026-12-06)
 
 The following vendor documentation entry points are **not read or verified in this iteration**. Confirm model-specific supported update and recovery behavior; do not infer generic compatibility. Compare with S-0001, S-0005, S-0008 and S-0009 for Q-0006.
