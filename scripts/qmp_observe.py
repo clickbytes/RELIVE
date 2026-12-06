@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
-"""Capture QEMU QMP events/status and periodic screenshots; optionally send one timed key."""
+"""Capture QEMU QMP events/status and periodic screenshots; optionally send one timed key
+and record read-only CPU register dumps."""
 
 import argparse
 import json
@@ -82,6 +83,9 @@ def main():
             time.sleep(max(0, target - time.monotonic()))
             status = qmp.command("query-status")
             qmp._record({"sample": sample, "status": status})
+            if args.probe_registers_from is not None and time.monotonic() - qmp.started >= args.probe_registers_from:
+                registers = qmp.command("human-monitor-command", {"command-line": "info registers -a"})
+                qmp._record({"sample": sample, "probe": "info registers -a", "output": registers})
             screenshot = args.output / f"screen-{sample:02d}.ppm"
             qmp.command("human-monitor-command", {"command-line": f"screendump {screenshot}"})
             qmp._record({"sample": sample, "screenshot": screenshot.name})
