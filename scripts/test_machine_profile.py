@@ -49,6 +49,10 @@ class MachineProfileTest(unittest.TestCase):
         differing = {k for k in a.keys() | b.keys() if a.get(k) != b.get(k)}
         self.assertEqual(differing, {"name", "note", "smbios.2.version"})
 
+    def test_firmware_fail_closed_fixture_is_rejected_by_the_host_too(self):
+        text = (REPO / "machines/tests/malformed-lowest-above-version.txt").read_text(encoding="ascii")
+        rejects(self, text, "lowest is above version")
+
     def test_qemu_args_double_commas(self):
         values, _ = mp.parse(BASE)
         self.assertEqual(mp.qemu_args(values), ["-smbios", "type=2,manufacturer=Example,, Inc."])

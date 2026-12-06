@@ -1,0 +1,38 @@
+## @file
+#  RELIVE emulated machine driver (D-0005, PROCESS E3): read-only FMP instances
+#  and the ESRT from the machine profile passed through QEMU fw_cfg.
+#  Built only into the RELIVE OVMF image; see scripts/build_relive_ovmf.sh.
+##
+
+[Defines]
+  INF_VERSION    = 0x00010005
+  BASE_NAME      = ReliveMachineDxe
+  FILE_GUID      = 68affb90-88c2-438b-a1f4-639b648e8ff6
+  MODULE_TYPE    = DXE_DRIVER
+  VERSION_STRING = 0.1.0
+  ENTRY_POINT    = ReliveMachineDxeEntry
+
+[Sources]
+  ReliveMachineDxe.c
+
+[Packages]
+  MdePkg/MdePkg.dec
+  OvmfPkg/OvmfPkg.dec
+
+[LibraryClasses]
+  UefiDriverEntryPoint
+  UefiBootServicesTableLib
+  BaseLib
+  BaseMemoryLib
+  MemoryAllocationLib
+  DebugLib
+  QemuFwCfgLib
+
+[Protocols]
+  gEfiFirmwareManagementProtocolGuid    ## PRODUCES
+
+[Guids]
+  gEfiSystemResourceTableGuid           ## PRODUCES ## SystemTable
+
+[Depex]
+  TRUE
