@@ -72,7 +72,7 @@ cd RELIVE
 node --test prototype/model.test.js
 ```
 
-Open `prototype/index.html` to simulate POST, local discovery, optional online/local package selection, exact revision checks, modeled trust checks, owner approval, staging, interrupted writes, rollback and OS handoff.
+Open `prototype/index.html` to simulate a BIOS update: local discovery, optional online/local package selection, exact revision checks, modeled trust checks, owner approval, staging, restart, POST confirmation and independent recovery (including failure). Peripheral examples remain future scope. Normal offline boot can bypass maintenance.
 
 All devices and packages in the demo are fictional. Signature verification and power failure are abstract model inputs, not cryptographic or electrical implementations. See [prototype notes](prototype/README.md) and [optional demo publication](docs/DEMO_PUBLICATION.md).
 
