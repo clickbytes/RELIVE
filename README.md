@@ -8,7 +8,7 @@ An open, offline-first research project for simpler BIOS/UEFI updates, hardware 
 
 > Your hardware. One maintenance path. A history you can read.
 
-**Status:** v0.1.0 research draft. Browser simulation and partial read-only QEMU/OVMF experiments exist; no physical firmware update, recovery or manufacturer adoption is validated.
+**Status:** v0.1.0 research draft. Browser simulation and read-only QEMU/OVMF experiments include Debian offline login and synthetic FMP/ESRT fixtures; Windows ordinary boot and the 0.2 gate remain open. No physical firmware update, recovery or manufacturer adoption is validated.
 
 [Prototype](#try-it) · [BIOS first](#bios-first) · [Architecture](#where-relive-lives) · [Second-hand hardware](#hardware-should-have-a-mileage-too) · [Roadmap](#roadmap)
 
@@ -85,7 +85,7 @@ cd RELIVE
 node --test prototype/model.test.js
 ```
 
-**Research evidence:** partial read-only UEFI enumeration (A-01–A-03) is recorded in [I-0002](iterations/I-0002.md). Stage 0.2 is still open; actual BIOS writes, authenticated update implementation and hardware recovery are unvalidated. GPU lifetime counters and factory drivers are future work.
+**Research evidence:** read-only QEMU/OVMF evidence through A-23 is recorded in [I-0002](iterations/I-0002.md) and [the execution record](docs/EMULATED_ALPHA_RUNS.md). Debian offline login was observed; Windows ordinary boot remains unverified, so stage 0.2 is open. See the [active research plan](docs/RESEARCH_PLAN.md). No physical BIOS writes or hardware recovery are validated. GPU lifetime counters and factory drivers are future work.
 
 [Prototype notes](prototype/README.md) · [Demo publication](docs/DEMO_PUBLICATION.md)
 
