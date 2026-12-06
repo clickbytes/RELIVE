@@ -1,12 +1,12 @@
 # Team process and work graph
 
-**Status:** process layer and current work plan. The plan (sections 1, 2, 6 and 7) was updated 2026-12-06 against `main` at `ab21cfd`, after A-29 and A-30; track E (emulated machines, D-0005) was added 2026-12-06 against `main` at `f51ae27`. The process rules (sections 3 to 5) are unchanged since PR #7. This file does not replace [RESEARCH_PLAN](RESEARCH_PLAN.md), change [D-0002](../decisions/D-0002.md), or alter any claim, gate or version in [VERSIONS](../VERSIONS.md). Where this file and `RESEARCH_PLAN.md` disagree about research content, `RESEARCH_PLAN.md` wins.
+**Status:** process layer and current work plan. The plan (sections 1, 2, 6 and 7) was updated 2026-12-06 against `main` at `ab21cfd`, after A-29 and A-30; track E (emulated machines, D-0005) was added 2026-12-06 against `main` at `f51ae27`. The ledger (section 6) is current as of `main` at `cbf1a93` (PR #34). The process rules (sections 3 to 5) are unchanged since PR #7. This file does not replace [RESEARCH_PLAN](RESEARCH_PLAN.md), change [D-0002](../decisions/D-0002.md), or alter any claim, gate or version in [VERSIONS](../VERSIONS.md). Where this file and `RESEARCH_PLAN.md` disagree about research content, `RESEARCH_PLAN.md` wins.
 
 ## 1. Work graph (depth at most four)
 
 Goal of this plan: close 0.2 on evidence, then open the virtual BIOS-first 0.3. The 0.2 exit criterion in VERSIONS.md: ordinary offline boot of installed Debian and Windows, plus a review of platform identity, FMP/ESRT, supported-update and recovery evidence.
 
-Levels: root, track, task, subtask. The graph draws tracks and tasks; subtasks are in section 2. `==>` is a hard gate, `-.->` is a soft dependency. Node IDs are used in branch names, commit scopes and PR titles. Experiment run IDs (A-31 onward) are assigned at preregistration, not in advance. Node IDs of the earlier plan (G1 to G6, P1 to P3) survive only in the ledger history.
+Levels: root, track, task, subtask. The graph draws tracks and tasks; subtasks are in section 2. `==>` is a hard gate, `-.->` is a soft dependency. Node IDs are used in branch names, commit scopes and PR titles. Experiment run IDs (A-31 onward) are assigned at preregistration, not in advance. Node IDs of the earlier plan (G1 to G6, P1 to P3) survive only in the ledger history. Done nodes are shaded. Plan node IDs have no dash, and record IDs (C-, Q-, D-, I-) have four digits: I1 is a task of this graph, I-0001 is an iteration record.
 
 ```mermaid
 flowchart TD
@@ -90,6 +90,9 @@ flowchart TD
   H6 -.-> E4
   E3 -.-> I3
   E3 ==> V3
+
+  classDef done fill:#d9ead3,stroke:#6a9955,color:#1b1b1b
+  class D1,D2,D3,H1,H2,H3,E1,E2,E3 done
 ```
 
 D1 to D3 were answered on 2026-12-06 (D-0003 accepted) and H1 is decided (D-0004), so nothing is blocked on a decision now. Critical path for the gate: W1 → W2 → W3 → W4 → C1 → C2 → V2 → V3. W2 is the longest step in wall-clock time. Track H is separate evidence for Q-0001 and Q-0006 and does not count towards the 0.2 gate. It stays read-only under D-0004: no firmware writes, no firmware-setting or variable changes, no writes to internal disks. Track E (D-0005, owner's direction of 2026-12-06) builds emulated machines: QEMU/OVMF started from small machine profiles, including a twin of the owner's PC built only from recorded observations. E3 becomes the platform for V3, and I3 can use its profiles. Everything observed on an emulated machine is a VM observation, never physical evidence.
@@ -211,7 +214,7 @@ Rows marked "earlier plan" use the node IDs of the plan merged in PR #7.
 | E | Started 2026-12-06 | D-0005, Q-0007 |
 | E1 | Done | Profile format v1, validator and tests, twin and fictional profiles (PR #31) |
 | E2 | Done (SMBIOS through `rehearse_usb.sh`) | I-0005 T1: all three predictions supported. The general launcher moves to E3 |
-| E3 | Done | RELIVE OVMF image; two clean builds with identical hashes (`OVMF_CODE.fd` `8372f53d…`). I-0005 T2: twin ESRT and FMP visible to the inventory and to Linux; fail-closed controls supported. The FMP descriptors' lowest and last-attempt fields are not yet observed, because the inventory does not print them (#33 and this PR) |
+| E3 | Done | RELIVE OVMF image; two clean builds with identical hashes (`OVMF_CODE.fd` `8372f53d…`). I-0005 T2: twin ESRT and FMP visible to the inventory and to Linux; fail-closed controls supported. The FMP descriptors' lowest and last-attempt fields are not yet observed, because the inventory does not print them (#33, #34) |
 | E4 | Waiting for H4 and H5 | Field-by-field comparison with the physical views |
 | L, I, W, H6 | Ready to start | |
 | C, V | Not started | |

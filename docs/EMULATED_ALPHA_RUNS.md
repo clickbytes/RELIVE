@@ -1,5 +1,7 @@
 # Emulated alpha execution record
 
+This record ends with A-24. A-25 to A-30 are recorded in [I-0002](../iterations/I-0002.md). The later read-only work has its own iterations: [I-0004](../iterations/I-0004.md) for the physical session and [I-0005](../iterations/I-0005.md) for the emulated machines. The current summary is in the [README](../README.md#project-state).
+
 ## Environment (2026-12-05)
 
 - Host: WSL Ubuntu 24.04 on Windows; QEMU package `qemu-system-x86` 1:8.2.2+ds-0ubuntu1.20; OVMF package `2024.02-2ubuntu0.10`.
