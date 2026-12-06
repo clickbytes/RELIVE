@@ -12,3 +12,5 @@
 - Condense the visual README while preserving all existing figures; add four fictional GPU purchase/lifetime examples for the deferred Life profile. No change to implementation scope or evidence status.
 
 - 2026-12-06: add docs/PROCESS.md (roles, review checklist, depth-4 work graph, progress ledger). Record Windows-installer probes A-25 to A-28 in I-0002 (A-25, A-26, A-28 falsified; A-27 register probe supported: the guest executes in ring 0 while the screen is black; one aborted launch caused by a harness fault, no observation). Add a read-only register probe to the QMP harness. Windows Setup is still not observed, the 0.2 gate remains open, A-04 is unrun and 0.3 is not started. Virtual-machine observations only; no physical firmware was touched.
+
+- 2026-12-06 (later): A-29 and A-30 show the Windows 11 Setup language screen with `-cpu Haswell` in two of two VM runs (TCG); `-cpu max` showed none in A-25 to A-28. Mechanism not established; no installation or installed-Windows boot yet; the 0.2 gate remains open.
