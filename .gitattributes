@@ -12,3 +12,4 @@ iterations/logs/I-0005/*.out -whitespace
 machines/tests/* text eol=lf
 iterations/logs/A-*.run-output.txt -whitespace
 windows/* text eol=lf
+uefi/l2/* text eol=lf
