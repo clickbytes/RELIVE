@@ -6,6 +6,12 @@ Newest first. All entries belong to the unreleased 0.1.0 research draft; nothing
 
 ### 2026-12-06
 
+- **N2, the native runner and the baseline preregistration**:
+  - `scripts/lab_boot.py` is a cross-platform port of `boot_disk.sh` driven by the lab profile. It refuses to run inside WSL.
+  - `qmp_observe.py` gained `--tcp`, a wall-clock field in every record and the QMP `screendump`.
+  - **Environment check** (I-0002). The disks and firmware files were copied byte-identical to the lab volume. Under WHPX, Ubuntu OVMF without Secure Boot reaches the UEFI shell in 10 s. The SMM (Secure Boot) build is refused ("System Management Mode not supported by this hypervisor"), and QEMU 11.1 has no TPM device.
+  - A-39 to A-42 are preregistered: two Debian boots, Debian after the inventory, and the Windows Setup screen.
+
 - **N1.b**: the `RELIVE-LAB` partition (NTFS, 200 GiB) was created on the lab USB disk after the owner's UAC confirmation. Partitions 1 and 2 are unchanged, and the stick's 10 files are intact before and after, so the I-0004 prediction is supported. The lab volume holds `images`, `runs` and `media`.
 
 - **N1, the lab profile**:

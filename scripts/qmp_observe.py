@@ -1,6 +1,11 @@
 #!/usr/bin/env python3
 """Capture QEMU QMP events/status and periodic screenshots; optionally send one timed key
-and record read-only CPU register dumps."""
+and record read-only CPU register dumps.
+
+QMP is reached through a Unix socket (--socket) or, where QEMU offers no Unix socket such as
+on Windows, through TCP (--tcp HOST:PORT). Every record carries elapsed_seconds from the
+monotonic clock and, since D-0006, wall_utc from the wall clock: in WSL the monotonic clock
+was seen to run about 8% slow (I-0002, A-33 and A-36)."""
 
 import argparse
 import json
@@ -9,10 +14,25 @@ import time
 from pathlib import Path
 
 
+def connect(path=None, tcp=None):
+    """A connected stream socket to QMP: a Unix socket PATH, or TCP "HOST:PORT"."""
+    if tcp is not None:
+        host, _, port = tcp.rpartition(":")
+        return socket.create_connection((host or "127.0.0.1", int(port)), timeout=60)
+    sock = socket.socket(socket.AF_UNIX, socket.SOCK_STREAM)
+    sock.connect(str(path))
+    return sock
+
+
+def wall_utc():
+    now = time.time()
+    return time.strftime("%Y-%m-%dT%H:%M:%S", time.gmtime(now)) + f".{int(now % 1 * 1000):03d}Z"
+
+
 class Qmp:
-    def __init__(self, path: Path, log_path: Path):
-        self.sock = socket.socket(socket.AF_UNIX, socket.SOCK_STREAM)
-        self.sock.connect(str(path))
+    def __init__(self, path, log_path: Path, tcp=None):
+        self.sock = connect(path, tcp)
+        self.sock.settimeout(None)
         self.stream = self.sock.makefile("rwb", buffering=0)
         self.started = time.monotonic()
         self.log = log_path.open("w", encoding="utf-8", buffering=1)
@@ -22,7 +42,7 @@ class Qmp:
         self.command("qmp_capabilities")
 
     def _record(self, obj):
-        record = {"elapsed_seconds": round(time.monotonic() - self.started, 3), **obj}
+        record = {"elapsed_seconds": round(time.monotonic() - self.started, 3), "wall_utc": wall_utc(), **obj}
         self.log.write(json.dumps(record, sort_keys=True) + "\n")
 
     def _read_json(self):
@@ -54,7 +74,9 @@ class Qmp:
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--socket", type=Path, required=True)
+    where = parser.add_mutually_exclusive_group(required=True)
+    where.add_argument("--socket", type=Path, help="QMP Unix socket")
+    where.add_argument("--tcp", help="QMP TCP address HOST:PORT")
     parser.add_argument("--output", type=Path, required=True)
     parser.add_argument("--duration", type=int, default=180)
     parser.add_argument("--interval", type=int, default=15)
@@ -68,7 +90,7 @@ def main():
     if args.send_key_at is not None and not 0 <= args.send_key_at <= args.duration:
         parser.error("send-key-at must fall within the observation window")
     args.output.mkdir(parents=True, exist_ok=True)
-    qmp = Qmp(args.socket, args.output / "qmp.jsonl")
+    qmp = Qmp(args.socket, args.output / "qmp.jsonl", tcp=args.tcp)
     try:
         deadline = time.monotonic() + args.duration
         key_deadline = qmp.started + args.send_key_at if args.send_key_at is not None else None
@@ -89,7 +111,8 @@ def main():
                 registers = qmp.command("human-monitor-command", {"command-line": "info registers -a"})
                 qmp._record({"sample": sample, "probe": "info registers -a", "output": registers})
             screenshot = args.output / f"screen-{sample:02d}.ppm"
-            qmp.command("human-monitor-command", {"command-line": f"screendump {screenshot}"})
+            # QMP screendump (PPM): unlike the HMP command line, it takes any path verbatim.
+            qmp.command("screendump", {"filename": str(screenshot.resolve())})
             qmp._record({"sample": sample, "screenshot": screenshot.name})
             sample += 1
             if time.monotonic() >= deadline:
