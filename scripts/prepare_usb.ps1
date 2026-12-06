@@ -39,9 +39,13 @@ try {
 
   Clear-Disk -Number $disk.Number -RemoveData -RemoveOEM -Confirm:$false
   Initialize-Disk -Number $disk.Number -PartitionStyle GPT
-  $part = New-Partition -DiskNumber $disk.Number -Size 4GB -DriveLetter $Letter
-  Format-Volume -DriveLetter $Letter -FileSystem FAT32 -NewFileSystemLabel RELIVE -Confirm:$false | Out-Null
-  "partition: $($part.PartitionNumber) letter=$Letter size=$($part.Size) gpt_type=$($part.GptType)"
+  # Format before assigning a letter, so Windows never offers to format a RAW volume itself.
+  $part = New-Partition -DiskNumber $disk.Number -Size 4GB
+  $part | Format-Volume -FileSystem FAT32 -NewFileSystemLabel RELIVE -Confirm:$false | Out-Null
+  $part | Set-Partition -NewDriveLetter $Letter
+  $part = Get-Partition -DiskNumber $disk.Number -PartitionNumber $part.PartitionNumber
+  "partition: $($part.PartitionNumber) letter=$($part.DriveLetter) size=$($part.Size) gpt_type=$($part.GptType)"
+  if ($part.DriveLetter -ne $Letter) { throw "drive letter is '$($part.DriveLetter)', expected $Letter" }
 
   Copy-Item -Path (Join-Path $Stage '*') -Destination "${Letter}:\" -Recurse -Force
 
