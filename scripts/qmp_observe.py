@@ -60,6 +60,8 @@ def main():
     parser.add_argument("--interval", type=int, default=15)
     parser.add_argument("--send-key-at", type=float, help="send one QMP qcode at this elapsed second")
     parser.add_argument("--key", default="ret", help="QMP qcode for the single optional key event")
+    parser.add_argument("--probe-registers-from", type=float,
+                        help="from this elapsed second, also record HMP 'info registers -a' at each sample (read-only)")
     args = parser.parse_args()
     if args.duration < 1 or args.interval < 1:
         parser.error("duration and interval must be positive")
