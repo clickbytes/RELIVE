@@ -215,7 +215,7 @@ Rows marked "earlier plan" use the node IDs of the plan merged in PR #7.
 | E1 | Done | Profile format v1, validator and tests, twin and fictional profiles (PR #31) |
 | E2 | Done (SMBIOS through `rehearse_usb.sh`) | I-0005 T1: all three predictions supported. The general launcher moves to E3 |
 | E3 | Done | RELIVE OVMF image; two clean builds with identical hashes (`OVMF_CODE.fd` `8372f53d…`). I-0005 T2: twin ESRT and FMP visible to the inventory and to Linux; fail-closed controls supported. The FMP descriptors' lowest and last-attempt fields are not yet observed, because the inventory does not print them (#33, #34) |
-| E4 | Waiting for H4 and H5 | Field-by-field comparison with the physical views |
+| E4 | Preregistered (I-0005 T3); waiting for H4 and H5 | Field-by-field comparison with the physical views. The stick carries inventory 0.3.0 (I-0004 H2 amendment, #41 and #42), so the twin side is I2-twin |
 | L1 | Done | A-31 and A-32: two of two ordinary offline Debian boots reached the login prompt at about 45 s; base disk unchanged (I-0002) |
 | W1 | Done | W1.a: source record [S-0014](../sources/S-0014.md). W1.b: answer-file template and media script in `windows/` and `scripts/` (#38) |
 | W2 | Running (A-33) | Preregistered in I-0002 (#38). Started 2026-12-06 at 20:39 UTC in a detached runner, from a snapshot of the scripts at `277f7f2` |
