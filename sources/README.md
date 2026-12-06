@@ -30,3 +30,15 @@ These are source-specific desk-review notes, not device tests. Entries absent fr
 | S-0011 | [The Update Framework](https://theupdateframework.io/) | Q-0004 |
 | S-0012 | [EDK II](https://github.com/tianocore/edk2) / [QEMU](https://gitlab.com/qemu-project/qemu) | Q-0001 |
 | S-0013 | [FreeBSD Architecture Handbook](https://docs.freebsd.org/en/books/arch-handbook/) | Q-0003 |
+
+## BIOS First follow-up reading queue (2026-12-06)
+
+The following vendor documentation entry points are **not read or verified in this iteration**. Confirm model-specific supported update and recovery behavior; do not infer generic compatibility. Compare with S-0001, S-0005, S-0008 and S-0009 for Q-0006.
+
+| Candidate | Entry point |
+|---|---|
+| ASUS EZ Flash / USB BIOS FlashBack | [ASUS Support](https://www.asus.com/support/) |
+| Gigabyte Q-Flash / Q-Flash Plus | [Gigabyte Support](https://www.gigabyte.com/Support) |
+| ASRock Instant Flash / Internet Flash | [ASRock Support](https://www.asrock.com/support/) |
+| MSI M-Flash / Flash BIOS Button | [MSI Support](https://www.msi.com/support) |
+| Dell BIOS update / recovery | [Dell Support](https://www.dell.com/support/home/) |

@@ -1,5 +1,7 @@
-# Theoretical prototype
+# Theoretical prototype — BIOS First
 
-Open index.html locally; model.js is a classic script, so no web server is required. Try offline discovery and normal boot, then reset and stage an approved local update; simulate failed activation or interruption. Select wrong revision/untrusted/legacy GPU to see rejection. The state machine intentionally excludes real flash layout, cryptographic trust, network traffic, actual self-tests, persistent power loss, dependencies and hardware I/O. Reset demo returns to factory fixtures, not a representation of persistence across ordinary reboot.
+Open index.html locally; no server or network is required. The default target is motherboard BIOS/UEFI. Normal boot can bypass maintenance. To try the main path, discover locally, select a local package, approve and stage, restart with POST OK, then confirm. Try no POST, failed confirmation and interrupted activation; independent recovery can succeed or fail. A failed recovery leaves service required, not a fictional successful boot. SSD and legacy GPU examples remain separate future-scope fixtures.
 
-Run `node --test prototype/model.test.js`. The assertions exercise the pure model, not UEFI, browser UI or real hardware.
+The model abstracts persistence across a simulated reset; the reset-demo button restores fictional factory fixtures. Real flash layout, cryptographic trust, network traffic, actual self-tests, persistent power loss, dependency resolution, TPM and hardware I/O are not implemented. Independent recovery is a simulated input, not a demonstrated recovery mechanism.
+
+Run `node --test prototype/model.test.js`. Assertions exercise the pure model, not UEFI, browser UI or real hardware.

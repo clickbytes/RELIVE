@@ -2,6 +2,10 @@
 
 ![Proposed architecture](../assets/architecture.svg)
 
+## BIOS First: platform self-update
+
+The first target is the motherboard's own BIOS/UEFI, not an arbitrary peripheral. Keep the optional UEFI coordinator separate from the authorized platform update engine and persistent update status. The engine may use a supported FMP/capsule or documented OEM path. Activation and confirmation can span reset; a protected recovery path must not depend on the newly installed coordinator or successful POST. A/B is one candidate, not a universal requirement. Unknown platform identity or recovery capability means read-only. See [BIOS_UPDATE.md](BIOS_UPDATE.md) and [D-0002](../decisions/D-0002.md).
+
 ## Minimal vertical slice
 
 1. Existing SEC/PEI/DXE initialize CPU, memory, PCI and console. RELIVE runs as an optional maintenance application late in DXE/BDS, after essential initialization and before OS handoff.
@@ -12,6 +16,8 @@
 6. Boot the unmodified OS through the usual boot manager. ExitBootServices ends ordinary UEFI boot services. Runtime device ownership, DMA, interrupts, power and process isolation remain OS responsibilities.
 
 ## Interfaces
+
+Platform firmware identity is distinct from PCI peripheral identity. ESRT system firmware resources, FMP descriptors and SMBIOS may help identify a platform, but no single field guarantees exact board revision or a recoverable write. Reuse OEM-authorized engines; no generic raw SPI writer. Finish the open read-only I-0002 gate first. Peripheral adapters are later extensions.
 
 Use existing FMP GetImageInfo, CheckImage and SetImage as candidates; not all devices expose FMP. NVMe firmware download/commit is a separate candidate adapter. MCTP/PLDM/SPDM are later candidates for standardized sideband management and attestation, not prerequisites. Avoid a new wire protocol unless a measured gap justifies it.
 

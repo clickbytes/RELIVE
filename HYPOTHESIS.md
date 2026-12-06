@@ -2,7 +2,11 @@
 
 **Version:** 0.1.0 draft. Not a confirmed implementation.
 
-## Statement
+## Primary statement — BIOS First
+
+The first product candidate is an optional, motherboard-resident maintenance path for the motherboard's own BIOS/UEFI: identify the exact platform, discover or import a compatible authorized package, obtain owner approval, stage it through a supported platform update engine, and verify activation across a reboot with a documented independent recovery path. No OS, mandatory network or arbitrary SPI writes. This is a hypothesis, not a proven platform implementation. See [C-0004](claims/C-0004.md), [D-0002](decisions/D-0002.md) and [BIOS update design](docs/BIOS_UPDATE.md).
+
+## Broader statement (retained for later expansion)
 
 For a subset of consumer PC components exposing supported pre-boot update mechanisms, a motherboard-resident UEFI maintenance coordinator can discover compatible firmware, verify and stage owner-approved updates, and preserve normal offline boot without modifying the operating-system kernel or introducing a new bus. A wider, optional hardware independence standard may evolve from that subset.
 
