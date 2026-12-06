@@ -33,10 +33,10 @@ flowchart TD
 
 | Node | State | Evidence / next action |
 |---|---|---|
-| S — Reconcile prior work with current `main` | Complete locally | BIOS restart, POST confirmation and independent recovery are represented in the model and UI; historical records and fixture sources are in the worktree. PR review/merge remains. |
+| S — Reconcile prior work with current `main` | Complete | PR #5 was reviewed and merged as `35eeff3`; BIOS restart, POST confirmation and independent recovery are represented in the model and UI, with historical records retained. |
 | A — Review I-0002 / A-23 | Corrected | A-23 ended at ~37s and ~140s, before 180s. It is inconclusive; earlier records and original captures are retained. |
 | B — Observation harness | Complete locally | `scripts/qmp_observe.py` records QMP events/status and a screenshot every 15 seconds without sending guest input. |
-| C — A-24 | Preregistered; not run | Prediction, falsifier and full 180-second protocol are recorded in I-0002. Use fresh OVMF vars and swtpm state; original ISO read-only; no network or installation disk. |
+| C — A-24 | Falsified | The 180-second no-input run showed the optical prompt and OVMF's Boot0001 timeout, not Setup. Repeated-key interference is not a sufficient explanation; preregister one timed keypress as the next one-factor retry. |
 | H–L — Windows ordinary boot and 0.2 gate | Open | Per the approved gate criterion, ordinary boot of installed Windows offline is required; Setup is only an intermediate milestone. Repeat Debian and Windows normal boots before closure. Require repeatable Windows and Debian normal boots plus reviewed platform identity/FMP/ESRT evidence. |
 | M — Q-0002 primary-source review | Pending 0.2 | After 0.2 closes, read the relevant UEFI/PI and recovery specifications; record exact versions, sections read and limits before changing claim status or coding. |
 | N–U — virtual BIOS-first 0.3 | Conditional | After 0.2 closes, preregister I-0003 for Q-0002; build only a virtual platform update target with independent recovery and repeat B-01–B-06 and B-02a from identical snapshots. |

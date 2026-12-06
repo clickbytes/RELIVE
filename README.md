@@ -85,7 +85,7 @@ cd RELIVE
 node --test prototype/model.test.js
 ```
 
-**Research evidence:** read-only QEMU/OVMF evidence through A-23 is recorded in [I-0002](iterations/I-0002.md) and [the execution record](docs/EMULATED_ALPHA_RUNS.md). Debian offline login was observed; Windows ordinary boot remains unverified, so stage 0.2 is open. See the [active research plan](docs/RESEARCH_PLAN.md). No physical BIOS writes or hardware recovery are validated. GPU lifetime counters and factory drivers are future work.
+**Research evidence:** read-only QEMU/OVMF evidence through A-24 is recorded in [I-0002](iterations/I-0002.md) and [the execution record](docs/EMULATED_ALPHA_RUNS.md). Debian offline login was observed; Windows ordinary boot remains unverified, so stage 0.2 is open. See the [active research plan](docs/RESEARCH_PLAN.md). No physical BIOS writes or hardware recovery are validated. GPU lifetime counters and factory drivers are future work.
 
 [Prototype notes](prototype/README.md) · [Demo publication](docs/DEMO_PUBLICATION.md)
 

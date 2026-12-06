@@ -70,7 +70,7 @@ def main():
             time.sleep(max(0, target - time.monotonic()))
             status = qmp.command("query-status")
             qmp._record({"sample": sample, "status": status})
-            screenshot = args.output / f"screen-{sample:02d}.png"
+            screenshot = args.output / f"screen-{sample:02d}.ppm"
             qmp.command("human-monitor-command", {"command-line": f"screendump {screenshot}"})
             qmp._record({"sample": sample, "screenshot": screenshot.name})
             sample += 1
