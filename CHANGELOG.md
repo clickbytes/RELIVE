@@ -6,6 +6,8 @@ Newest first. All entries belong to the unreleased 0.1.0 research draft; nothing
 
 ### 2026-12-06
 
+- **N1.b**: the `RELIVE-LAB` partition (NTFS, 200 GiB) was created on the lab USB disk after the owner's UAC confirmation. Partitions 1 and 2 are unchanged, and the stick's 10 files are intact before and after, so the I-0004 prediction is supported. The lab volume holds `images`, `runs` and `media`.
+
 - **N1, the lab profile**:
   - `lab/lab.json` (`relive-lab/1`) describes the lab USB disk and, per host, the QEMU binary, accelerators and directories.
   - `scripts/lab.py` validates the profile and checks the host. Its probe found WHPX usable.

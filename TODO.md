@@ -6,7 +6,7 @@ Updated 2026-12-06. Stage 0.2 (read-only) is still open, and no 0.3 update exper
 
 - [ ] **N1 to N3** — the native lab ([D-0006](decisions/D-0006.md)):
   - the lab profile `lab/lab.json`;
-  - the `RELIVE-LAB` partition on the lab USB disk (one UAC confirmation by the owner);
+  - the `RELIVE-LAB` partition on the lab USB disk (done 2026-12-06, I-0004);
   - a host-native runner under WHPX, with new baselines for the Debian boot, the Setup screen and the inventory;
   - host-native builds.
 - [ ] **W2** — A-36 passed the product-key page and reached Setup's first reboot, then was stopped by the owner because TCG was too slow (I-0002). Re-run the install under WHPX after the N2 baselines (W2.c).
