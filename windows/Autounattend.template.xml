@@ -6,7 +6,8 @@
   small read-only answer disc (implicit search, "removable read-only media", S-0014).
   Every setting below is taken from the Microsoft unattend reference pages recorded in S-0014.
   Deliberately absent:
-  - a product key: the edition is selected by image index (6 = Windows 11 Pro on the ISO of A-29);
+  - a product key: the edition is selected by image index (6 = Windows 11 Pro on the ISO of A-29), and the
+    product-key page is asked to stay hidden (ProductKey/WillShowUI Never, since A-36);
   - network, domain, Microsoft account and any identifier of a real person or device.
   The account is fictional. Disk 0 is the VM's only fixed disk and is wiped.
 -->
@@ -79,6 +80,12 @@
       </ImageInstall>
       <UserData>
         <AcceptEula>true</AcceptEula>
+        <!-- No key (D-0003: the agent does not choose keys or assess licensing). A-33 stopped at the
+             product-key page without this element. WillShowUI Never: "the UI is never displayed" (S-0014);
+             its effect without a Key is not stated by Microsoft, so A-36 tests it. -->
+        <ProductKey>
+          <WillShowUI>Never</WillShowUI>
+        </ProductKey>
       </UserData>
     </component>
   </settings>
