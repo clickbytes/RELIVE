@@ -26,7 +26,7 @@ Updating a motherboard should be as simple as opening its setup screen, finding 
 
 ![Figure 6 — Platform firmware first, independent recovery, then component expansion](assets/06-relive-bios-first.svg)
 
-The first goal is safe, recoverable BIOS/UEFI maintenance for supported motherboards, not a universal updater. [BIOS update design](docs/BIOS_UPDATE.md)
+The first goal is safe, recoverable BIOS/UEFI maintenance for supported motherboards, not a universal updater. [BIOS update design](docs/BIOS_UPDATE.md) · [Interface mockups](docs/ui/README.md) (a design sketch, not evidence)
 
 ## Where RELIVE lives
 

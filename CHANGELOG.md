@@ -6,6 +6,8 @@ Newest first. All entries belong to the unreleased 0.1.0 research draft; nothing
 
 ### 2026-12-06
 
+- **Interface mockups** (design, not evidence): `docs/ui/mockups.html` shows eleven screens of a possible RELIVE maintenance application, from a boot splash to the refusal for an unknown board revision. Fictional board and versions. Each screen says who acts and what is undecided.
+
 - **A-47, A-48; A-49 preregistered**:
   - Under WHPX the Windows screen stays frozen for the whole 30 minutes (A-47), so it is a stall.
   - Under native TCG, with the Secure Boot firmware and no TPM, Windows 11 Setup appears by 75 s (A-48).
