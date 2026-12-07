@@ -82,6 +82,7 @@ def main():
     parser.add_argument("--interval", type=int, default=15)
     parser.add_argument("--send-key-at", type=float, help="send one QMP qcode at this elapsed second")
     parser.add_argument("--key", default="ret", help="QMP qcode for the single optional key event")
+    parser.add_argument("--send-key-times", help="comma-separated elapsed seconds, one qcode key press at each")
     parser.add_argument("--probe-registers-from", type=float,
                         help="from this elapsed second, also record HMP 'info registers -a' at each sample (read-only)")
     args = parser.parse_args()
@@ -89,20 +90,24 @@ def main():
         parser.error("duration and interval must be positive")
     if args.send_key_at is not None and not 0 <= args.send_key_at <= args.duration:
         parser.error("send-key-at must fall within the observation window")
+    key_times = [] if args.send_key_at is None else [args.send_key_at]
+    if args.send_key_times:
+        key_times += [float(t) for t in args.send_key_times.split(",")]
+    key_times = sorted(key_times)
+    if any(not 0 <= t <= args.duration for t in key_times):
+        parser.error("every key time must fall within the observation window")
     args.output.mkdir(parents=True, exist_ok=True)
     qmp = Qmp(args.socket, args.output / "qmp.jsonl", tcp=args.tcp)
     try:
         deadline = time.monotonic() + args.duration
-        key_deadline = qmp.started + args.send_key_at if args.send_key_at is not None else None
-        key_sent = False
+        pending = [qmp.started + t for t in key_times]
         sample = 0
         while True:
             target = qmp.started + min(sample * args.interval, args.duration)
-            if key_deadline is not None and not key_sent and key_deadline <= target:
-                time.sleep(max(0, key_deadline - time.monotonic()))
+            if pending and pending[0] <= target:
+                time.sleep(max(0, pending.pop(0) - time.monotonic()))
                 qmp.command("send-key", {"keys": [{"type": "qcode", "data": args.key}], "hold-time": 100})
                 qmp._record({"action": "send-key", "key": args.key})
-                key_sent = True
                 continue
             time.sleep(max(0, target - time.monotonic()))
             status = qmp.command("query-status")

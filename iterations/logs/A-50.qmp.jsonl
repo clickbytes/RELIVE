@@ -1,0 +1,14 @@
+{"QMP": {"capabilities": ["oob"], "version": {"package": "v11.1.0-12130-ge470268ff4", "qemu": {"major": 11, "micro": 0, "minor": 1}}}, "elapsed_seconds": 0.0, "wall_utc": "2026-12-07T01:49:09.895Z"}
+{"elapsed_seconds": 0.001, "id": "cmd-3823358974768200", "return": {}, "wall_utc": "2026-12-07T01:49:09.895Z"}
+{"elapsed_seconds": 0.001, "id": "cmd-3823358975281900", "return": {"running": true, "status": "running"}, "wall_utc": "2026-12-07T01:49:09.896Z"}
+{"elapsed_seconds": 0.001, "sample": 0, "status": {"running": true, "status": "running"}, "wall_utc": "2026-12-07T01:49:09.896Z"}
+{"elapsed_seconds": 0.009, "id": "cmd-3823358975932000", "return": {}, "wall_utc": "2026-12-07T01:49:09.904Z"}
+{"elapsed_seconds": 0.009, "sample": 0, "screenshot": "screen-00.ppm", "wall_utc": "2026-12-07T01:49:09.904Z"}
+{"data": {"offset": 0, "qom-path": "/machine/unattached/device[9]/rtc"}, "elapsed_seconds": 5.0, "event": "RTC_CHANGE", "timestamp": {"microseconds": 540232, "seconds": 1796608150}, "wall_utc": "2026-12-07T01:49:14.895Z"}
+{"data": {"offset": 0, "qom-path": "/machine/unattached/device[9]/rtc"}, "elapsed_seconds": 5.001, "event": "RTC_CHANGE", "timestamp": {"microseconds": 696649, "seconds": 1796608151}, "wall_utc": "2026-12-07T01:49:14.895Z"}
+{"elapsed_seconds": 5.001, "id": "cmd-3823363974494200", "return": {}, "wall_utc": "2026-12-07T01:49:14.895Z"}
+{"action": "send-key", "elapsed_seconds": 5.001, "key": "ret", "wall_utc": "2026-12-07T01:49:14.895Z"}
+{"elapsed_seconds": 60.002, "id": "cmd-3823418975350900", "return": {"running": true, "status": "running"}, "wall_utc": "2026-12-07T01:50:09.896Z"}
+{"elapsed_seconds": 60.002, "sample": 1, "status": {"running": true, "status": "running"}, "wall_utc": "2026-12-07T01:50:09.896Z"}
+{"elapsed_seconds": 60.02, "id": "cmd-3823418976354500", "return": {}, "wall_utc": "2026-12-07T01:50:09.914Z"}
+{"elapsed_seconds": 60.02, "sample": 1, "screenshot": "screen-01.ppm", "wall_utc": "2026-12-07T01:50:09.914Z"}
