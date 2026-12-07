@@ -6,6 +6,13 @@ Newest first. All entries belong to the unreleased 0.1.0 research draft; nothing
 
 ### 2026-12-06
 
+- **A-58 result: Windows 11 installed under WHPX**:
+  - With `-accel whpx,kernel-irqchip=on`, the plain firmware and two vCPUs, the unattended install reached the lock screen in 11 minutes, with its first restart at 7 minutes against 42 under TCG.
+  - The guest ignored the ACPI power button, so the run was stopped with QMP `quit`.
+  - A-51 (TCG, eight vCPUs) was stopped as no longer needed, after 4 h 30 min in the second phase.
+  - `lab/README.md` describes the Windows settings for WHPX on this host.
+  - README project state, TODO and the PROCESS ledger are updated. W2 is done, and W3/W4 come next.
+
 - **A-57 result; A-58 preregistered**:
   - With the Hyper-V local APIC (`-accel whpx,kernel-irqchip=on`), Windows Setup shows with two vCPUs under WHPX in 30 s (A-57a). It is the first of eleven two-vCPU runs to do so.
   - Three and four vCPUs with QEMU's APIC stall like two.

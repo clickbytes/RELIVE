@@ -26,6 +26,21 @@ powershell -ExecutionPolicy Bypass -File scripts\lab_media.ps1 -Log <transcript>
 
 The script only creates the `add` partitions that are missing. It never clears the disk and never changes an existing partition. Afterwards it checks that every `keep` partition still has its offset and size, and that the files listed in `SHA256SUMS` on the stick still match.
 
+## Windows guests under WHPX
+
+On the lab's Windows 10 host (build 19044), QEMU 11.1 runs WHPX on its *legacy-host* path. Every WHPX start prints `WHPX: Failed to get performance monitoring features`. On that path QEMU uses its own userspace APIC unless told otherwise, and Hyper-V enlightenments are unavailable (`-accel whpx,hyperv=on` is refused). Windows 11 then stalls with more than one vCPU. The settings that work, with their evidence in [I-0002](../iterations/I-0002.md) (A-52 to A-58) and [S-0018](../sources/S-0018.md):
+
+| Setting | Why |
+|---|---|
+| `-accel whpx,kernel-irqchip=on` (`--accel-opts kernel-irqchip=on`) | The Hyper-V local APIC. Without it, two to four vCPUs stall at the boot manager. `kernel-irqchip` is an accelerator property here, and `-machine …,kernel-irqchip=` has no effect |
+| Plain firmware `OVMF_CODE_4M.fd` with `OVMF_VARS_4M.fd`, `-machine q35` (`--plain-firmware`) | WHPX refuses the SMM (Secure Boot) build |
+| `-smp 2` | Setup refuses one vCPU ("two or more cores") |
+| `ret` repeated in the first seconds (`--key-times`) | One key at a fixed time misses the DVD prompt when the host is busy |
+
+Linux guests (Debian 13) boot with two vCPUs in either APIC mode (A-56e, A-56f). A Windows guest under WHPX with these settings **does not shut down on the ACPI power button** (A-58). Stop it with QMP `quit`, and expect the disk to have had an unclean power-off. Run disks from overlays.
+
+The installed Windows disk of A-58 (`runs/a58-windows-install-whpx-irqchip/windows.qcow2`, SHA-256 `629ff737c073104bf3c46a8e40612cd755b42aa2f947b464522f3e4202bc31ea`, variables `57726b09…`) is the base for W3 and W4. It stays on the lab volume and is never committed.
+
 ## Changing the lab
 
 Edit `lab.json`, run `python scripts/lab.py validate`, and record the change in a pull request. A change of media or host tools that affects a recorded result needs new baselines (D-0006 item 5).

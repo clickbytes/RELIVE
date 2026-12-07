@@ -1,0 +1,14 @@
+run=a58-windows-install-whpx-irqchip host=windows accel=whpx,kernel-irqchip=on max=43200s interval=60s key_at=5s smp=2 low_priority=False
+iso sha256=bd4307df32bc8af33b39ccecb1174aeb345386630f89a2b86c7a4e36b55ea650
+answer answer.iso sha256=fa7e8197bc09d0624fee4901857112f47b1843b0dbb1cbcaa52b7d2bbcbfb08a
+code media/firmware/ubuntu-ovmf-2024.02-2ubuntu0.10/OVMF_CODE_4M.fd sha256=ad23261d43116abc3747d59a7837fbf578c9586a8993f4eeba064cd07eccb083 vars template media/firmware/ubuntu-ovmf-2024.02-2ubuntu0.10/OVMF_VARS_4M.fd sha256=5d2ac383371b408398accee7ec27c8c09ea5b74a0de0ceea6513388b15be5d1e
+qemu QEMU emulator version 11.1.0 (v11.1.0-12130-ge470268ff4)
+observer qmp port=64605; operator qmp port=64606 (127.0.0.1)
+command: -accel whpx,kernel-irqchip=on -machine q35 -m 4096 -display none -monitor none -net none -qmp tcp:127.0.0.1:64605,server=on,wait=off -serial file:I:/runs/a58-windows-install-whpx-irqchip/serial.log -drive if=pflash,format=raw,readonly=on,file=I:/media/firmware/ubuntu-ovmf-2024.02-2ubuntu0.10/OVMF_CODE_4M.fd -drive if=pflash,format=raw,file=I:/runs/a58-windows-install-whpx-irqchip/vars.fd -cpu Haswell -drive file=I:/runs/a58-windows-install-whpx-irqchip/windows.qcow2,format=qcow2,if=ide,index=2 -smp 2 -drive file=C:/Temp/RELIVE-media/Windows/windows11-26h2-en-us.iso,media=cdrom,format=raw,readonly=on -drive file=D:/RELIVE-private/W2/a49-answer/answer.iso,media=cdrom,format=raw,readonly=on -qmp tcp:127.0.0.1:64606,server=on,wait=off -boot order=d
+started 2026-12-07T05:09:57Z
+qemu rc=0 ended after 4741 s (wall clock)
+ended 2026-12-07T06:28:57Z
+iso sha256 after=bd4307df32bc8af33b39ccecb1174aeb345386630f89a2b86c7a4e36b55ea650 unchanged
+vars after sha256=57726b09679996044d93751850528477e8fdfad2d8851ccad4414cc8b3e9e698
+windows.qcow2 bytes=19351404544 sha256=629ff737c073104bf3c46a8e40612cd755b42aa2f947b464522f3e4202bc31ea
+screenshots: 79 (hashes in captures-sha256.txt)

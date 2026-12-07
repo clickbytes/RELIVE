@@ -1,0 +1,2 @@
+2026-12-07T04:12:56Z host-side only: QEMU priority BelowNormal -> Normal, because ten foreign python workers (a different project) were using about 10 of 16 logical processors. Guest configuration unchanged.
+2026-12-07T06:20:58Z QMP quit on the operator port: A-51 stopped as no longer needed, as preregistered in A-58 (Windows installed under WHPX in 11 minutes)

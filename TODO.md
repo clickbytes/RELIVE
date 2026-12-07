@@ -1,18 +1,13 @@
 # Outstanding work
 
-Updated 2026-12-06. Stage 0.2 (read-only) is still open, and no 0.3 update experiment has started. The order of work and the work graph are in [PROCESS](docs/PROCESS.md); research decisions are in [RESEARCH_PLAN](docs/RESEARCH_PLAN.md). Bold IDs are PROCESS nodes, unless marked as RESEARCH_PLAN nodes.
+Updated 2026-12-07. Stage 0.2 (read-only) is still open, and no 0.3 update experiment has started. The order of work and the work graph are in [PROCESS](docs/PROCESS.md); research decisions are in [RESEARCH_PLAN](docs/RESEARCH_PLAN.md). Bold IDs are PROCESS nodes, unless marked as RESEARCH_PLAN nodes.
 
 ## Next, in order
 
-- [ ] **N1 to N3** — the native lab ([D-0006](decisions/D-0006.md)):
-  - the lab profile `lab/lab.json`;
-  - the `RELIVE-LAB` partition on the lab USB disk (done 2026-12-06, I-0004);
-  - a host-native runner under WHPX, with new baselines for the Debian boot, the Setup screen and the inventory;
-  - host-native builds.
-- [ ] **W2** — A-36 passed the product-key page and reached Setup's first reboot, then was stopped by the owner because TCG was too slow (I-0002). Re-run the install under WHPX after the N2 baselines (W2.c).
+- [ ] **W3, W4** — two ordinary offline boots of the A-58 Windows disk under WHPX, from fresh overlays, with the settings in [lab/README](lab/README.md), then a boot after the RELIVE inventory. Preregister first. Find a clean way to shut the guest down: it ignores the ACPI power button (A-58).
+- [ ] **N3** — the host-native EDK II build (D-0006). Visual Studio, NASM and LLVM are installed; `iasl` is missing.
 - [ ] **H4, H5** — physical read-only run on the owner's PC under [D-0004](decisions/D-0004.md): one reboot through the one-time boot menu. The stick is written and verified, and P3 to P7 are preregistered in [I-0004](iterations/I-0004.md). No firmware writes, no setting or variable changes, no internal-disk writes. Then **H6**: compare the three views in I-0004.
 - [ ] **E4** — compare the twin with the physical views field by field ([I-0005](iterations/I-0005.md), [Q-0007](questions/Q-0007.md)). Extend the twin profile only from recorded observations, for example SMBIOS types 1 and 3.
-- [ ] **W3, W4** — repeat and record ordinary offline boot of the installed Windows, then a boot after the RELIVE inventory. Setup alone is an intermediate milestone, not the 0.2 exit criterion.
 - [ ] **I4** — review the observed Debian and Windows boot paths and the platform FMP/ESRT identity against primary specifications and model-specific OEM documentation.
 - [ ] **C1, C2** — close 0.2 only after repeatable ordinary offline Debian and Windows boots and reviewed platform identity, FMP/ESRT, supported-update and independent-recovery evidence. Otherwise list the gaps.
 - [ ] **V1 to V3** — after 0.2 closes:
@@ -30,6 +25,8 @@ Updated 2026-12-06. Stage 0.2 (read-only) is still open, and no 0.3 update exper
 
 Details and limits are in the linked records.
 
+- [x] **N1, N2** — the native lab (D-0006): `lab/lab.json`, the `RELIVE-LAB` partition, the host-native runner (`lab_boot.py`, `lab_install.py`, QMP over TCP) and new baselines under WHPX (A-39 to A-41).
+- [x] **W2** — the unattended Windows 11 install: under WHPX with the Hyper-V APIC and two vCPUs, the lock screen in 11 minutes (A-58). The WHPX two-vCPU stall was traced to QEMU's userspace APIC on this legacy host (A-43 to A-57, review in I-0002, S-0018).
 - [x] **RESEARCH_PLAN B — QMP observation harness**: records VM status, events and screenshots on a schedule, without repeated blind key input.
 - [x] **RESEARCH_PLAN C — A-24**: fresh OVMF variables and swtpm state, Windows ISO read-only, no network or installation disk, 180 s of QMP observation and screenshots, no key input. Optical prompt only, no Setup. [I-0002](iterations/I-0002.md)
 - [x] **A-25**: one key at the optical prompt. Falsified: a spinner, then black, and no Setup in 180 s.
