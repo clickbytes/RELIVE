@@ -6,6 +6,8 @@ Newest first. All entries belong to the unreleased 0.1.0 research draft; nothing
 
 ### 2026-12-06
 
+- **A-78 inconclusive (runner defect, fixed), A-79 supported: Windows restarts itself with two vCPUs.** After sign-in, Win+X, U, R restarted Windows; `--cold-restarts` (now `-action reboot=shutdown,shutdown=pause` with the observer's `--stop-on-shutdown`) started QEMU again and Windows reached the lock screen at 15 s, 2 of 2, with no WHPX fault. New observer option `--key-sequence`.
+
 - **A-77 supported: two-vCPU Windows works with cold restarts.** With `--cold-restarts` (QEMU `-no-reboot` and a new QEMU process after each reset), base v2 with two vCPUs survived a forced reset and reached the lock screen again at 15 s, 2 of 2, with no WHPX fault (a warm reset faulted 4 of 4 in A-67).
 
 - **A-76, H-R1 and A-77 preregistered.** The machine type, HPET, PIT, legacy PIC and CPU model do not change the two-vCPU reset fault (6 of 6 fault, A-76). H-R1 explains it from the QEMU source: after a reset with the in-kernel controller the second vCPU is not parked and runs the firmware with the first. `lab_boot.py --cold-restarts` (new, with `-no-reboot`) replaces a warm reset with a new QEMU process; A-77 tests it on base v2 with two vCPUs.
