@@ -6,6 +6,8 @@ Newest first. All entries belong to the unreleased 0.1.0 research draft; nothing
 
 ### 2026-12-06
 
+- **A-72: inconclusive by design (no guest booted), A-73 preregistered.** Crossing the Debian and Windows vars and disks left every guest in the UEFI Shell, and the reset there survived with one vCPU (4 of 4). A-73 moves the reset earlier in the boot of Windows (two vCPUs) and of Debian.
+
 - **A-71: both predictions falsified; A-72 preregistered.** An idle Debian guest (login prompt) also aborts QEMU at the forced reset, with one and two vCPUs. A-72 crosses the vars file and the disk between the Debian and the Windows base.
 
 - **A-70: P2 falsified; A-71 preregistered.** The Debian reset abort (exit code 3) occurs with virtio and IDE, 2048 and 4096 MiB alike. A-71 resets an idle Debian guest at 90 s with one and two vCPUs.
