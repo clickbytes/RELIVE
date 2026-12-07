@@ -6,6 +6,12 @@ Newest first. All entries belong to the unreleased 0.1.0 research draft; nothing
 
 ### 2026-12-06
 
+- **A-57 result; A-58 preregistered**:
+  - With the Hyper-V local APIC (`-accel whpx,kernel-irqchip=on`), Windows Setup shows with two vCPUs under WHPX in 30 s (A-57a). It is the first of eleven two-vCPU runs to do so.
+  - Three and four vCPUs with QEMU's APIC stall like two.
+  - Register probes of a stalled run show both vCPUs running in the Windows kernel, and neither halted.
+  - A-58 installs Windows under WHPX with the Hyper-V APIC and two vCPUs.
+
 - **A-56 result; A-57 preregistered**:
   - Under WHPX, Debian boots to its login prompt with two vCPUs, both with QEMU's APIC and with the Hyper-V APIC. The two-vCPU stall is therefore not independent of the guest.
   - The four Windows runs did not boot the DVD, because the single key missed the prompt, so they are inconclusive.
