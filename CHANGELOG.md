@@ -6,6 +6,8 @@ Newest first. All entries belong to the unreleased 0.1.0 research draft; nothing
 
 ### 2026-12-06
 
+- **Windows priority**: A-47 (the WHPX configuration for 30 minutes) and A-48 (native TCG with the A-29 configuration) are preregistered.
+
 - **A-46 (virtio-vga)**: refuted. The Windows Setup screen under WHPX was not reached in A-43 to A-46: the boot manager starts, and the screen stays frozen. The track is stopped, and the owner decides. Debian under WHPX works (A-39 to A-41).
 
 - **A-45 (`kernel-irqchip=off`)**: refuted; the same frozen frame. A-46 (virtio-vga) is preregistered. If it fails too, the owner is asked.
