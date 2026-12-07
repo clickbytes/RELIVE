@@ -33,5 +33,22 @@ class CommandTests(unittest.TestCase):
                          ["file=I:/media/l2/l2-disk.img,x", "file=C:/Temp/RELIVE-media/W/a.iso"])
 
 
+class InstallCommandTests(unittest.TestCase):
+    def test_install_command_has_secure_boot_smm_no_network_and_two_qmp_ports(self):
+        import lab_install
+        cmd = lab_install.build_install_command("qemu", "tcg", 5001, 5002, Path("/lab/runs/w"),
+                                                Path("/lab/fw/CODE.ms.fd"), Path("C:/m/w.iso"), Path("/tmp/a.iso"))
+        self.assertEqual(cmd[:3], ["qemu", "-accel", "tcg"])
+        self.assertIn("q35,smm=on", cmd)
+        self.assertIn("driver=cfi.pflash01,property=secure,value=on", cmd)
+        self.assertEqual(cmd[cmd.index("-net") + 1], "none")
+        self.assertEqual(cmd[cmd.index("-boot") + 1], "order=d")
+        qmps = [cmd[i + 1] for i, a in enumerate(cmd) if a == "-qmp"]
+        self.assertEqual(qmps, ["tcp:127.0.0.1:5001,server=on,wait=off", "tcp:127.0.0.1:5002,server=on,wait=off"])
+        self.assertIn("file=C:/m/w.iso,media=cdrom,format=raw,readonly=on", cmd)
+        self.assertIn("file=/lab/runs/w/windows.qcow2,format=qcow2,if=ide,index=2", cmd)
+        self.assertNotIn("tpm-tis", " ".join(cmd))
+
+
 if __name__ == "__main__":
     unittest.main()
