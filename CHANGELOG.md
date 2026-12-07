@@ -6,6 +6,8 @@ Newest first. All entries belong to the unreleased 0.1.0 research draft; nothing
 
 ### 2026-12-06
 
+- **A-75 and the W3 conclusion.** Installed Windows with the userspace controller and two vCPUs stalls at the boot logo, so two vCPUs cannot be combined with a surviving reset. The working route for Windows on this host is one vCPU (W3.a closed). The two-vCPU fault is documented with a Windows-free reproduction (A-74).
+
 - **A-74 supported: Windows-free reproduction; the fault is the Hyper-V interrupt controller with two vCPUs. A-75 preregistered.** Debian, two vCPUs, reset at 3 s: `kernel-irqchip=on` faulted 2 of 2, `kernel-irqchip=off` passed 2 of 2. A-75 tries installed Windows with the userspace controller.
 
 - **A-73: the two-vCPU reset fault needs no guest; A-74 preregistered.** A forced reset at 3 s (firmware phase) with two vCPUs faulted in WHPX (exit code 4), at 10 s too; one vCPU survives the early reset, and a Debian guest aborts QEMU from 25 s. A-74 reproduces the fault with Debian and tests `kernel-irqchip=off`.
