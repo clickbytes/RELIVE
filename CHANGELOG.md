@@ -6,6 +6,8 @@ Newest first. All entries belong to the unreleased 0.1.0 research draft; nothing
 
 ### 2026-12-06
 
+- **Next ten steps** are in the PROCESS work graph: the base disk and overlay runner (W3.0), two ordinary Windows boots (W3.a, W3.b), the inventory on plain firmware (W4.0), W4.a, the Windows part of I4, and the gate review. The new nodes W3.0, W3.b and W4.0 are in the subtask table.
+
 - **A-58 result: Windows 11 installed under WHPX**:
   - With `-accel whpx,kernel-irqchip=on`, the plain firmware and two vCPUs, the unattended install reached the lock screen in 11 minutes, with its first restart at 7 minutes against 42 under TCG.
   - The guest ignored the ACPI power button, so the run was stopped with QMP `quit`.
