@@ -8,6 +8,9 @@ An open, offline-first research project for simpler BIOS/UEFI updates, hardware 
 
 > Your hardware. One maintenance path. A history you can read.
 
+> [!IMPORTANT]
+> **RELIVE is a concept to be revised, not a product.** Everything here, from the architecture and the figures to the roadmap and the claims, is a proposal written to be reviewed, challenged and changed. Trust the recorded evidence only as far as its label says (model, VM, spec or physical), and treat the rest as ideas waiting for a second opinion.
+
 **Status (2026-12-07):** v0.1.0 research draft. **Stage 0.2 (read-only alpha) is ready for acceptance and further development.** The evidence so far:
 
 - a browser model;
@@ -76,7 +79,7 @@ An optional RELIVE Life profile could provide local operating hours, workload an
 
 </details>
 
-All prices, devices and counters above are fictional. Exposure is not proof of damage, mining or remaining lifespan. Reports need defined measurement coverage, provenance and integrity checks. No resale restrictions. [Lifecycle design](docs/LIFECYCLE.md)
+All prices, devices and counters above are fictional. One prediction, made with a wink and without a preregistration: if used graphics cards ever come with an honest odometer, the well-kept ones could potentially get more expensive. GPU prices have never needed much help to go up; RELIVE would only be giving them a reason. Exposure is not proof of damage, mining or remaining lifespan. Reports need defined measurement coverage, provenance and integrity checks. No resale restrictions. [Lifecycle design](docs/LIFECYCLE.md)
 
 ## Principles
 
