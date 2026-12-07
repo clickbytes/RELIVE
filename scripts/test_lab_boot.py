@@ -64,6 +64,27 @@ class BaseDiskTests(unittest.TestCase):
             shutil.rmtree(tmp)
 
 
+class ColdRestartTests(unittest.TestCase):
+    def test_with_serial_replaces_only_the_serial_file(self):
+        cmd = ["qemu", "-serial", "file:/lab/runs/x/serial.log", "-m", "2048"]
+        self.assertEqual(lab_boot.with_serial(cmd, Path("/lab/runs/x/serial-1.log")),
+                         ["qemu", "-serial", "file:/lab/runs/x/serial-1.log", "-m", "2048"])
+        self.assertEqual(cmd[2], "file:/lab/runs/x/serial.log")
+
+    def test_shutdown_reason_reads_the_last_shutdown_event(self):
+        tmp = tempfile.mkdtemp()
+        try:
+            log = Path(tmp) / "qmp.jsonl"
+            self.assertIsNone(lab_boot.shutdown_reason(log))
+            lines = ['{"event": "RESET", "data": {"reason": "guest-reset"}}',
+                     'not json',
+                     '{"event": "SHUTDOWN", "data": {"guest": true, "reason": "guest-reset"}}']
+            log.write_text(chr(10).join(lines) + chr(10), encoding="utf-8")
+            self.assertEqual(lab_boot.shutdown_reason(log), "guest-reset")
+        finally:
+            shutil.rmtree(tmp)
+
+
 class InstallCommandTests(unittest.TestCase):
     def test_install_command_has_secure_boot_smm_no_network_and_two_qmp_ports(self):
         import lab_install
