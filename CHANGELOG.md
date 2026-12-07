@@ -6,6 +6,8 @@ Newest first. All entries belong to the unreleased 0.1.0 research draft; nothing
 
 ### 2026-12-06
 
+- **A-62 inconclusive.** The guest's servicing reset ended in WHPX exit code 4 again, and every QMP `cont` faulted at once. That is 2 of 4 boots of the A-58 base so far.
+
 - **W3.a runs A-59 to A-61 and a review of them** (I-0002):
   - **A-59 is unresolved.** WHPX exit code 4 (unrecoverable exception) in the guest's reset path paused the VM.
   - **A-60:** lock screen at about 35 s, with no pause.
