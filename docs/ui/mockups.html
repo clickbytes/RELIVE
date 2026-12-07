@@ -1,0 +1,282 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>RELIVE interface mockups (design, not evidence)</title>
+<style>
+:root{--bg:#0d1922;--panel:#142833;--ink:#f3f8f6;--muted:#a9c5cd;--accent:#7ee2bd;--warn:#edb86a;--line:#45636f}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:system-ui,Segoe UI,Arial,sans-serif;line-height:1.45}
+header{padding:16px 24px;border-bottom:1px solid var(--line)}
+h1{margin:0 0 4px;font-size:20px}
+.banner{color:var(--warn);font-size:14px}
+main{display:grid;grid-template-columns:230px 1fr;gap:20px;padding:20px 24px;max-width:1280px;margin:0 auto}
+nav ol{list-style:none;margin:0;padding:0}
+nav button{display:block;width:100%;text-align:left;background:none;border:1px solid transparent;color:var(--muted);padding:8px 10px;margin-bottom:4px;border-radius:6px;font:inherit;cursor:pointer}
+nav button:hover{border-color:var(--line)}
+nav button[aria-current=true]{background:var(--panel);border-color:var(--accent);color:var(--ink)}
+.stage{background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:16px}
+.screen{background:#000;color:#c8c8c8;font-family:Consolas,"Cascadia Mono","DejaVu Sans Mono",monospace;font-size:15px;line-height:1.3;padding:18px 22px;border-radius:4px;border:2px solid #222;min-height:430px;white-space:pre;overflow-x:auto}
+.screen .t{color:#fff;font-weight:bold}.screen .a{color:#7ee2bd}.screen .w{color:#edb86a}.screen .m{color:#7d8f95}.screen .b{background:#7ee2bd;color:#000}.screen .r{background:#edb86a;color:#000}
+.splash{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;white-space:normal;text-align:center}
+.splash svg{width:300px;max-width:80%}
+.notes{margin-top:14px;display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.card{border:1px solid var(--line);border-radius:6px;padding:10px 12px;font-size:14px}
+.card h3{margin:0 0 6px;font-size:13px;color:var(--accent);text-transform:uppercase;letter-spacing:.05em}
+.card.warn h3{color:var(--warn)}
+.tag{display:inline-block;border:1px solid var(--line);border-radius:10px;padding:0 8px;font-size:12px;color:var(--muted);margin-right:4px}
+.controls{margin-top:12px;display:flex;gap:8px;align-items:center;color:var(--muted);font-size:13px}
+.controls button{background:var(--bg);color:var(--ink);border:1px solid var(--line);border-radius:6px;padding:6px 12px;font:inherit;cursor:pointer}
+@media(max-width:820px){main{grid-template-columns:1fr}.notes{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<header>
+<h1>RELIVE: interface mockups</h1>
+<div class="banner">Design sketch. Nothing here runs on firmware. The board, versions and package are fictional. This is not evidence: it is a proposal to react to. The behaviour follows docs/BIOS_UPDATE.md (D-0002).</div>
+</header>
+<main>
+<nav aria-label="Screens"><ol id="nav"></ol></nav>
+<section>
+<div class="stage">
+<div id="screen" class="screen" role="img" aria-label="Mockup of a UEFI text screen"></div>
+<div class="controls"><button id="prev">&larr; Previous</button><button id="next">Next &rarr;</button><span>or use the arrow keys</span></div>
+<div class="notes">
+<div class="card"><h3>Who acts here</h3><div id="who"></div></div>
+<div class="card warn"><h3>What is not decided or not proven</h3><div id="open"></div></div>
+</div>
+</div>
+</section>
+</main>
+<script>
+const LOGO = `<svg viewBox="0 0 300 90" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="RELIVE"><rect width="300" height="90" rx="10" fill="#142833" stroke="#45636f"/><text x="150" y="50" text-anchor="middle" font-family="system-ui,Arial" font-size="40" font-weight="700" fill="#f3f8f6" letter-spacing="6">RELIVE</text><text x="150" y="74" text-anchor="middle" font-family="system-ui,Arial" font-size="12" fill="#7ee2bd">Your hardware. One maintenance path.</text></svg>`;
+const BOARD = "FICTIONAL BOARD A rev 1.1";
+const S = [
+{
+ name:"1. Boot splash", splash:true,
+ body:`${LOGO}<div class="t" style="font-size:18px">Continuing to your operating system</div><div class="m" style="font-size:14px">Normal boot needs no network.<br>Hold <b>F9</b> now to open firmware maintenance.</div>`,
+ who:"The firmware's boot manager shows this for a moment, as the vendor logo does today. Normal boot continues on its own.",
+ open:"Which key and how long the pause lasts are open. The hotkey may be taken by the vendor. Whether a pause is acceptable at all is a manufacturer's choice. No logo or pause has been built."
+},
+{
+ name:"2. Maintenance home",
+ body:`<span class="t">RELIVE firmware maintenance</span>                              <span class="m">offline · read-only until you approve</span>
+────────────────────────────────────────────────────────────────────────
+
+  Board      <span class="t">${BOARD}</span>
+  Firmware   <span class="t">1.04</span>  (2026-03-02)         Update engine  <span class="a">available</span>
+  Recovery   <span class="a">independent recovery present</span>
+  Network    <span class="w">off</span>  (optional, never needed to boot)
+
+  <span class="b"> Check for updates               </span>
+  Import a package from a USB drive
+  Show platform identity
+  Update history
+
+  Continue to normal boot                          <span class="m">[Esc]</span>
+
+<span class="m">↑↓ select   Enter open   Esc boot normally</span>`,
+ who:"The RELIVE coordinator reads identity and status. It writes nothing on this screen.",
+ open:"The wording and layout are a sketch. Where the board name, recovery state and update engine come from on a real board is an open question (Q-0006)."
+},
+{
+ name:"3. Platform identity",
+ body:`<span class="t">Platform identity</span>
+────────────────────────────────────────────────────────────────────────
+  Field                  Value                        Source
+  Manufacturer           FICTIONAL                    SMBIOS type 2
+  Board                  Board A                      SMBIOS type 2
+  Board revision         <span class="a">1.1</span>                          SMBIOS type 2, version
+  Firmware               1.04  2026-03-02             SMBIOS type 0
+  Update resource        1 entry, version 0x68        ESRT / FMP
+  Recovery capability    <span class="a">present</span>                      vendor engine
+
+  RELIVE shows <span class="t">unknown</span> when a field cannot be read. It never guesses.
+  A generic PCI identity does not establish the board revision.
+
+<span class="m">Esc back</span>`,
+ who:"The coordinator reads SMBIOS, ESRT and FMP, as the read-only inventory already does in the VM and, later, on the PC.",
+ open:"On the owner's real PC the board version reads as a placeholder, so there the revision cannot be read from SMBIOS at all (I-0004). This screen assumes a board that reports it."
+},
+{
+ name:"4. Find a package",
+ body:`<span class="t">Find an update</span>
+────────────────────────────────────────────────────────────────────────
+  Where to look
+
+  <span class="b"> USB drive  (FILES\\relive\\packages)    </span>   1 package found
+  Online repository                           <span class="w">disabled</span>  <span class="m">(off by default)</span>
+  Vendor website                              <span class="m">not used by RELIVE</span>
+
+  Found
+    FICTIONAL Board A BIOS 1.05    2026-09-14    signed by FICTIONAL
+
+  A repository only supplies packages. It never controls the update.
+
+<span class="m">Enter review   Esc back</span>`,
+ who:"The coordinator looks for packages. Authentication of the package comes next, on the review screen.",
+ open:"The package format, who signs it and how keys are trusted are open. Nothing is built. An online repository would be optional and off by default."
+},
+{
+ name:"5. Review before approval",
+ body:`<span class="t">Review: BIOS 1.05 for ${BOARD}</span>
+────────────────────────────────────────────────────────────────────────
+  <span class="a">✔</span> Signature and publisher authorized
+  <span class="a">✔</span> Matches this board and revision (1.1)
+  <span class="a">✔</span> Not a downgrade (1.04 → 1.05)
+  <span class="a">✔</span> No bridge update needed
+  <span class="a">✔</span> Independent recovery is available
+  <span class="a">✔</span> No update already pending
+
+  <span class="w">Before you continue</span>
+   · Settings may reset. Write down any you changed.
+   · If the disk is encrypted, have your recovery key. Secure Boot
+     and TPM keys are kept where the platform allows it.
+   · Keep power connected. The PC restarts once or twice.
+
+  <span class="b"> Continue </span>   Cancel
+
+<span class="m">If any line is ✘, there is no Continue: the update is refused.</span>`,
+ who:"The coordinator checks. The platform update engine enforces image authorization and compatibility on its own. The checks are not only RELIVE's.",
+ open:"Which checks a real vendor engine exposes is unknown. Showing encryption and settings effects needs data from the platform, and none has been read."
+},
+{
+ name:"6. Your approval",
+ body:`<span class="t">Approve the update</span>
+────────────────────────────────────────────────────────────────────────
+
+  You are about to replace the firmware of this motherboard.
+
+     from   1.04
+       to   1.05
+
+  RELIVE will ask the platform's own update engine to install it.
+  It will not write to the firmware chip itself.
+
+  Type  <span class="t">UPDATE</span>  to approve:  <span class="a">UPDATE_</span>
+
+<span class="m">Enter approve   Esc cancel</span>`,
+ who:"You. Only the owner can approve. A package, a repository or a timer cannot.",
+ open:"Typed confirmation versus a key press is a usability choice to test. Whether an unattended mode ever exists is undecided (it probably should not)."
+},
+{
+ name:"7. Staging and restart",
+ body:`<span class="t">Updating firmware</span>
+────────────────────────────────────────────────────────────────────────
+
+  <span class="a">✔</span> Status saved (survives a reset)
+  <span class="a">✔</span> Package handed to the platform update engine
+  <span class="w">…</span> Engine staging the image
+  <span class="m">· Restart</span>
+  <span class="m">· Verify the running version</span>
+
+  [████████████░░░░░░░░░░░░░░░░]  40 %
+
+  <span class="w">Do not switch off the PC.</span>
+  If this goes wrong, independent recovery restores the last
+  authorized firmware. Nothing here is a promise that it cannot fail.
+
+<span class="m">No input is needed.</span>`,
+ who:"The platform update engine does the writing. RELIVE records the state before the reset, so the next boot knows what was attempted.",
+ open:"Interrupted writes, corrupt selector or metadata, and a failed POST are exactly what the planned V3 experiments test, in a VM only. None of it is shown to work yet."
+},
+{
+ name:"8. Result: confirmed",
+ body:`<span class="t">Update confirmed</span>
+────────────────────────────────────────────────────────────────────────
+
+  <span class="a">✔</span> Running firmware: <span class="t">1.05</span>  (2026-09-14)
+  <span class="a">✔</span> Platform health check passed
+  <span class="a">✔</span> Settings kept: 3 of 3 migrated      <span class="m">(fictional)</span>
+
+  RELIVE confirms success only when it can see the evidence.
+
+  Recorded in history:
+    2026-12-07  1.04 → 1.05  approved by owner  <span class="a">confirmed</span>
+
+  <span class="b"> Continue to normal boot </span>`,
+ who:"The coordinator checks the running version after the restart and hands over to the normal boot manager.",
+ open:"What counts as evidence depends on the platform. 'Settings kept' is shown only if the platform reports it."
+},
+{
+ name:"9. Result: failed, recovery",
+ body:`<span class="w">Update did not complete</span>
+────────────────────────────────────────────────────────────────────────
+
+  <span class="w">✘</span> The new firmware did not report its version after restart.
+
+  RELIVE is using the platform's independent recovery path.
+
+  <span class="a">✔</span> Last authorized firmware restored: <span class="t">1.04</span>
+  <span class="w">!</span> The update to 1.05 is <span class="t">not</span> installed.
+
+  Nothing was lost on the disk. You can try again later or keep 1.04.
+  The details are saved in the history.
+
+  <span class="b"> Continue to normal boot </span>`,
+ who:"The independent recovery path, not the update that failed. This needs its own hardware or firmware support on a real board.",
+ open:"Whether recovery exists, and how it is triggered when the new firmware cannot start, is the central unproven part (Q-0006, C-0004). A VM cannot show it for real boards."
+},
+{
+ name:"10. Refused: unknown board revision",
+ body:`<span class="w">Updates are off for this board</span>
+────────────────────────────────────────────────────────────────────────
+
+  Board           FICTIONAL BOARD A rev &lt;unknown&gt;
+  Board revision  <span class="w">unknown</span>
+
+  RELIVE cannot tell exactly which board this is, so it cannot be
+  sure that a package is made for it.
+
+  <span class="w">✘</span> Update refused. This screen is read-only.
+
+  You can still:
+   · see the platform identity
+   · continue to normal boot
+
+  Normal boot is not affected.
+
+  <span class="b"> Continue to normal boot </span>`,
+ who:"The coordinator refuses. An unknown or unsupported target stays read-only, by design.",
+ open:"This is the state on the owner's PC, where the board version is a placeholder (I-0004, H3). How common it is on other boards, and what other source could identify a revision, is unknown."
+},
+{
+ name:"11. Service required",
+ body:`<span class="w">Service required</span>
+────────────────────────────────────────────────────────────────────────
+
+  The update failed and independent recovery is <span class="w">not available</span>
+  on this board.
+
+  RELIVE cannot say that the PC will boot normally.
+  It will not pretend it can.
+
+  What to do
+   · Switch off and disconnect power.
+   · Follow the board maker's firmware recovery instructions.
+   · Keep this code for support:   <span class="t">R-0007</span>   <span class="m">(fictional)</span>
+
+<span class="m">Power off</span>`,
+ who:"Nobody can fix this from software. The screen says so and gives the owner a code to take to the manufacturer or a repair shop.",
+ open:"It is shown here so that a failed recovery is never presented as a success. A real board may not even reach this screen."
+}
+];
+let cur = 0;
+const nav = document.getElementById("nav"), screen = document.getElementById("screen");
+S.forEach((s, i) => { const li = document.createElement("li"), b = document.createElement("button"); b.textContent = s.name; b.onclick = () => show(i); li.appendChild(b); nav.appendChild(li); });
+function show(i) {
+  cur = (i + S.length) % S.length; const s = S[cur];
+  screen.className = "screen" + (s.splash ? " splash" : "");
+  screen.innerHTML = s.body;
+  document.getElementById("who").textContent = s.who;
+  document.getElementById("open").textContent = s.open;
+  [...nav.querySelectorAll("button")].forEach((b, j) => b.setAttribute("aria-current", j === cur));
+}
+document.getElementById("prev").onclick = () => show(cur - 1);
+document.getElementById("next").onclick = () => show(cur + 1);
+document.addEventListener("keydown", e => { if (e.key === "ArrowRight") show(cur + 1); if (e.key === "ArrowLeft") show(cur - 1); });
+show(0);
+</script>
+</body>
+</html>
