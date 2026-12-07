@@ -6,6 +6,8 @@ Newest first. All entries belong to the unreleased 0.1.0 research draft; nothing
 
 ### 2026-12-06
 
+- **A-68: P1 falsified (all nine runs fault); A-69 preregistered.** CPU model `host`, `x2apic=off` and the topology do not remove the two-vCPU reset fault. The register dump shows both vCPUs in early firmware code (PCI configuration ports) after the reset, not in the reset vector. A-69 repeats the forced reset with the Debian image.
+
 - **A-67 supported: the two-vCPU reset fault reproduces on demand (4 of 4); A-68 preregistered.** A forced reset on base v2 faulted in WHPX (exit code 4) with two vCPUs in 4 of 4 runs and in none of 2 with one vCPU. A-68 tests the CPU model, `x2apic=off` and the topology, with a register dump of the baseline.
 
 - **A-66 supported: six of six ordinary Windows boots on base v2; A-67 preregistered.** One and two vCPUs reached the lock screen in 10 to 15 s, with no reset and no WHPX fault. Because no run reset, the two-vCPU fault stays untested; A-67 forces a reset (`--reset-at`, new in the observer) on v2.
