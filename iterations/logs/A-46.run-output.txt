@@ -1,0 +1,34 @@
+run=a46-windows-setup-screen-virtio-vga host=windows accel=whpx duration=300s interval=15s machine=q35 mem=4096 cpu=Haswell disk_if=ide disk_bootindex=none
+lab volume RELIVE-LAB at I:/; workdir runs/a46-windows-setup-screen-virtio-vga
+base disk images/probe/empty.qcow2 sha256=68b2538c0be9b17a4a5250ac3704811c943a17e3f9315bd2c750b1833be3986d (opened only as the overlay's backing file)
+vars source media/firmware/ubuntu-ovmf-2024.02-2ubuntu0.10/OVMF_VARS_4M.fd sha256=5d2ac383371b408398accee7ec27c8c09ea5b74a0de0ceea6513388b15be5d1e
+firmware code media/firmware/ubuntu-ovmf-2024.02-2ubuntu0.10/OVMF_CODE_4M.fd sha256=ad23261d43116abc3747d59a7837fbf578c9586a8993f4eeba064cd07eccb083
+qemu QEMU emulator version 11.1.0 (v11.1.0-12130-ge470268ff4)
+command: -accel whpx -machine q35 -m 4096 -display none -monitor none -net none -qmp tcp:127.0.0.1:50843,server=on,wait=off -serial file:I:/runs/a46-windows-setup-screen-virtio-vga/serial.log -drive if=pflash,format=raw,readonly=on,file=I:/media/firmware/ubuntu-ovmf-2024.02-2ubuntu0.10/OVMF_CODE_4M.fd -drive if=pflash,format=raw,file=I:/runs/a46-windows-setup-screen-virtio-vga/vars.fd -cpu Haswell -drive if=ide,format=qcow2,file=I:/runs/a46-windows-setup-screen-virtio-vga/overlay.qcow2 -vga none -smp 2 -device virtio-vga -drive file=C:/Temp/RELIVE-media/Windows/windows11-26h2-en-us.iso,media=cdrom,format=raw,readonly=on -boot order=d
+started 2026-12-07T00:08:42Z
+observer rc=0; qemu rc=0 after 301 s (wall clock); quit over QMP=True; qemu output: qemu-system-x86_64.exe: -accel whpx: warning: WHPX: Failed to get performance monitoring features, hr=80370300 qemu-system-x86_64.exe: warning: host doesn't support requested feature: CPUID[eax=01h].ECX.tsc-deadline [bit 24] qemu-system-x86_64.exe: warning: host doesn't support requested feature: CPUID[eax=07h,ecx=00h].EBX.hle [bit 4] qemu-system-x86_64.exe: warning: host doesn't support requested feature: CPUID[eax=07h,ecx=00h].EBX.rtm [bit 11] qemu-system-x86_64.exe: warning: host doesn't support requested feature: CPUID[eax=01h].ECX.tsc-deadline [bit 24] qemu-system-x86_64.exe: warning: host doesn't support requested feature: CPUID[eax=07h,ecx=00h].EBX.hle [bit 4] qemu-system-x86_64.exe: warning: host doesn't support requested feature: CPUID[eax=07h,ecx=00h].EBX.rtm [bit 11]
+base disk sha256 after=68b2538c0be9b17a4a5250ac3704811c943a17e3f9315bd2c750b1833be3986d unchanged
+vars after sha256=8d8bc19565e032d10811cadc8276fe5c9e012c5a0341710941c3afd14b103a36
+serial sha256=e58be4c4bee3e738a1dade4aeee9f22e1438de39c4f67c1a5f0206669d9cbe59 qmp log sha256=487c972fa3051bb4363597c684eaeae7d494ba1cd9bd08411efd511cd713085f
+--- screenshots (sample, PPM sha256, wall-clock file time); a PNG copy is written next to each
+screen-00 11b8d01bb05554039a8f9d5b5911f5250d5fc5e686fa447cd43370c4c3c37757 00:08:42Z
+screen-01 9040f7fe056e7110310f5bc328664fdb33d762967d654a2f71c7010ec4ce64f4 00:08:57Z
+screen-02 9040f7fe056e7110310f5bc328664fdb33d762967d654a2f71c7010ec4ce64f4 00:09:12Z
+screen-03 9040f7fe056e7110310f5bc328664fdb33d762967d654a2f71c7010ec4ce64f4 00:09:27Z
+screen-04 9040f7fe056e7110310f5bc328664fdb33d762967d654a2f71c7010ec4ce64f4 00:09:42Z
+screen-05 9040f7fe056e7110310f5bc328664fdb33d762967d654a2f71c7010ec4ce64f4 00:09:57Z
+screen-06 9040f7fe056e7110310f5bc328664fdb33d762967d654a2f71c7010ec4ce64f4 00:10:12Z
+screen-07 9040f7fe056e7110310f5bc328664fdb33d762967d654a2f71c7010ec4ce64f4 00:10:27Z
+screen-08 9040f7fe056e7110310f5bc328664fdb33d762967d654a2f71c7010ec4ce64f4 00:10:42Z
+screen-09 9040f7fe056e7110310f5bc328664fdb33d762967d654a2f71c7010ec4ce64f4 00:10:57Z
+screen-10 9040f7fe056e7110310f5bc328664fdb33d762967d654a2f71c7010ec4ce64f4 00:11:12Z
+screen-11 9040f7fe056e7110310f5bc328664fdb33d762967d654a2f71c7010ec4ce64f4 00:11:27Z
+screen-12 9040f7fe056e7110310f5bc328664fdb33d762967d654a2f71c7010ec4ce64f4 00:11:42Z
+screen-13 9040f7fe056e7110310f5bc328664fdb33d762967d654a2f71c7010ec4ce64f4 00:11:57Z
+screen-14 9040f7fe056e7110310f5bc328664fdb33d762967d654a2f71c7010ec4ce64f4 00:12:12Z
+screen-15 9040f7fe056e7110310f5bc328664fdb33d762967d654a2f71c7010ec4ce64f4 00:12:27Z
+screen-16 9040f7fe056e7110310f5bc328664fdb33d762967d654a2f71c7010ec4ce64f4 00:12:42Z
+screen-17 9040f7fe056e7110310f5bc328664fdb33d762967d654a2f71c7010ec4ce64f4 00:12:57Z
+screen-18 9040f7fe056e7110310f5bc328664fdb33d762967d654a2f71c7010ec4ce64f4 00:13:12Z
+screen-19 9040f7fe056e7110310f5bc328664fdb33d762967d654a2f71c7010ec4ce64f4 00:13:27Z
+screen-20 9040f7fe056e7110310f5bc328664fdb33d762967d654a2f71c7010ec4ce64f4 00:13:42Z
