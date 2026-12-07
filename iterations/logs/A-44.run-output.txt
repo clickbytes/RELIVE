@@ -1,0 +1,34 @@
+run=a44-windows-setup-screen-cpu-host host=windows accel=whpx duration=300s interval=15s machine=q35 mem=4096 cpu=host disk_if=ide disk_bootindex=none
+lab volume RELIVE-LAB at I:/; workdir runs/a44-windows-setup-screen-cpu-host
+base disk images/probe/empty.qcow2 sha256=68b2538c0be9b17a4a5250ac3704811c943a17e3f9315bd2c750b1833be3986d (opened only as the overlay's backing file)
+vars source media/firmware/ubuntu-ovmf-2024.02-2ubuntu0.10/OVMF_VARS_4M.fd sha256=5d2ac383371b408398accee7ec27c8c09ea5b74a0de0ceea6513388b15be5d1e
+firmware code media/firmware/ubuntu-ovmf-2024.02-2ubuntu0.10/OVMF_CODE_4M.fd sha256=ad23261d43116abc3747d59a7837fbf578c9586a8993f4eeba064cd07eccb083
+qemu QEMU emulator version 11.1.0 (v11.1.0-12130-ge470268ff4)
+command: -accel whpx -machine q35 -m 4096 -display none -monitor none -net none -qmp tcp:127.0.0.1:49902,server=on,wait=off -serial file:I:/runs/a44-windows-setup-screen-cpu-host/serial.log -drive if=pflash,format=raw,readonly=on,file=I:/media/firmware/ubuntu-ovmf-2024.02-2ubuntu0.10/OVMF_CODE_4M.fd -drive if=pflash,format=raw,file=I:/runs/a44-windows-setup-screen-cpu-host/vars.fd -cpu host -drive if=ide,format=qcow2,file=I:/runs/a44-windows-setup-screen-cpu-host/overlay.qcow2 -smp 2 -drive file=C:/Temp/RELIVE-media/Windows/windows11-26h2-en-us.iso,media=cdrom,format=raw,readonly=on -boot order=d
+started 2026-12-06T23:57:10Z
+observer rc=0; qemu rc=0 after 301 s (wall clock); quit over QMP=True; qemu output: qemu-system-x86_64.exe: -accel whpx: warning: WHPX: Failed to get performance monitoring features, hr=80370300
+base disk sha256 after=68b2538c0be9b17a4a5250ac3704811c943a17e3f9315bd2c750b1833be3986d unchanged
+vars after sha256=95cd768f1395a29cd379a9aea4357230d680f153e0b5c0e5cc7072d8339dd7f0
+serial sha256=e58be4c4bee3e738a1dade4aeee9f22e1438de39c4f67c1a5f0206669d9cbe59 qmp log sha256=82dbe131d13e15d8e90bef64b16dd6a28165dc620d84676f8b45e11dd5213697
+--- screenshots (sample, PPM sha256, wall-clock file time); a PNG copy is written next to each
+screen-00 15e7d086f38e02fb3b8af538b68d76619b0ecf56927333e1ba7510e79346fb03 23:57:10Z
+screen-01 bdb20ef8b5cc68b9399fb1a977608fb7176299760addffee0a195487c2645ed4 23:57:25Z
+screen-02 bdb20ef8b5cc68b9399fb1a977608fb7176299760addffee0a195487c2645ed4 23:57:40Z
+screen-03 bdb20ef8b5cc68b9399fb1a977608fb7176299760addffee0a195487c2645ed4 23:57:55Z
+screen-04 bdb20ef8b5cc68b9399fb1a977608fb7176299760addffee0a195487c2645ed4 23:58:10Z
+screen-05 bdb20ef8b5cc68b9399fb1a977608fb7176299760addffee0a195487c2645ed4 23:58:25Z
+screen-06 bdb20ef8b5cc68b9399fb1a977608fb7176299760addffee0a195487c2645ed4 23:58:40Z
+screen-07 bdb20ef8b5cc68b9399fb1a977608fb7176299760addffee0a195487c2645ed4 23:58:55Z
+screen-08 bdb20ef8b5cc68b9399fb1a977608fb7176299760addffee0a195487c2645ed4 23:59:10Z
+screen-09 bdb20ef8b5cc68b9399fb1a977608fb7176299760addffee0a195487c2645ed4 23:59:25Z
+screen-10 bdb20ef8b5cc68b9399fb1a977608fb7176299760addffee0a195487c2645ed4 23:59:40Z
+screen-11 bdb20ef8b5cc68b9399fb1a977608fb7176299760addffee0a195487c2645ed4 23:59:55Z
+screen-12 bdb20ef8b5cc68b9399fb1a977608fb7176299760addffee0a195487c2645ed4 00:00:10Z
+screen-13 bdb20ef8b5cc68b9399fb1a977608fb7176299760addffee0a195487c2645ed4 00:00:25Z
+screen-14 bdb20ef8b5cc68b9399fb1a977608fb7176299760addffee0a195487c2645ed4 00:00:40Z
+screen-15 bdb20ef8b5cc68b9399fb1a977608fb7176299760addffee0a195487c2645ed4 00:00:55Z
+screen-16 bdb20ef8b5cc68b9399fb1a977608fb7176299760addffee0a195487c2645ed4 00:01:10Z
+screen-17 bdb20ef8b5cc68b9399fb1a977608fb7176299760addffee0a195487c2645ed4 00:01:25Z
+screen-18 bdb20ef8b5cc68b9399fb1a977608fb7176299760addffee0a195487c2645ed4 00:01:40Z
+screen-19 bdb20ef8b5cc68b9399fb1a977608fb7176299760addffee0a195487c2645ed4 00:01:55Z
+screen-20 bdb20ef8b5cc68b9399fb1a977608fb7176299760addffee0a195487c2645ed4 00:02:10Z
