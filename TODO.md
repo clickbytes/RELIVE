@@ -4,7 +4,7 @@ Updated 2026-12-07. Stage 0.2 (read-only) is still open, and no 0.3 update exper
 
 ## Next, in order
 
-- [ ] **W3, W4** — W3.a is closed (A-66 to A-75): base v2 boots six of six times (one and two vCPUs, 10 to 15 s to the lock screen), and the working route is `-smp 1` because the Hyper-V interrupt controller with two vCPUs faults at any forced reset (A-74 reproduces it without Windows). Next: W4.0, the RELIVE inventory on the plain firmware under WHPX (and whether the E3 firmware is an SMM build WHPX refuses), then W4.a, I4.b.
+- [ ] **W3, W4** — W3.a is closed (A-66 to A-75): base v2 boots six of six times (one and two vCPUs, 10 to 15 s to the lock screen), and the routes are `-smp 1` or `-smp 2 --cold-restarts` (A-77): a warm reset with two vCPUs faults because the second vCPU is not parked (H-R1, A-74 reproduces it without Windows). Open: a guest-requested restart through `--cold-restarts`. Next: W4.0, the RELIVE inventory on the plain firmware under WHPX (and whether the E3 firmware is an SMM build WHPX refuses), then W4.a, I4.b.
 - [ ] **N3** — the host-native EDK II build (D-0006). Visual Studio, NASM and LLVM are installed; `iasl` is missing.
 - [ ] **H4, H5** — physical read-only run on the owner's PC under [D-0004](decisions/D-0004.md): one reboot through the one-time boot menu. The stick is written and verified, and P3 to P7 are preregistered in [I-0004](iterations/I-0004.md). No firmware writes, no setting or variable changes, no internal-disk writes. Then **H6**: compare the three views in I-0004.
 - [ ] **E4** — compare the twin with the physical views field by field ([I-0005](iterations/I-0005.md), [Q-0007](questions/Q-0007.md)). Extend the twin profile only from recorded observations, for example SMBIOS types 1 and 3.
