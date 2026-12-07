@@ -186,6 +186,8 @@ def main(argv=None):
     ap.add_argument("--vars-sha256", help="expected SHA-256 of the vars template")
     ap.add_argument("--probe-registers-from", type=float)
     ap.add_argument("--key-times", help="extra comma-separated seconds for further presses of --key")
+    ap.add_argument("--resume-on-pause", action="store_true",
+                    help="observer sends QMP cont whenever the VM is paused (A-60 diagnostic)")
     ap.add_argument("--send-key-at", type=float)
     ap.add_argument("--key", default="ret")
     args = ap.parse_args(argv)
@@ -267,6 +269,8 @@ def main(argv=None):
                 obs += ["--send-key-times", args.key_times, "--key", args.key]
             if args.probe_registers_from is not None:
                 obs += ["--probe-registers-from", str(args.probe_registers_from)]
+            if args.resume_on_pause:
+                obs += ["--resume-on-pause"]
             with open(workdir / "observer.txt", "w", encoding="utf-8") as oout:
                 try:
                     obs_rc = subprocess.run(obs, stdout=oout, stderr=subprocess.STDOUT,
