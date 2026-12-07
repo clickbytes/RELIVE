@@ -49,6 +49,7 @@ These are source-specific desk-review notes, not device tests. Entries absent fr
 | ID | Version / URL | Reading level and relevant content | Limit |
 |---|---|---|---|
 | [S-0017](S-0017.md) | Microsoft Support, [Windows 11 on devices that don't meet minimum system requirements](https://support.microsoft.com/en-us/windows/installing-windows-11-on-devices-that-don-t-meet-minimum-system-requirements-0b2dc4a2-5933-4ad4-9c09-ef0a331518f1) (updated 2024-12-12); Microsoft Q&A question 2121461; Microsoft Learn `Microsoft-Windows-Setup` `RunSynchronous` | Read: no Microsoft page documents `LabConfig`; the support statement for ineligible hardware; `RunSynchronous` is a documented `windowsPE` setting | The `LabConfig` values come from community sources only. Whether a `reg add` command line is accepted in `Path` is not stated |
+| [S-0018](S-0018.md) | QEMU 11.1.0 WHPX source (`target/i386/whpx/whpx-all.c`, `accel/whpx/whpx-common.c`, tag `v11.1.0`), commit `df32e5c5`, QEMU issues #3178 and #1137, VirtualBox issue #799, Digital Foundations (2020-12-01), oofhours post 3770 | Read 2026-12-07 (oofhours: search summary only). Legacy-host WHPX path on Windows below build 20348 (userspace APIC with PIC on, no enlightenments); `kernel-irqchip` and `hyperv` are accelerator properties; reports of two-vCPU hangs on WHP. | User reports; WHP is closed; the binary's build commit is not in the mirror. |
 
 ## BIOS First follow-up reading queue (2026-12-06)
 

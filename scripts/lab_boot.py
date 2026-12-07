@@ -16,7 +16,13 @@ the host's media directory from the profile.
 
     python scripts/lab_boot.py RUN --base REL --base-sha256 HEX --vars REL --code REL --duration S
         [--interval 15] [--machine q35] [--mem 2048] [--cpu MODEL] [--disk-if virtio]
-        [--disk-bootindex N] [--accel auto|whpx|kvm|tcg] [--send-key-at S [--key QCODE]]
+        [--disk-bootindex N] [--accel auto|whpx|kvm|tcg] [--accel-opts K=V,...] [--send-key-at S [--key QCODE]]
+        [--probe-registers-from S]
+
+--accel-opts appends accelerator properties, for example `kernel-irqchip=on` for WHPX, which in
+QEMU 11.1 reads kernel-irqchip from the accelerator and not from -machine (see the WHPX review in
+I-0002). --probe-registers-from asks the observer for read-only HMP `info registers -a` at each
+sample from that second on.
         [-- extra QEMU args with {lab} and {media}]
 
 The work directory is <lab>/runs/RUN and must not exist yet. Refuses to run inside WSL
@@ -65,6 +71,11 @@ def disk_args(disk_if, overlay, bootindex=None):
         return ["-drive", f"if=none,id=osdisk,format=qcow2,file={posix(overlay)}",
                 "-device", f"virtio-blk-pci,drive=osdisk,bootindex={bootindex}"]
     return ["-drive", f"if={disk_if},format=qcow2,file={posix(overlay)}"]
+
+
+def accel_arg(accel, opts=None):
+    """The -accel value: the accelerator name, then any comma-separated properties."""
+    return f"{accel},{opts}" if opts else accel
 
 
 def build_command(qemu, accel, machine, mem, port, workdir, code, cpu=None, disks=(), extra=()):
@@ -144,6 +155,8 @@ def main(argv=None):
     ap.add_argument("--disk-if", default="virtio")
     ap.add_argument("--disk-bootindex", type=int)
     ap.add_argument("--accel", default="auto", choices=["auto"] + sorted(lab.ACCELERATORS))
+    ap.add_argument("--accel-opts", help="accelerator properties, e.g. kernel-irqchip=on")
+    ap.add_argument("--probe-registers-from", type=float)
     ap.add_argument("--send-key-at", type=float)
     ap.add_argument("--key", default="ret")
     args = ap.parse_args(argv)
@@ -183,11 +196,11 @@ def main(argv=None):
                     "-F", "qcow2", posix(overlay)], check=True)
     shutil.copyfile(vars_src, workdir / "vars.fd")
     port = free_port()
-    cmd = build_command(qemu, accel, args.machine, args.mem, port, workdir, code, args.cpu,
+    cmd = build_command(qemu, accel_arg(accel, args.accel_opts), args.machine, args.mem, port, workdir, code, args.cpu,
                         disk_args(args.disk_if, overlay, args.disk_bootindex),
                         expand(extra, root, host["media_dir"]))
     version, _ = lab.qemu_info(qemu)
-    say(f"run={args.run} host={os_name} accel={accel} duration={args.duration}s interval={args.interval}s "
+    say(f"run={args.run} host={os_name} accel={accel_arg(accel, args.accel_opts)} duration={args.duration}s interval={args.interval}s "
         f"machine={args.machine} mem={args.mem} cpu={args.cpu or 'default'} disk_if={args.disk_if} "
         f"disk_bootindex={args.disk_bootindex if args.disk_bootindex is not None else 'none'}")
     say(f"lab volume {profile['lab_volume_label']} at {posix(root)}; workdir runs/{args.run}")
@@ -211,6 +224,8 @@ def main(argv=None):
                    "--interval", str(args.interval)]
             if args.send_key_at is not None:
                 obs += ["--send-key-at", str(args.send_key_at), "--key", args.key]
+            if args.probe_registers_from is not None:
+                obs += ["--probe-registers-from", str(args.probe_registers_from)]
             with open(workdir / "observer.txt", "w", encoding="utf-8") as oout:
                 try:
                     obs_rc = subprocess.run(obs, stdout=oout, stderr=subprocess.STDOUT,

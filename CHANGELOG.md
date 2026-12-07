@@ -6,6 +6,14 @@ Newest first. All entries belong to the unreleased 0.1.0 research draft; nothing
 
 ### 2026-12-06
 
+- **WHPX review; A-55 refuted; A-56 preregistered**:
+  - QEMU 11.1 treats this Windows 10 host (build 19044) as a legacy WHPX host, which every WHPX run's warning showed. So all two-vCPU Windows runs used QEMU's userspace APIC and no Hyper-V enlightenments.
+  - A-45 and A-52d did not apply the factors they named: `kernel-irqchip` is an accelerator property, and `hv-*` flags are KVM-only.
+  - Debian was never run with two vCPUs under WHPX.
+  - [S-0018](sources/S-0018.md) records the QEMU source and the public reports (QEMU #3178, #1137, VirtualBox #799).
+  - A-56 tests the Hyper-V APIC (`-accel whpx,kernel-irqchip=on`), three and four vCPUs, Debian with two vCPUs and register probes, in parallel.
+  - `lab_boot.py` gains `--accel-opts` and `--probe-registers-from`, and `lab_install.py` gains `--accel-opts`.
+
 - **A-54 result; A-55 preregistered**: under WHPX, two vCPUs as `cores=2` still stall, but `cores=1,threads=2` passes the boot manager and starts WinPE (a blank `winpeshl.exe` console for 270 s). A-55 gives that topology 900 s to reach Setup.
 
 - **A-53 result; A-54 preregistered**: with one processor under WHPX, Setup refuses ("the processor needs to have two or more cores"). A-54 tests two processors in other topologies (`sockets=1,cores=2` and `cores=1,threads=2`) against the WHPX stall.
