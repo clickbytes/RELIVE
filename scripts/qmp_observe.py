@@ -98,6 +98,18 @@ def should_resume(status, enabled):
     return bool(enabled) and status.get("status") == "paused"
 
 
+def key_sequence(spec):
+    """Parse 'SECONDS:qcode+qcode,...' into [(seconds, [qcodes])] for key combinations (A-78)."""
+    steps = []
+    for item in spec.split(","):
+        when, _, keys = item.strip().partition(":")
+        codes = keys.split("+")
+        if not keys or not all(c and all(ch.isalnum() or ch == "_" for ch in c) for c in codes):
+            raise ValueError(f"bad key-sequence item: {item!r}")
+        steps.append((float(when), codes))
+    return steps
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     where = parser.add_mutually_exclusive_group(required=True)
@@ -116,6 +128,8 @@ def main():
                         help="send the ACPI power button (system_powerdown) at this elapsed second (A-65)")
     parser.add_argument("--reset-at", type=float,
                         help="send QMP system_reset (a hard guest reset) at this elapsed second (A-67)")
+    parser.add_argument("--key-sequence",
+                        help="key combinations at given seconds, e.g. '110:meta_l+x,113:u,116:r' (A-78)")
     parser.add_argument("--resume-on-pause", action="store_true",
                         help="at each sample, send QMP cont if the VM is paused, and record it (A-60)")
     parser.add_argument("--probe-registers-from", type=float,
@@ -144,6 +158,13 @@ def main():
         if not 0 <= args.reset_at <= args.duration:
             parser.error("reset-at must fall within the observation window")
         events.append((args.reset_at, "reset"))
+    combos = {}
+    if args.key_sequence:
+        for i, (when, codes) in enumerate(key_sequence(args.key_sequence)):
+            if not 0 <= when <= args.duration:
+                parser.error("every key-sequence time must fall within the observation window")
+            combos[f"combo{i}"] = codes
+            events.append((when, f"combo{i}"))
     if args.type_file is not None:
         typed = password_key_steps(args.type_file.read_text(encoding="ascii").split(chr(10))[0])
         events.append((args.type_at, "type"))
@@ -165,6 +186,10 @@ def main():
                 elif kind == "reset":
                     qmp.command("system_reset")
                     qmp._record({"action": "system_reset (hard guest reset)"})
+                elif kind in combos:
+                    qmp.command("send-key", {"keys": [{"type": "qcode", "data": q} for q in combos[kind]],
+                                             "hold-time": 100})
+                    qmp._record({"action": "send-key", "keys": combos[kind]})
                 elif kind == "powerdown":
                     qmp.command("system_powerdown")
                     qmp._record({"action": "system_powerdown (ACPI power button)"})
