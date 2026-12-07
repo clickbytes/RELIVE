@@ -68,10 +68,11 @@ def posix(path):
 def disk_args(disk_if, overlay, bootindex=None):
     """QEMU arguments for the overlay disk, as boot_disk.sh builds them."""
     if bootindex is not None:
-        if disk_if != "virtio":
-            raise ValueError("--disk-bootindex needs --disk-if virtio")
+        devices = {"virtio": "virtio-blk-pci,drive=osdisk", "ide": "ide-hd,drive=osdisk,bus=ide.0"}
+        if disk_if not in devices:
+            raise ValueError("--disk-bootindex needs --disk-if virtio or ide")
         return ["-drive", f"if=none,id=osdisk,format=qcow2,file={posix(overlay)}",
-                "-device", f"virtio-blk-pci,drive=osdisk,bootindex={bootindex}"]
+                "-device", f"{devices[disk_if]},bootindex={bootindex}"]
     return ["-drive", f"if={disk_if},format=qcow2,file={posix(overlay)}"]
 
 
