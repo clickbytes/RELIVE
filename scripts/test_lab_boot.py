@@ -48,6 +48,10 @@ class InstallCommandTests(unittest.TestCase):
         self.assertIn("file=C:/m/w.iso,media=cdrom,format=raw,readonly=on", cmd)
         self.assertIn("file=/lab/runs/w/windows.qcow2,format=qcow2,if=ide,index=2", cmd)
         self.assertNotIn("tpm-tis", " ".join(cmd))
+        self.assertEqual(cmd[cmd.index("-smp") + 1], "2")
+        more = lab_install.build_install_command("qemu", "tcg", 5001, 5002, Path("/lab/runs/w"),
+                                                 Path("/lab/fw/CODE.ms.fd"), Path("C:/m/w.iso"), Path("/tmp/a.iso"), smp=8)
+        self.assertEqual(more[more.index("-smp") + 1], "8")
 
 
 if __name__ == "__main__":

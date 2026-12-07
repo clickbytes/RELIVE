@@ -6,6 +6,8 @@ Newest first. All entries belong to the unreleased 0.1.0 research draft; nothing
 
 ### 2026-12-06
 
+- **A-50 preregistered**: the native Windows install with eight virtual processors (`--smp 8`) and below-normal host priority. A-49, with two, used only 1.5 of the 16 logical processors, and the stick was nearly idle (0.5 MB/s). The speed prediction is that the second phase starts at least 30% sooner than the 42 minutes of A-49.
+
 - **Interface mockups** (design, not evidence): `docs/ui/mockups.html` shows eleven screens of a possible RELIVE maintenance application, from a boot splash to the refusal for an unknown board revision. Fictional board and versions. Each screen says who acts and what is undecided.
 
 - **A-47, A-48; A-49 preregistered**:
