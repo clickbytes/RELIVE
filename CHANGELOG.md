@@ -6,6 +6,12 @@ Newest first. All entries belong to the unreleased 0.1.0 research draft; nothing
 
 ### 2026-12-06
 
+- **W3.0, base disk and overlay runner** (`scripts/lab_boot.py`):
+  - the base disk and the vars template get the read-only attribute before a run, and the vars template can be pinned with `--vars-sha256`;
+  - each run checks with `qemu-img info` that its overlay names the base disk as backing file, and stops before QEMU starts if not;
+  - `--smp N` (QEMU's default of one when absent) and `--accel-opts` for the WHPX route.
+  - Checked on the A-58 disk: an overlay over the base was created and read, the base refused writes, and its hash stayed `629ff737…`. 36 unit tests pass.
+
 - **Next ten steps** are in the PROCESS work graph: the base disk and overlay runner (W3.0), two ordinary Windows boots (W3.a, W3.b), the inventory on plain firmware (W4.0), W4.a, the Windows part of I4, and the gate review. The new nodes W3.0, W3.b and W4.0 are in the subtask table.
 
 - **A-58 result: Windows 11 installed under WHPX**:

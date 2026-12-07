@@ -1,4 +1,7 @@
 """Tests for scripts/lab_boot.py (D-0006 native runner): command construction only, no QEMU."""
+import os
+import shutil
+import tempfile
 import unittest
 from pathlib import Path
 
@@ -9,6 +12,8 @@ class CommandTests(unittest.TestCase):
     def test_disk_args(self):
         self.assertEqual(lab_boot.disk_args("virtio", Path("I:/runs/x/overlay.qcow2")),
                          ["-drive", "if=virtio,format=qcow2,file=I:/runs/x/overlay.qcow2"])
+        self.assertEqual(lab_boot.disk_args("ide", Path("I:/runs/x/overlay.qcow2")),
+                         ["-drive", "if=ide,format=qcow2,file=I:/runs/x/overlay.qcow2"])
         self.assertEqual(lab_boot.disk_args("virtio", Path("/lab/runs/x/overlay.qcow2"), 1),
                          ["-drive", "if=none,id=osdisk,format=qcow2,file=/lab/runs/x/overlay.qcow2",
                           "-device", "virtio-blk-pci,drive=osdisk,bootindex=1"])
@@ -31,6 +36,32 @@ class CommandTests(unittest.TestCase):
         self.assertEqual(lab_boot.expand(["file={lab}/media/l2/l2-disk.img,x", "file={media}/W/a.iso"],
                                          Path("I:/"), "C:/Temp/RELIVE-media"),
                          ["file=I:/media/l2/l2-disk.img,x", "file=C:/Temp/RELIVE-media/W/a.iso"])
+
+
+class BaseDiskTests(unittest.TestCase):
+    def test_smp_args(self):
+        self.assertEqual(lab_boot.smp_args(None), [])
+        self.assertEqual(lab_boot.smp_args(2), ["-smp", "2"])
+
+    def test_backing_ok_accepts_only_the_base(self):
+        base = Path(tempfile.gettempdir()) / "w3-base.qcow2"
+        other = Path(tempfile.gettempdir()) / "w3-other.qcow2"
+        self.assertTrue(lab_boot.backing_ok({"backing-filename": str(base)}, base))
+        self.assertFalse(lab_boot.backing_ok({"backing-filename": str(other)}, base))
+        self.assertFalse(lab_boot.backing_ok({}, base))
+        self.assertFalse(lab_boot.backing_ok({"backing-filename": ""}, base))
+
+    def test_protect_readonly_clears_write_permission(self):
+        tmp = tempfile.mkdtemp()
+        try:
+            path = os.path.join(tmp, "base.qcow2")
+            Path(path).write_bytes(b"x")
+            lab_boot.protect_readonly(path)
+            self.assertFalse(os.access(path, os.W_OK))
+            self.assertTrue(os.access(path, os.R_OK))
+        finally:
+            os.chmod(os.path.join(tmp, "base.qcow2"), 0o666)
+            shutil.rmtree(tmp)
 
 
 class InstallCommandTests(unittest.TestCase):
