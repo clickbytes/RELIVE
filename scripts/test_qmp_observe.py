@@ -12,6 +12,15 @@ class ResumeTests(unittest.TestCase):
         self.assertFalse(qmp_observe.should_resume({"running": False, "status": "guest-panicked"}, True))
 
 
+
+class KeySequenceTests(unittest.TestCase):
+    def test_parses_combinations_and_rejects_bad_items(self):
+        self.assertEqual(qmp_observe.key_sequence("110:meta_l+x,113:u, 116:r"),
+                         [(110.0, ["meta_l", "x"]), (113.0, ["u"]), (116.0, ["r"])])
+        for bad in ("110:", "110:a+", "110:a b", "110:a;b"):
+            with self.assertRaises(ValueError):
+                qmp_observe.key_sequence(bad)
+
 if __name__ == "__main__":
     unittest.main()
 
