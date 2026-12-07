@@ -114,6 +114,8 @@ def main():
     parser.add_argument("--type-at", type=float, help="elapsed second at which --type-file is typed")
     parser.add_argument("--powerdown-at", type=float,
                         help="send the ACPI power button (system_powerdown) at this elapsed second (A-65)")
+    parser.add_argument("--reset-at", type=float,
+                        help="send QMP system_reset (a hard guest reset) at this elapsed second (A-67)")
     parser.add_argument("--resume-on-pause", action="store_true",
                         help="at each sample, send QMP cont if the VM is paused, and record it (A-60)")
     parser.add_argument("--probe-registers-from", type=float,
@@ -138,6 +140,10 @@ def main():
     events = [(t, "key") for t in key_times]
     if args.powerdown_at is not None:
         events.append((args.powerdown_at, "powerdown"))
+    if args.reset_at is not None:
+        if not 0 <= args.reset_at <= args.duration:
+            parser.error("reset-at must fall within the observation window")
+        events.append((args.reset_at, "reset"))
     if args.type_file is not None:
         typed = password_key_steps(args.type_file.read_text(encoding="ascii").split(chr(10))[0])
         events.append((args.type_at, "type"))
@@ -156,6 +162,9 @@ def main():
                 if kind == "key":
                     qmp.command("send-key", {"keys": [{"type": "qcode", "data": args.key}], "hold-time": 100})
                     qmp._record({"action": "send-key", "key": args.key})
+                elif kind == "reset":
+                    qmp.command("system_reset")
+                    qmp._record({"action": "system_reset (hard guest reset)"})
                 elif kind == "powerdown":
                     qmp.command("system_powerdown")
                     qmp._record({"action": "system_powerdown (ACPI power button)"})
