@@ -6,6 +6,16 @@ Newest first. All entries belong to the unreleased 0.1.0 research draft; nothing
 
 ### 2026-12-06
 
+- **W3.a runs A-59 to A-61 and a review of them** (I-0002):
+  - **A-59 is unresolved.** WHPX exit code 4 (unrecoverable exception) in the guest's reset path paused the VM.
+  - **A-60:** lock screen at about 35 s, with no pause.
+  - **A-61:** the password field appeared, but the key sequence submitted an empty password, so the typed password was never tested.
+  - **Every boot of the A-58 base replays the interrupted Windows servicing.** It shows "Updates are underway" and then resets at about 25 s, so the base has to be settled before ordinary boots are measured.
+  - **Corrections:**
+    - QMP event times in A-59 and A-60 were read times, not emission times;
+    - `--resume-on-pause` is not a fix for this fault;
+    - A-58's P2 needs a qualifier.
+
 - **W3.0, base disk and overlay runner** (`scripts/lab_boot.py`):
   - the base disk and the vars template get the read-only attribute before a run, and the vars template can be pinned with `--vars-sha256`;
   - each run checks with `qemu-img info` that its overlay names the base disk as backing file, and stops before QEMU starts if not;
