@@ -6,6 +6,8 @@ Newest first. All entries belong to the unreleased 0.1.0 research draft; nothing
 
 ### 2026-12-06
 
+- **A-73: the two-vCPU reset fault needs no guest; A-74 preregistered.** A forced reset at 3 s (firmware phase) with two vCPUs faulted in WHPX (exit code 4), at 10 s too; one vCPU survives the early reset, and a Debian guest aborts QEMU from 25 s. A-74 reproduces the fault with Debian and tests `kernel-irqchip=off`.
+
 - **A-72: inconclusive by design (no guest booted), A-73 preregistered.** Crossing the Debian and Windows vars and disks left every guest in the UEFI Shell, and the reset there survived with one vCPU (4 of 4). A-73 moves the reset earlier in the boot of Windows (two vCPUs) and of Debian.
 
 - **A-71: both predictions falsified; A-72 preregistered.** An idle Debian guest (login prompt) also aborts QEMU at the forced reset, with one and two vCPUs. A-72 crosses the vars file and the disk between the Debian and the Windows base.
