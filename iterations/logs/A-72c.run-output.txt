@@ -1,0 +1,33 @@
+overlay overlay.qcow2: format=qcow2 backing=I:/images/a19-debian/debian.qcow2 (the base disk)
+run=a72c host=windows accel=whpx,kernel-irqchip=on duration=90s interval=5s machine=q35 mem=4096 cpu=Haswell smp=1 disk_if=ide disk_bootindex=none
+lab volume RELIVE-LAB at I:/; workdir runs/a72c
+base disk images/a19-debian/debian.qcow2 sha256=6c7496a21468ed9f02554f06c7534e49942ef55072b0a0a57ebe4d3b6e6412d0, read-only attribute set (opened only as the overlay's backing file)
+vars source images/windows11-whpx-v2.vars.fd sha256=2b82bfd6d57af1a8aae6c205bfc3ba390455adc7741dbbbe3b927a27a5140528, read-only attribute set
+firmware code media/firmware/ubuntu-ovmf-2024.02-2ubuntu0.10/OVMF_CODE_4M.fd sha256=ad23261d43116abc3747d59a7837fbf578c9586a8993f4eeba064cd07eccb083
+qemu QEMU emulator version 11.1.0 (v11.1.0-12130-ge470268ff4)
+command: -accel whpx,kernel-irqchip=on -machine q35 -m 4096 -display none -monitor none -net none -qmp tcp:127.0.0.1:61116,server=on,wait=off -serial file:I:/runs/a72c/serial.log -drive if=pflash,format=raw,readonly=on,file=I:/media/firmware/ubuntu-ovmf-2024.02-2ubuntu0.10/OVMF_CODE_4M.fd -drive if=pflash,format=raw,file=I:/runs/a72c/vars.fd -cpu Haswell -drive if=ide,format=qcow2,file=I:/runs/a72c/overlay.qcow2 -smp 1
+started 2026-12-07T15:00:37Z
+observer rc=0; qemu rc=0 after 91 s (wall clock); quit over QMP=True; qemu output: qemu-system-x86_64.exe: -accel whpx,kernel-irqchip=on: warning: WHPX: Failed to get performance monitoring features, hr=80370300 qemu-system-x86_64.exe: warning: host doesn't support requested feature: CPUID[eax=01h].ECX.tsc-deadline [bit 24] qemu-system-x86_64.exe: warning: host doesn't support requested feature: CPUID[eax=07h,ecx=00h].EBX.hle [bit 4] qemu-system-x86_64.exe: warning: host doesn't support requested feature: CPUID[eax=07h,ecx=00h].EBX.rtm [bit 11] qemu-system-x86_64.exe: warning: Ignoring request for interrupt vector 0
+base disk sha256 after=6c7496a21468ed9f02554f06c7534e49942ef55072b0a0a57ebe4d3b6e6412d0 unchanged
+vars after sha256=603334a53d565c7007cd41635a7ab6df1a55a6ead74dc10ffb68bc1215cbfcd9
+serial sha256=8e2e152f15fe322227c82d86ffb250bae071aa34e37fcccb8ba6b1c36926e444 qmp log sha256=ecdca210c2d2baa903a12e238b785d1e77b2ba7e608f101c587408accd8c10ce
+--- screenshots (sample, PPM sha256, wall-clock file time); a PNG copy is written next to each
+screen-00 33fbf5344b99a6057fbe1a41c3b573cabaf329f20081397db8cd60c2652c9427 15:00:38Z
+screen-01 cf200405dbf7017660ece02ffd2dee42aa89aa6676491b1fd4ab8f9d2114a95f 15:00:43Z
+screen-02 f05166d1fe189b57e0ae60fdea004c339712cb3430c8aa9975036de27009237b 15:00:48Z
+screen-03 f05166d1fe189b57e0ae60fdea004c339712cb3430c8aa9975036de27009237b 15:00:53Z
+screen-04 f05166d1fe189b57e0ae60fdea004c339712cb3430c8aa9975036de27009237b 15:00:58Z
+screen-05 f05166d1fe189b57e0ae60fdea004c339712cb3430c8aa9975036de27009237b 15:01:03Z
+screen-06 f05166d1fe189b57e0ae60fdea004c339712cb3430c8aa9975036de27009237b 15:01:08Z
+screen-07 f05166d1fe189b57e0ae60fdea004c339712cb3430c8aa9975036de27009237b 15:01:13Z
+screen-08 f05166d1fe189b57e0ae60fdea004c339712cb3430c8aa9975036de27009237b 15:01:18Z
+screen-09 cf200405dbf7017660ece02ffd2dee42aa89aa6676491b1fd4ab8f9d2114a95f 15:01:23Z
+screen-10 f05166d1fe189b57e0ae60fdea004c339712cb3430c8aa9975036de27009237b 15:01:28Z
+screen-11 f05166d1fe189b57e0ae60fdea004c339712cb3430c8aa9975036de27009237b 15:01:33Z
+screen-12 f05166d1fe189b57e0ae60fdea004c339712cb3430c8aa9975036de27009237b 15:01:38Z
+screen-13 f05166d1fe189b57e0ae60fdea004c339712cb3430c8aa9975036de27009237b 15:01:43Z
+screen-14 f05166d1fe189b57e0ae60fdea004c339712cb3430c8aa9975036de27009237b 15:01:48Z
+screen-15 f05166d1fe189b57e0ae60fdea004c339712cb3430c8aa9975036de27009237b 15:01:53Z
+screen-16 f05166d1fe189b57e0ae60fdea004c339712cb3430c8aa9975036de27009237b 15:01:58Z
+screen-17 f05166d1fe189b57e0ae60fdea004c339712cb3430c8aa9975036de27009237b 15:02:03Z
+screen-18 f05166d1fe189b57e0ae60fdea004c339712cb3430c8aa9975036de27009237b 15:02:08Z
