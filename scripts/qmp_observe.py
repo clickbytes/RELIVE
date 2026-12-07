@@ -112,6 +112,8 @@ def main():
     parser.add_argument("--type-file", type=Path,
                         help="type the first line of this file as key presses (a password: never logged, only its length)")
     parser.add_argument("--type-at", type=float, help="elapsed second at which --type-file is typed")
+    parser.add_argument("--powerdown-at", type=float,
+                        help="send the ACPI power button (system_powerdown) at this elapsed second (A-65)")
     parser.add_argument("--resume-on-pause", action="store_true",
                         help="at each sample, send QMP cont if the VM is paused, and record it (A-60)")
     parser.add_argument("--probe-registers-from", type=float,
@@ -130,8 +132,12 @@ def main():
         parser.error("--type-file and --type-at go together")
     if args.type_at is not None and not 0 <= args.type_at <= args.duration:
         parser.error("type-at must fall within the observation window")
+    if args.powerdown_at is not None and not 0 <= args.powerdown_at <= args.duration:
+        parser.error("powerdown-at must fall within the observation window")
     typed = None
     events = [(t, "key") for t in key_times]
+    if args.powerdown_at is not None:
+        events.append((args.powerdown_at, "powerdown"))
     if args.type_file is not None:
         typed = password_key_steps(args.type_file.read_text(encoding="ascii").split(chr(10))[0])
         events.append((args.type_at, "type"))
@@ -150,6 +156,9 @@ def main():
                 if kind == "key":
                     qmp.command("send-key", {"keys": [{"type": "qcode", "data": args.key}], "hold-time": 100})
                     qmp._record({"action": "send-key", "key": args.key})
+                elif kind == "powerdown":
+                    qmp.command("system_powerdown")
+                    qmp._record({"action": "system_powerdown (ACPI power button)"})
                 else:
                     for combo in typed:
                         qmp.command("send-key", {"keys": [{"type": "qcode", "data": q} for q in combo], "hold-time": 50})
@@ -174,6 +183,9 @@ def main():
             sample += 1
             if time.monotonic() >= deadline:
                 break
+    except (EOFError, ConnectionError):
+        # QEMU exited while observing, for example after a guest shutdown: not an observer failure.
+        qmp._record({"action": "QMP socket closed (QEMU exited)"})
     finally:
         qmp.close()
 
