@@ -1,0 +1,14 @@
+run=a51-windows-install-smp8 host=windows accel=tcg max=43200s interval=60s key_at=5s smp=8 low_priority=True
+iso sha256=bd4307df32bc8af33b39ccecb1174aeb345386630f89a2b86c7a4e36b55ea650
+answer answer.iso sha256=fa7e8197bc09d0624fee4901857112f47b1843b0dbb1cbcaa52b7d2bbcbfb08a
+code media/firmware/ubuntu-ovmf-2024.02-2ubuntu0.10/OVMF_CODE_4M.ms.fd sha256=1286f2a3217d09b374d05951355d7a561c8bacecd74845c8a1fbb71a48c0de8d vars template media/firmware/ubuntu-ovmf-2024.02-2ubuntu0.10/OVMF_VARS_4M.ms.fd sha256=a9b2b13aba3d4629593913471af7545bd8eef1d414f33cab4c86fff7d5bc09b9
+qemu QEMU emulator version 11.1.0 (v11.1.0-12130-ge470268ff4)
+observer qmp port=59379; operator qmp port=59380 (127.0.0.1)
+command: -accel tcg -machine q35,smm=on -m 4096 -display none -monitor none -net none -qmp tcp:127.0.0.1:59379,server=on,wait=off -serial file:I:/runs/a51-windows-install-smp8/serial.log -drive if=pflash,format=raw,readonly=on,file=I:/media/firmware/ubuntu-ovmf-2024.02-2ubuntu0.10/OVMF_CODE_4M.ms.fd -drive if=pflash,format=raw,file=I:/runs/a51-windows-install-smp8/vars.fd -cpu Haswell -drive file=I:/runs/a51-windows-install-smp8/windows.qcow2,format=qcow2,if=ide,index=2 -smp 8 -global driver=cfi.pflash01,property=secure,value=on -drive file=C:/Temp/RELIVE-media/Windows/windows11-26h2-en-us.iso,media=cdrom,format=raw,readonly=on -drive file=D:/RELIVE-private/W2/a49-answer/answer.iso,media=cdrom,format=raw,readonly=on -qmp tcp:127.0.0.1:59380,server=on,wait=off -boot order=d
+started 2026-12-07T01:51:32Z
+qemu rc=0 ended after 16201 s (wall clock)
+ended 2026-12-07T06:21:33Z
+iso sha256 after=bd4307df32bc8af33b39ccecb1174aeb345386630f89a2b86c7a4e36b55ea650 unchanged
+vars after sha256=ce3a407cb2f0689b1a1849e1cdd73772ac76d61decf0526ed2924382736d5312
+windows.qcow2 bytes=19116785664 sha256=52ac82f5a2ee1e23c6a677f864e6c0cd9607e0fda5101b9a8f03820948a5e6b0
+screenshots: 270 (hashes in captures-sha256.txt)

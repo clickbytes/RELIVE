@@ -1,0 +1,3 @@
+2026-12-07T05:31:17Z system_powerdown (ACPI power button) sent on the operator port: the lock screen was reached at sample 11 (A58-P2 observed); clean shutdown to keep the disk as the W3/W4 base
+2026-12-07T06:20:58Z second system_powerdown: the first one at 05:31:17Z only woke the display (lock screen 05:31 to 05:35), Windows did not shut down
+2026-12-07T06:28:19Z QMP quit (hard stop): two ACPI power-button presses only woke the lock screen and Windows did not shut down. The installed disk therefore ends with an unclean power-off
