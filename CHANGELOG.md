@@ -6,6 +6,8 @@ Newest first. All entries belong to the unreleased 0.1.0 research draft; nothing
 
 ### 2026-12-06
 
+- **A-76, H-R1 and A-77 preregistered.** The machine type, HPET, PIT, legacy PIC and CPU model do not change the two-vCPU reset fault (6 of 6 fault, A-76). H-R1 explains it from the QEMU source: after a reset with the in-kernel controller the second vCPU is not parked and runs the firmware with the first. `lab_boot.py --cold-restarts` (new, with `-no-reboot`) replaces a warm reset with a new QEMU process; A-77 tests it on base v2 with two vCPUs.
+
 - **A-75 and the W3 conclusion.** Installed Windows with the userspace controller and two vCPUs stalls at the boot logo, so two vCPUs cannot be combined with a surviving reset. The working route for Windows on this host is one vCPU (W3.a closed). The two-vCPU fault is documented with a Windows-free reproduction (A-74).
 
 - **A-74 supported: Windows-free reproduction; the fault is the Hyper-V interrupt controller with two vCPUs. A-75 preregistered.** Debian, two vCPUs, reset at 3 s: `kernel-irqchip=on` faulted 2 of 2, `kernel-irqchip=off` passed 2 of 2. A-75 tries installed Windows with the userspace controller.

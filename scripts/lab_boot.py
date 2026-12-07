@@ -116,6 +116,28 @@ def build_command(qemu, accel, machine, mem, port, workdir, code, cpu=None, disk
     return cmd + list(disks) + list(extra)
 
 
+def with_serial(cmd, path):
+    """Return a copy of a QEMU command with its -serial file replaced (one log per cold-restart leg, A-77)."""
+    cmd = list(cmd)
+    i = cmd.index("-serial")
+    cmd[i + 1] = f"file:{posix(path)}"
+    return cmd
+
+
+def shutdown_reason(qmplog):
+    """The reason of the last QMP SHUTDOWN event in an observer log, or None."""
+    reason = None
+    if Path(qmplog).exists():
+        for line in Path(qmplog).read_text(encoding="utf-8", errors="replace").splitlines():
+            try:
+                row = json.loads(line)
+            except ValueError:
+                continue
+            if row.get("event") == "SHUTDOWN":
+                reason = row.get("data", {}).get("reason")
+    return reason
+
+
 def expand(args, root, media):
     """Replace {lab} with the lab volume root and {media} with the host's media directory."""
     root = posix(root).rstrip("/")
@@ -192,6 +214,9 @@ def main(argv=None):
     ap.add_argument("--powerdown-at", type=float, help="observer sends the ACPI power button at this second (A-65)")
     ap.add_argument("--resume-on-pause", action="store_true",
                     help="observer sends QMP cont whenever the VM is paused (A-60 diagnostic)")
+    ap.add_argument("--cold-restarts", type=int, default=0,
+                    help="run QEMU with -no-reboot and start it again on the same overlay and vars after a "
+                         "reset, at most this many times (A-77)")
     ap.add_argument("--send-key-at", type=float)
     ap.add_argument("--key", default="ret")
     args = ap.parse_args(argv)
@@ -240,10 +265,11 @@ def main(argv=None):
         out.close()
         return 1
     shutil.copyfile(vars_src, workdir / "vars.fd")
-    port = free_port()
+    port = cmd_port = free_port()
     cmd = build_command(qemu, accel_arg(accel, args.accel_opts), args.machine, args.mem, port, workdir, code, args.cpu,
                         disk_args(args.disk_if, overlay, args.disk_bootindex),
-                        smp_args(args.smp) + expand(extra, root, host["media_dir"]))
+                        smp_args(args.smp) + expand(extra, root, host["media_dir"])
+                        + (["-no-reboot"] if args.cold_restarts else []))
     version, _ = lab.qemu_info(qemu)
     say(f"run={args.run} host={os_name} accel={accel_arg(accel, args.accel_opts)} duration={args.duration}s interval={args.interval}s "
         f"machine={args.machine} mem={args.mem} cpu={args.cpu or 'default'} smp={args.smp or 'default'} disk_if={args.disk_if} "
@@ -257,48 +283,68 @@ def main(argv=None):
 
     start = time.time()
     say(f"started {time.strftime('%Y-%m-%dT%H:%M:%SZ', time.gmtime(start))}")
-    with open(workdir / "qemu-output.txt", "w", encoding="utf-8") as qout:
-        proc = subprocess.Popen(cmd, stdout=qout, stderr=subprocess.STDOUT)
     obs_rc = None
-    try:
-        if not wait_listening(port, proc):
-            say("QMP did not come up")
-        else:
-            obs = [sys.executable, str(REPO / "scripts" / "qmp_observe.py"), "--tcp", f"127.0.0.1:{port}",
-                   "--output", str(workdir / "captures"), "--duration", str(args.duration),
-                   "--interval", str(args.interval)]
-            if args.send_key_at is not None:
-                obs += ["--send-key-at", str(args.send_key_at), "--key", args.key]
-            if args.key_times:
-                obs += ["--send-key-times", args.key_times, "--key", args.key]
-            if args.probe_registers_from is not None:
-                obs += ["--probe-registers-from", str(args.probe_registers_from)]
-            if args.resume_on_pause:
-                obs += ["--resume-on-pause"]
-            if args.powerdown_at is not None:
-                obs += ["--powerdown-at", str(args.powerdown_at)]
-            if args.reset_at is not None:
-                obs += ["--reset-at", str(args.reset_at)]
-            if args.type_file:
-                obs += ["--type-file", args.type_file, "--type-at", str(args.type_at), "--key", args.key]
-            with open(workdir / "observer.txt", "w", encoding="utf-8") as oout:
-                try:
-                    obs_rc = subprocess.run(obs, stdout=oout, stderr=subprocess.STDOUT,
-                                            timeout=args.duration + 120).returncode
-                except subprocess.TimeoutExpired:
-                    obs_rc = "timeout"
-    finally:
-        quit_sent = proc.poll() is None and qmp_quit(port)
+    for leg in range(args.cold_restarts + 1):
+        remaining = args.duration - (time.time() - start)
+        if leg and remaining < args.interval:
+            break
+        sfx = f"-{leg}" if leg else ""
+        leg_cmd = cmd if not leg else with_serial(cmd, workdir / f"serial{sfx}.log")
+        if leg:
+            port = free_port()
+            leg_cmd = [a.replace(f"tcp:127.0.0.1:{cmd_port}", f"tcp:127.0.0.1:{port}") for a in leg_cmd]
+            say(f"cold restart {leg}: QEMU started again on the same overlay and vars, {round(remaining)} s left")
+        with open(workdir / f"qemu-output{sfx}.txt", "w", encoding="utf-8") as qout:
+            proc = subprocess.Popen(leg_cmd, stdout=qout, stderr=subprocess.STDOUT)
+        leg_start = time.time()
         try:
-            proc.wait(timeout=15)
-        except subprocess.TimeoutExpired:
-            proc.kill()
-            proc.wait()
-            quit_sent = f"{quit_sent}, then killed"
-    qtext = (workdir / "qemu-output.txt").read_text(encoding="utf-8", errors="replace")
-    qtext = " ".join(line for line in qtext.splitlines() if line.strip())
-    say(f"observer rc={obs_rc}; qemu rc={proc.returncode} after {round(time.time() - start)} s (wall clock); "
-        f"quit over QMP={quit_sent}; qemu output: {qtext}")
+            if not wait_listening(port, proc):
+                say("QMP did not come up")
+            else:
+                obs = [sys.executable, str(REPO / "scripts" / "qmp_observe.py"), "--tcp", f"127.0.0.1:{port}",
+                       "--output", str(workdir / f"captures{sfx}"),
+                       "--duration", str(max(args.interval, int(args.duration - (time.time() - start)))),
+                       "--interval", str(args.interval)]
+                if not leg:
+                    if args.send_key_at is not None:
+                        obs += ["--send-key-at", str(args.send_key_at), "--key", args.key]
+                    if args.key_times:
+                        obs += ["--send-key-times", args.key_times, "--key", args.key]
+                    if args.probe_registers_from is not None:
+                        obs += ["--probe-registers-from", str(args.probe_registers_from)]
+                    if args.resume_on_pause:
+                        obs += ["--resume-on-pause"]
+                    if args.powerdown_at is not None:
+                        obs += ["--powerdown-at", str(args.powerdown_at)]
+                    if args.reset_at is not None:
+                        obs += ["--reset-at", str(args.reset_at)]
+                    if args.type_file:
+                        obs += ["--type-file", args.type_file, "--type-at", str(args.type_at), "--key", args.key]
+                with open(workdir / f"observer{sfx}.txt", "w", encoding="utf-8") as oout:
+                    try:
+                        obs_rc = subprocess.run(obs, stdout=oout, stderr=subprocess.STDOUT,
+                                                timeout=args.duration + 120).returncode
+                    except subprocess.TimeoutExpired:
+                        obs_rc = "timeout"
+        finally:
+            quit_sent = proc.poll() is None and qmp_quit(port)
+            try:
+                proc.wait(timeout=15)
+            except subprocess.TimeoutExpired:
+                proc.kill()
+                proc.wait()
+                quit_sent = f"{quit_sent}, then killed"
+        qtext = (workdir / f"qemu-output{sfx}.txt").read_text(encoding="utf-8", errors="replace")
+        qtext = " ".join(line for line in qtext.splitlines() if line.strip())
+        reason = shutdown_reason(workdir / f"captures{sfx}" / "qmp.jsonl")
+        say(f"leg {leg}: observer rc={obs_rc}; qemu rc={proc.returncode} after {round(time.time() - leg_start)} s "
+            f"(run {round(time.time() - start)} s); quit over QMP={quit_sent}; shutdown reason={reason}; "
+            f"qemu output: {qtext}")
+        if leg == 0:
+            say(f"observer rc={obs_rc}; qemu rc={proc.returncode} after {round(time.time() - start)} s (wall clock); "
+                f"quit over QMP={quit_sent}; qemu output: {qtext}")
+        if not (args.cold_restarts and reason and "reset" in reason and not quit_sent):
+            break
     after = sha256(base)
     say(f"base disk sha256 after={after} {'unchanged' if after == before else 'CHANGED'}")
     say(f"vars after sha256={sha256(workdir / 'vars.fd')}")
@@ -311,7 +357,7 @@ def main(argv=None):
         from PIL import Image
     except ImportError:
         Image = None
-    for ppm in sorted((workdir / "captures").glob("screen-*.ppm")):
+    for ppm in sorted(workdir.glob("captures*/screen-*.ppm")):
         if Image is not None:
             Image.open(ppm).save(ppm.with_suffix(".png"))
         stamp = time.strftime("%H:%M:%SZ", time.gmtime(ppm.stat().st_mtime))
