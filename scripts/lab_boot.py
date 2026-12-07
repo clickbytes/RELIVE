@@ -188,6 +188,7 @@ def main(argv=None):
     ap.add_argument("--key-times", help="extra comma-separated seconds for further presses of --key")
     ap.add_argument("--type-file", help="observer types the first line of this file (A-61)")
     ap.add_argument("--type-at", type=float)
+    ap.add_argument("--powerdown-at", type=float, help="observer sends the ACPI power button at this second (A-65)")
     ap.add_argument("--resume-on-pause", action="store_true",
                     help="observer sends QMP cont whenever the VM is paused (A-60 diagnostic)")
     ap.add_argument("--send-key-at", type=float)
@@ -273,6 +274,8 @@ def main(argv=None):
                 obs += ["--probe-registers-from", str(args.probe_registers_from)]
             if args.resume_on_pause:
                 obs += ["--resume-on-pause"]
+            if args.powerdown_at is not None:
+                obs += ["--powerdown-at", str(args.powerdown_at)]
             if args.type_file:
                 obs += ["--type-file", args.type_file, "--type-at", str(args.type_at), "--key", args.key]
             with open(workdir / "observer.txt", "w", encoding="utf-8") as oout:
