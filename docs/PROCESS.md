@@ -128,6 +128,36 @@ One step at a time, each with a preregistration PR before any run and a result P
 11. **C1, C2**: gate review, then close 0.2 or list the remaining gaps.
 12. **V1 to V3**: virtual BIOS-first 0.3, on E3 machines.
 
+### Next ten steps (2026-12-07)
+
+After W2 (A-58). Windows stays Windows 11 as installed: a changed edition or a community-stripped build in the middle of the series would break the comparison, and stripped builds often remove the update path under study. Windows 10/11 IoT Enterprise LTSC is a possible separate question later, not part of these ten.
+
+```mermaid
+flowchart LR
+  S1[1 W3.0 base disk and overlay runner] ==> S2[2 W3.a preregistration]
+  S2 ==> S3[3 W3.a run: login screen, then desktop]
+  S3 ==> S4[4 W3.b shutdown, one factor per run]
+  S4 ==> S5[5 W3.a repeat from a fresh overlay]
+  S5 ==> S6[6 W4.0 inventory on plain firmware under WHPX]
+  S6 ==> S7[7 W4.a boot after the inventory, two repeats]
+  S7 ==> S8[8 I4.b Windows part of the review]
+  S8 ==> S9[9 C1 checklist, C2 close 0.2 or list gaps]
+  S10[10 H4, H5, H6, E4: owner's reboot] -.-> S9
+```
+
+| Step | Node | What and how it ends |
+|---|---|---|
+| 1 | W3.0 | Base disk fixed, overlay support and tests merged |
+| 2 | W3.a | Preregistration PR: prediction, login screen within 5 minutes from an overlay; falsifier, a BSOD, a restart loop or a stall of 15 minutes |
+| 3 | W3.a | Run and result PR. Password typed through QMP, desktop captured or the failure recorded |
+| 4 | W3.b | Shutdown tried once per run. Without a clean shutdown the limit is stated |
+| 5 | W3.a | Second boot from a fresh overlay: two of two, as A-31 and A-32 for Debian |
+| 6 | W4.0 | One run on the plain firmware, since WHPX refuses the SMM build |
+| 7 | W4.a | Inventory, then the Windows loader, two repeats |
+| 8 | I4.b | The Windows boot path and platform identity against primary specifications |
+| 9 | C1, C2 | Checklist against VERSIONS 0.2. The physical gaps (H4 to H6, E4) are listed if they are still open |
+| 10 | H4 to H6, E4 | Needs one reboot by the owner. It runs whenever the owner is ready and is a soft dependency of step 9. N3 (host-native EDK II build) also runs outside the chain |
+
 ## 2. Subtasks (level 4)
 
 Size is a planning estimate, not a measurement: **S** fits in part of a session, **M** takes about one session, **L** is a long unattended run.
@@ -150,7 +180,10 @@ Size is a planning estimate, not a measurement: **S** fits in part of a session,
 | N2.a | Host-native runner in Python for Windows and Linux: the QEMU command from the profile, WHPX/KVM/TCG detection, QMP over TCP on Windows, the same observer | Developer | M | Runner and tests merged |
 | N2.b | Preregister and run new baselines on the D-0006 platform: Debian ordinary boot, Windows Setup screen, one inventory run | Researcher | M | Results recorded |
 | N3.a | Host-native EDK II build: detect the host; on Windows a Visual Studio toolchain at the pinned revision; two clean builds compared | Developer | M | Reproducibility recorded per toolchain |
+| W3.0 | Base disk of A-58 on the lab volume: SHA-256 `629ff737…` recorded, read-only attribute set, never written. Runner support for a qcow2 overlay over a backing file and for `--accel-opts`, with tests | Developer | S | Tests merged; base hash unchanged after the next run |
 | W3.a | Two ordinary offline boots of the installed guest, from fresh overlays | Researcher | S | Two desktop or login screens captured, or the failure recorded |
+| W3.b | Guest shutdown: one factor per run (the ACPI button on the desktop; `shutdown /s` from an answer-file command; keys through QMP). The answer file has no AutoLogon, so the password is typed through QMP and stays outside Git | Researcher | S | A clean shutdown, or the hard stop recorded as a limit |
+| W4.0 | The inventory on the plain firmware under WHPX: does `ReliveInventory` run there, and does the shell then start the Windows loader | Developer, Researcher | S | One run recorded |
 | W4.a | Boot after RELIVE inventory, as in L2 | Developer (UEFI), Researcher | S | Inventory output and the Windows login in one record |
 | I1.a | UEFI specification: FMP, ESRT and capsule update. Source records with version, sections and reading level | Researcher | M | Records in `sources/` |
 | I1.b | SMBIOS reference specification: the platform-identity fields of Types 0, 1 and 2 | Researcher | S | Record in `sources/` |
