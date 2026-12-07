@@ -6,6 +6,8 @@ Newest first. All entries belong to the unreleased 0.1.0 research draft; nothing
 
 ### 2026-12-06
 
+- **A-66 supported: six of six ordinary Windows boots on base v2; A-67 preregistered.** One and two vCPUs reached the lock screen in 10 to 15 s, with no reset and no WHPX fault. Because no run reset, the two-vCPU fault stays untested; A-67 forces a reset (`--reset-at`, new in the observer) on v2.
+
 - **A-64 and A-65 supported: the first Windows 11 desktop on the native lab, a clean shutdown and base v2.**
   - **A-64:** with one vCPU the A-58 disk reached the sign-in at 85 s and the desktop at about 180 s, with the password typed through QMP and logged nowhere.
   - **A-65:** the ACPI power button at the desktop shut Windows down in 20 s, and QEMU exited by itself. The overlay was flattened into `images/windows11-whpx-v2.qcow2` (SHA-256 `25d4e8ea…`, identical to the source chain, `qemu-img check` clean).
