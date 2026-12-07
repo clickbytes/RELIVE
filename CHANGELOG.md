@@ -6,6 +6,8 @@ Newest first. All entries belong to the unreleased 0.1.0 research draft; nothing
 
 ### 2026-12-06
 
+- **A-44 (`-cpu host`)**: refuted; the same frozen boot-manager frame. A-45 changes only the interrupt controller, and A-46 would try the display device. After those, the owner decides.
+
 - **A-43 (Windows Setup screen, key at 2 s)**: refuted. The key reached the prompt, so the DVD boot started, but the screen then stayed on the boot manager's logo for the whole window, with the guest running. A-44 changes only the CPU model to `host`.
 
 - **N2.b, native baselines (A-39 to A-42)**:
