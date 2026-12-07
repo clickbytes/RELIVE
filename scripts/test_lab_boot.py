@@ -52,6 +52,11 @@ class InstallCommandTests(unittest.TestCase):
         more = lab_install.build_install_command("qemu", "tcg", 5001, 5002, Path("/lab/runs/w"),
                                                  Path("/lab/fw/CODE.ms.fd"), Path("C:/m/w.iso"), Path("/tmp/a.iso"), smp=8)
         self.assertEqual(more[more.index("-smp") + 1], "8")
+        plain = lab_install.build_install_command("qemu", "whpx", 5001, 5002, Path("/lab/runs/w"),
+                                                  Path("/lab/fw/CODE.fd"), Path("C:/m/w.iso"), Path("/tmp/a.iso"), smp=1, plain=True)
+        self.assertEqual(plain[plain.index("-machine") + 1], "q35")
+        self.assertNotIn("property=secure,value=on", " ".join(plain))
+        self.assertEqual(plain[plain.index("-smp") + 1], "1")
 
 
 if __name__ == "__main__":

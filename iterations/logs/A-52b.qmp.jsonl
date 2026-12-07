@@ -1,0 +1,90 @@
+{"QMP": {"capabilities": ["oob"], "version": {"package": "v11.1.0-12130-ge470268ff4", "qemu": {"major": 11, "micro": 0, "minor": 1}}}, "elapsed_seconds": 0.001, "wall_utc": "2026-12-07T03:12:38.689Z"}
+{"elapsed_seconds": 0.001, "id": "cmd-3828367769069800", "return": {}, "wall_utc": "2026-12-07T03:12:38.689Z"}
+{"elapsed_seconds": 0.002, "id": "cmd-3828367769693200", "return": {"running": true, "status": "running"}, "wall_utc": "2026-12-07T03:12:38.690Z"}
+{"elapsed_seconds": 0.002, "sample": 0, "status": {"running": true, "status": "running"}, "wall_utc": "2026-12-07T03:12:38.691Z"}
+{"elapsed_seconds": 0.008, "id": "cmd-3828367771029000", "return": {}, "wall_utc": "2026-12-07T03:12:38.697Z"}
+{"elapsed_seconds": 0.008, "sample": 0, "screenshot": "screen-00.ppm", "wall_utc": "2026-12-07T03:12:38.697Z"}
+{"data": {"offset": 0, "qom-path": "/machine/unattached/device[4]/rtc"}, "elapsed_seconds": 2.001, "event": "RTC_CHANGE", "timestamp": {"microseconds": 807495, "seconds": 1796613158}, "wall_utc": "2026-12-07T03:12:40.689Z"}
+{"data": {"offset": 0, "qom-path": "/machine/unattached/device[4]/rtc"}, "elapsed_seconds": 2.001, "event": "RTC_CHANGE", "timestamp": {"microseconds": 456054, "seconds": 1796613159}, "wall_utc": "2026-12-07T03:12:40.689Z"}
+{"elapsed_seconds": 2.001, "id": "cmd-3828369768520800", "return": {}, "wall_utc": "2026-12-07T03:12:40.689Z"}
+{"action": "send-key", "elapsed_seconds": 2.001, "key": "ret", "wall_utc": "2026-12-07T03:12:40.689Z"}
+{"elapsed_seconds": 15.006, "id": "cmd-3828382774008200", "return": {"running": true, "status": "running"}, "wall_utc": "2026-12-07T03:12:53.695Z"}
+{"elapsed_seconds": 15.006, "sample": 1, "status": {"running": true, "status": "running"}, "wall_utc": "2026-12-07T03:12:53.695Z"}
+{"elapsed_seconds": 15.019, "id": "cmd-3828382775066600", "return": {}, "wall_utc": "2026-12-07T03:12:53.707Z"}
+{"elapsed_seconds": 15.019, "sample": 1, "screenshot": "screen-01.ppm", "wall_utc": "2026-12-07T03:12:53.707Z"}
+{"elapsed_seconds": 30.001, "id": "cmd-3828397768575700", "return": {"running": true, "status": "running"}, "wall_utc": "2026-12-07T03:13:08.689Z"}
+{"elapsed_seconds": 30.001, "sample": 2, "status": {"running": true, "status": "running"}, "wall_utc": "2026-12-07T03:13:08.689Z"}
+{"elapsed_seconds": 30.014, "id": "cmd-3828397769637400", "return": {}, "wall_utc": "2026-12-07T03:13:08.703Z"}
+{"elapsed_seconds": 30.015, "sample": 2, "screenshot": "screen-02.ppm", "wall_utc": "2026-12-07T03:13:08.703Z"}
+{"elapsed_seconds": 45.001, "id": "cmd-3828412768969000", "return": {"running": true, "status": "running"}, "wall_utc": "2026-12-07T03:13:23.689Z"}
+{"elapsed_seconds": 45.001, "sample": 3, "status": {"running": true, "status": "running"}, "wall_utc": "2026-12-07T03:13:23.689Z"}
+{"elapsed_seconds": 45.016, "id": "cmd-3828412769955100", "return": {}, "wall_utc": "2026-12-07T03:13:23.705Z"}
+{"elapsed_seconds": 45.017, "sample": 3, "screenshot": "screen-03.ppm", "wall_utc": "2026-12-07T03:13:23.705Z"}
+{"elapsed_seconds": 60.001, "id": "cmd-3828427768928000", "return": {"running": true, "status": "running"}, "wall_utc": "2026-12-07T03:13:38.689Z"}
+{"elapsed_seconds": 60.001, "sample": 4, "status": {"running": true, "status": "running"}, "wall_utc": "2026-12-07T03:13:38.689Z"}
+{"elapsed_seconds": 60.013, "id": "cmd-3828427769958600", "return": {}, "wall_utc": "2026-12-07T03:13:38.701Z"}
+{"elapsed_seconds": 60.013, "sample": 4, "screenshot": "screen-04.ppm", "wall_utc": "2026-12-07T03:13:38.701Z"}
+{"elapsed_seconds": 75.001, "id": "cmd-3828442769173500", "return": {"running": true, "status": "running"}, "wall_utc": "2026-12-07T03:13:53.690Z"}
+{"elapsed_seconds": 75.001, "sample": 5, "status": {"running": true, "status": "running"}, "wall_utc": "2026-12-07T03:13:53.690Z"}
+{"elapsed_seconds": 75.014, "id": "cmd-3828442770048100", "return": {}, "wall_utc": "2026-12-07T03:13:53.703Z"}
+{"elapsed_seconds": 75.014, "sample": 5, "screenshot": "screen-05.ppm", "wall_utc": "2026-12-07T03:13:53.703Z"}
+{"elapsed_seconds": 90.001, "id": "cmd-3828457769080500", "return": {"running": true, "status": "running"}, "wall_utc": "2026-12-07T03:14:08.690Z"}
+{"elapsed_seconds": 90.001, "sample": 6, "status": {"running": true, "status": "running"}, "wall_utc": "2026-12-07T03:14:08.690Z"}
+{"elapsed_seconds": 90.015, "id": "cmd-3828457770172400", "return": {}, "wall_utc": "2026-12-07T03:14:08.703Z"}
+{"elapsed_seconds": 90.015, "sample": 6, "screenshot": "screen-06.ppm", "wall_utc": "2026-12-07T03:14:08.703Z"}
+{"elapsed_seconds": 105.001, "id": "cmd-3828472768899600", "return": {"running": true, "status": "running"}, "wall_utc": "2026-12-07T03:14:23.689Z"}
+{"elapsed_seconds": 105.001, "sample": 7, "status": {"running": true, "status": "running"}, "wall_utc": "2026-12-07T03:14:23.689Z"}
+{"elapsed_seconds": 105.014, "id": "cmd-3828472769822000", "return": {}, "wall_utc": "2026-12-07T03:14:23.702Z"}
+{"elapsed_seconds": 105.014, "sample": 7, "screenshot": "screen-07.ppm", "wall_utc": "2026-12-07T03:14:23.702Z"}
+{"elapsed_seconds": 120.001, "id": "cmd-3828487769181300", "return": {"running": true, "status": "running"}, "wall_utc": "2026-12-07T03:14:38.690Z"}
+{"elapsed_seconds": 120.001, "sample": 8, "status": {"running": true, "status": "running"}, "wall_utc": "2026-12-07T03:14:38.690Z"}
+{"elapsed_seconds": 120.013, "id": "cmd-3828487770041200", "return": {}, "wall_utc": "2026-12-07T03:14:38.702Z"}
+{"elapsed_seconds": 120.014, "sample": 8, "screenshot": "screen-08.ppm", "wall_utc": "2026-12-07T03:14:38.702Z"}
+{"elapsed_seconds": 135.001, "id": "cmd-3828502769272600", "return": {"running": true, "status": "running"}, "wall_utc": "2026-12-07T03:14:53.690Z"}
+{"elapsed_seconds": 135.002, "sample": 9, "status": {"running": true, "status": "running"}, "wall_utc": "2026-12-07T03:14:53.690Z"}
+{"elapsed_seconds": 135.014, "id": "cmd-3828502770284600", "return": {}, "wall_utc": "2026-12-07T03:14:53.703Z"}
+{"elapsed_seconds": 135.015, "sample": 9, "screenshot": "screen-09.ppm", "wall_utc": "2026-12-07T03:14:53.703Z"}
+{"elapsed_seconds": 150.001, "id": "cmd-3828517769391200", "return": {"running": true, "status": "running"}, "wall_utc": "2026-12-07T03:15:08.690Z"}
+{"elapsed_seconds": 150.002, "sample": 10, "status": {"running": true, "status": "running"}, "wall_utc": "2026-12-07T03:15:08.690Z"}
+{"elapsed_seconds": 150.014, "id": "cmd-3828517770274500", "return": {}, "wall_utc": "2026-12-07T03:15:08.702Z"}
+{"elapsed_seconds": 150.014, "sample": 10, "screenshot": "screen-10.ppm", "wall_utc": "2026-12-07T03:15:08.702Z"}
+{"elapsed_seconds": 165.001, "id": "cmd-3828532768859200", "return": {"running": true, "status": "running"}, "wall_utc": "2026-12-07T03:15:23.689Z"}
+{"elapsed_seconds": 165.001, "sample": 11, "status": {"running": true, "status": "running"}, "wall_utc": "2026-12-07T03:15:23.689Z"}
+{"elapsed_seconds": 165.013, "id": "cmd-3828532769792100", "return": {}, "wall_utc": "2026-12-07T03:15:23.702Z"}
+{"elapsed_seconds": 165.013, "sample": 11, "screenshot": "screen-11.ppm", "wall_utc": "2026-12-07T03:15:23.702Z"}
+{"elapsed_seconds": 180.001, "id": "cmd-3828547768676500", "return": {"running": true, "status": "running"}, "wall_utc": "2026-12-07T03:15:38.689Z"}
+{"elapsed_seconds": 180.001, "sample": 12, "status": {"running": true, "status": "running"}, "wall_utc": "2026-12-07T03:15:38.689Z"}
+{"elapsed_seconds": 180.013, "id": "cmd-3828547769670800", "return": {}, "wall_utc": "2026-12-07T03:15:38.701Z"}
+{"elapsed_seconds": 180.013, "sample": 12, "screenshot": "screen-12.ppm", "wall_utc": "2026-12-07T03:15:38.702Z"}
+{"elapsed_seconds": 195.001, "id": "cmd-3828562768525400", "return": {"running": true, "status": "running"}, "wall_utc": "2026-12-07T03:15:53.689Z"}
+{"elapsed_seconds": 195.001, "sample": 13, "status": {"running": true, "status": "running"}, "wall_utc": "2026-12-07T03:15:53.689Z"}
+{"elapsed_seconds": 195.018, "id": "cmd-3828562769579100", "return": {}, "wall_utc": "2026-12-07T03:15:53.706Z"}
+{"elapsed_seconds": 195.018, "sample": 13, "screenshot": "screen-13.ppm", "wall_utc": "2026-12-07T03:15:53.706Z"}
+{"elapsed_seconds": 210.001, "id": "cmd-3828577769375900", "return": {"running": true, "status": "running"}, "wall_utc": "2026-12-07T03:16:08.690Z"}
+{"elapsed_seconds": 210.002, "sample": 14, "status": {"running": true, "status": "running"}, "wall_utc": "2026-12-07T03:16:08.690Z"}
+{"elapsed_seconds": 210.016, "id": "cmd-3828577770404300", "return": {}, "wall_utc": "2026-12-07T03:16:08.704Z"}
+{"elapsed_seconds": 210.016, "sample": 14, "screenshot": "screen-14.ppm", "wall_utc": "2026-12-07T03:16:08.704Z"}
+{"elapsed_seconds": 225.001, "id": "cmd-3828592769181700", "return": {"running": true, "status": "running"}, "wall_utc": "2026-12-07T03:16:23.690Z"}
+{"elapsed_seconds": 225.001, "sample": 15, "status": {"running": true, "status": "running"}, "wall_utc": "2026-12-07T03:16:23.690Z"}
+{"elapsed_seconds": 225.015, "id": "cmd-3828592770223000", "return": {}, "wall_utc": "2026-12-07T03:16:23.703Z"}
+{"elapsed_seconds": 225.015, "sample": 15, "screenshot": "screen-15.ppm", "wall_utc": "2026-12-07T03:16:23.703Z"}
+{"elapsed_seconds": 240.001, "id": "cmd-3828607769163200", "return": {"running": true, "status": "running"}, "wall_utc": "2026-12-07T03:16:38.690Z"}
+{"elapsed_seconds": 240.001, "sample": 16, "status": {"running": true, "status": "running"}, "wall_utc": "2026-12-07T03:16:38.690Z"}
+{"elapsed_seconds": 240.015, "id": "cmd-3828607770026700", "return": {}, "wall_utc": "2026-12-07T03:16:38.703Z"}
+{"elapsed_seconds": 240.015, "sample": 16, "screenshot": "screen-16.ppm", "wall_utc": "2026-12-07T03:16:38.704Z"}
+{"elapsed_seconds": 255.001, "id": "cmd-3828622768886500", "return": {"running": true, "status": "running"}, "wall_utc": "2026-12-07T03:16:53.689Z"}
+{"elapsed_seconds": 255.001, "sample": 17, "status": {"running": true, "status": "running"}, "wall_utc": "2026-12-07T03:16:53.690Z"}
+{"elapsed_seconds": 255.016, "id": "cmd-3828622769948700", "return": {}, "wall_utc": "2026-12-07T03:16:53.704Z"}
+{"elapsed_seconds": 255.016, "sample": 17, "screenshot": "screen-17.ppm", "wall_utc": "2026-12-07T03:16:53.704Z"}
+{"elapsed_seconds": 270.001, "id": "cmd-3828637769089200", "return": {"running": true, "status": "running"}, "wall_utc": "2026-12-07T03:17:08.690Z"}
+{"elapsed_seconds": 270.001, "sample": 18, "status": {"running": true, "status": "running"}, "wall_utc": "2026-12-07T03:17:08.690Z"}
+{"elapsed_seconds": 270.017, "id": "cmd-3828637770202500", "return": {}, "wall_utc": "2026-12-07T03:17:08.706Z"}
+{"elapsed_seconds": 270.017, "sample": 18, "screenshot": "screen-18.ppm", "wall_utc": "2026-12-07T03:17:08.706Z"}
+{"elapsed_seconds": 285.001, "id": "cmd-3828652768689800", "return": {"running": true, "status": "running"}, "wall_utc": "2026-12-07T03:17:23.689Z"}
+{"elapsed_seconds": 285.001, "sample": 19, "status": {"running": true, "status": "running"}, "wall_utc": "2026-12-07T03:17:23.689Z"}
+{"elapsed_seconds": 285.013, "id": "cmd-3828652769699300", "return": {}, "wall_utc": "2026-12-07T03:17:23.702Z"}
+{"elapsed_seconds": 285.013, "sample": 19, "screenshot": "screen-19.ppm", "wall_utc": "2026-12-07T03:17:23.702Z"}
+{"elapsed_seconds": 300.002, "id": "cmd-3828667769301400", "return": {"running": true, "status": "running"}, "wall_utc": "2026-12-07T03:17:38.690Z"}
+{"elapsed_seconds": 300.002, "sample": 20, "status": {"running": true, "status": "running"}, "wall_utc": "2026-12-07T03:17:38.690Z"}
+{"elapsed_seconds": 300.014, "id": "cmd-3828667770437300", "return": {}, "wall_utc": "2026-12-07T03:17:38.702Z"}
+{"elapsed_seconds": 300.014, "sample": 20, "screenshot": "screen-20.ppm", "wall_utc": "2026-12-07T03:17:38.702Z"}

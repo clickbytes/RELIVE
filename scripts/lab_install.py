@@ -14,7 +14,7 @@ disc as read-only CDs, -boot order=d, and a new writable qcow2 disk on the lab v
 - The window is --max seconds (the D-0003 bound of 12 h is 43200). The run ends when QEMU exits.
 
     python scripts/lab_install.py RUN --iso PATH --iso-sha256 HEX --answer PATH --max S
-        [--interval 60] [--key-at 5] [--accel tcg|whpx|auto] [--smp 2] [--low-priority] [--key-times 2,3,4]
+        [--interval 60] [--key-at 5] [--accel tcg|whpx|auto] [--smp 2] [--plain-firmware] [--low-priority] [--key-times 2,3,4]
 
 --smp N gives the guest N virtual processors. Under TCG each one is a host thread, so more of them
 use more host cores (A-49 used 2 of 16 logical processors). --low-priority starts QEMU with the
@@ -34,15 +34,19 @@ import lab_boot  # noqa: E402
 FW = "media/firmware/ubuntu-ovmf-2024.02-2ubuntu0.10"
 CODE = f"{FW}/OVMF_CODE_4M.ms.fd"
 VARS = f"{FW}/OVMF_VARS_4M.ms.fd"
+PLAIN_CODE = f"{FW}/OVMF_CODE_4M.fd"
+PLAIN_VARS = f"{FW}/OVMF_VARS_4M.fd"
 DISK_GIB = 64
 
 
-def build_install_command(qemu, accel, port, control_port, workdir, code, iso, answer, smp=2):
+def build_install_command(qemu, accel, port, control_port, workdir, code, iso, answer, smp=2, plain=False):
+    """plain=True: the plain firmware without SMM or Secure Boot (the only kind WHPX accepts)."""
     workdir = Path(workdir)
+    secure = [] if plain else ["-global", "driver=cfi.pflash01,property=secure,value=on"]
     cmd = lab_boot.build_command(
-        qemu, accel, "q35,smm=on", 4096, port, workdir, code, "Haswell",
+        qemu, accel, "q35" if plain else "q35,smm=on", 4096, port, workdir, code, "Haswell",
         disks=["-drive", f"file={lab_boot.posix(workdir / 'windows.qcow2')},format=qcow2,if=ide,index=2"],
-        extra=["-smp", str(smp), "-global", "driver=cfi.pflash01,property=secure,value=on",
+        extra=["-smp", str(smp), *secure,
                "-drive", f"file={lab_boot.posix(iso)},media=cdrom,format=raw,readonly=on",
                "-drive", f"file={lab_boot.posix(answer)},media=cdrom,format=raw,readonly=on",
                "-qmp", f"tcp:127.0.0.1:{control_port},server=on,wait=off",
@@ -63,6 +67,8 @@ def main(argv=None):
     ap.add_argument("--accel", default="tcg", choices=["auto"] + sorted(lab.ACCELERATORS))
     ap.add_argument("--key-times", help="extra comma-separated seconds for further `ret` presses")
     ap.add_argument("--smp", type=int, default=2)
+    ap.add_argument("--plain-firmware", action="store_true",
+                    help="plain OVMF without SMM or Secure Boot (needed for --accel whpx)")
     ap.add_argument("--low-priority", action="store_true")
     args = ap.parse_args(argv)
 
@@ -87,7 +93,8 @@ def main(argv=None):
     qemu = os.path.expanduser(host["qemu"])
     qemu_img = os.path.expanduser(host["qemu_img"])
     accel = lab_boot.choose_accel(qemu, host, args.accel)
-    code, vars_src = root / CODE, root / VARS
+    code_rel, vars_rel = (PLAIN_CODE, PLAIN_VARS) if args.plain_firmware else (CODE, VARS)
+    code, vars_src = root / code_rel, root / vars_rel
 
     workdir.mkdir(parents=True)
     out = open(workdir / "run-output.txt", "w", encoding="utf-8", newline="\n")
@@ -102,12 +109,12 @@ def main(argv=None):
     import shutil
     shutil.copyfile(vars_src, workdir / "vars.fd")
     port, control_port = lab_boot.free_port(), lab_boot.free_port()
-    cmd = build_install_command(qemu, accel, port, control_port, workdir, code, iso, answer, args.smp)
+    cmd = build_install_command(qemu, accel, port, control_port, workdir, code, iso, answer, args.smp, args.plain_firmware)
     version, _ = lab.qemu_info(qemu)
     say(f"run={args.run} host={os_name} accel={accel} max={args.max}s interval={args.interval}s key_at={args.key_at}s smp={args.smp} low_priority={args.low_priority}")
     say(f"iso sha256={iso_before}")
     say(f"answer {answer.name} sha256={lab_boot.sha256(answer)}")
-    say(f"code {CODE} sha256={lab_boot.sha256(code)} vars template {VARS} sha256={lab_boot.sha256(vars_src)}")
+    say(f"code {code_rel} sha256={lab_boot.sha256(code)} vars template {vars_rel} sha256={lab_boot.sha256(vars_src)}")
     say(f"qemu {version}")
     say(f"observer qmp port={port}; operator qmp port={control_port} (127.0.0.1)")
     say("command: " + " ".join(cmd[1:]))
