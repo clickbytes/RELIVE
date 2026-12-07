@@ -1,0 +1,33 @@
+overlay overlay.qcow2: format=qcow2 backing=I:/images/windows11-whpx-v2.qcow2 (the base disk)
+run=a68c1b host=windows accel=whpx,kernel-irqchip=on duration=90s interval=5s machine=q35 mem=4096 cpu=host smp=2 disk_if=ide disk_bootindex=none
+lab volume RELIVE-LAB at I:/; workdir runs/a68c1b
+base disk images/windows11-whpx-v2.qcow2 sha256=25d4e8ea7fed4118be9e213f5d7752ecbc28aa53301867a86aef90a24866eadc, read-only attribute set (opened only as the overlay's backing file)
+vars source images/windows11-whpx-v2.vars.fd sha256=2b82bfd6d57af1a8aae6c205bfc3ba390455adc7741dbbbe3b927a27a5140528, read-only attribute set
+firmware code media/firmware/ubuntu-ovmf-2024.02-2ubuntu0.10/OVMF_CODE_4M.fd sha256=ad23261d43116abc3747d59a7837fbf578c9586a8993f4eeba064cd07eccb083
+qemu QEMU emulator version 11.1.0 (v11.1.0-12130-ge470268ff4)
+command: -accel whpx,kernel-irqchip=on -machine q35 -m 4096 -display none -monitor none -net none -qmp tcp:127.0.0.1:57722,server=on,wait=off -serial file:I:/runs/a68c1b/serial.log -drive if=pflash,format=raw,readonly=on,file=I:/media/firmware/ubuntu-ovmf-2024.02-2ubuntu0.10/OVMF_CODE_4M.fd -drive if=pflash,format=raw,file=I:/runs/a68c1b/vars.fd -cpu host -drive if=ide,format=qcow2,file=I:/runs/a68c1b/overlay.qcow2 -smp 2
+started 2026-12-07T14:19:19Z
+observer rc=0; qemu rc=0 after 91 s (wall clock); quit over QMP=True; qemu output: qemu-system-x86_64.exe: -accel whpx,kernel-irqchip=on: warning: WHPX: Failed to get performance monitoring features, hr=80370300 qemu-system-x86_64.exe: warning: Ignoring request for interrupt vector 0 qemu-system-x86_64.exe: WHPX: Unexpected VP exit code 4
+base disk sha256 after=25d4e8ea7fed4118be9e213f5d7752ecbc28aa53301867a86aef90a24866eadc unchanged
+vars after sha256=5caa50103a311a5fa7b081e8a55e14d91afeb3bea51be55c40dcd6105acf06bb
+serial sha256=30a3d7be65b4d15946c69d7167d968423cd735632c3b87f288eb8db547a963a8 qmp log sha256=6df3768508bba1b8bf409f5b034dfef99bba6e44eae6b28d221838787685ae3b
+--- screenshots (sample, PPM sha256, wall-clock file time); a PNG copy is written next to each
+screen-00 d4e96a65fd4f8e97bc1d762fc90cf2593bc2efb53a3125a72502fdae0f09395c 14:19:20Z
+screen-01 e18272ba362b79a18b65c2049be26114a043de779d2037873d36d5bcae9de2ec 14:19:25Z
+screen-02 d4e96a65fd4f8e97bc1d762fc90cf2593bc2efb53a3125a72502fdae0f09395c 14:19:30Z
+screen-03 dd029c24505cd47de01257ba768d12916bcce838f4f984000f45cb6b149f5bb5 14:19:35Z
+screen-04 dd029c24505cd47de01257ba768d12916bcce838f4f984000f45cb6b149f5bb5 14:19:40Z
+screen-05 dd029c24505cd47de01257ba768d12916bcce838f4f984000f45cb6b149f5bb5 14:19:45Z
+screen-06 dd029c24505cd47de01257ba768d12916bcce838f4f984000f45cb6b149f5bb5 14:19:50Z
+screen-07 dd029c24505cd47de01257ba768d12916bcce838f4f984000f45cb6b149f5bb5 14:19:55Z
+screen-08 dd029c24505cd47de01257ba768d12916bcce838f4f984000f45cb6b149f5bb5 14:20:00Z
+screen-09 dd029c24505cd47de01257ba768d12916bcce838f4f984000f45cb6b149f5bb5 14:20:05Z
+screen-10 dd029c24505cd47de01257ba768d12916bcce838f4f984000f45cb6b149f5bb5 14:20:10Z
+screen-11 dd029c24505cd47de01257ba768d12916bcce838f4f984000f45cb6b149f5bb5 14:20:15Z
+screen-12 dd029c24505cd47de01257ba768d12916bcce838f4f984000f45cb6b149f5bb5 14:20:20Z
+screen-13 dd029c24505cd47de01257ba768d12916bcce838f4f984000f45cb6b149f5bb5 14:20:25Z
+screen-14 dd029c24505cd47de01257ba768d12916bcce838f4f984000f45cb6b149f5bb5 14:20:30Z
+screen-15 dd029c24505cd47de01257ba768d12916bcce838f4f984000f45cb6b149f5bb5 14:20:35Z
+screen-16 dd029c24505cd47de01257ba768d12916bcce838f4f984000f45cb6b149f5bb5 14:20:40Z
+screen-17 dd029c24505cd47de01257ba768d12916bcce838f4f984000f45cb6b149f5bb5 14:20:45Z
+screen-18 dd029c24505cd47de01257ba768d12916bcce838f4f984000f45cb6b149f5bb5 14:20:50Z
