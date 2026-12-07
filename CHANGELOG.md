@@ -6,6 +6,8 @@ Newest first. All entries belong to the unreleased 0.1.0 research draft; nothing
 
 ### 2026-12-06
 
+- **D-0007 accepted: two-vCPU Windows uses cold restarts; no patched QEMU.** The owner chose the workaround ("zostań przy obejściu, zanotuj wszystko w repo"). The decision records H-R1, the source fix as understood (not built), the minimal reproduction for an upstream report (not filed), and that Debian is not reset under WHPX. S-0018 gets an addendum on the reset path and the related reports.
+
 - **A-78 inconclusive (runner defect, fixed), A-79 supported: Windows restarts itself with two vCPUs.** After sign-in, Win+X, U, R restarted Windows; `--cold-restarts` (now `-action reboot=shutdown,shutdown=pause` with the observer's `--stop-on-shutdown`) started QEMU again and Windows reached the lock screen at 15 s, 2 of 2, with no WHPX fault. New observer option `--key-sequence`.
 
 - **A-77 supported: two-vCPU Windows works with cold restarts.** With `--cold-restarts` (QEMU `-no-reboot` and a new QEMU process after each reset), base v2 with two vCPUs survived a forced reset and reached the lock screen again at 15 s, 2 of 2, with no WHPX fault (a warm reset faulted 4 of 4 in A-67).
