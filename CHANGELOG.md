@@ -6,6 +6,8 @@ Newest first. All entries belong to the unreleased 0.1.0 research draft; nothing
 
 ### 2026-12-06
 
+- **A-70: P2 falsified; A-71 preregistered.** The Debian reset abort (exit code 3) occurs with virtio and IDE, 2048 and 4096 MiB alike. A-71 resets an idle Debian guest at 90 s with one and two vCPUs.
+
 - **A-69: both predictions falsified, a different failure; A-70 preregistered.** A forced reset on the Debian image ended QEMU with exit code 3 (an `abort()` on Windows) in all three runs, one and two vCPUs, with no WHPX exit-4 message. A-70 separates the disk bus and the memory size.
 
 - **A-68: P1 falsified (all nine runs fault); A-69 preregistered.** CPU model `host`, `x2apic=off` and the topology do not remove the two-vCPU reset fault. The register dump shows both vCPUs in early firmware code (PCI configuration ports) after the reset, not in the reset vector. A-69 repeats the forced reset with the Debian image.
