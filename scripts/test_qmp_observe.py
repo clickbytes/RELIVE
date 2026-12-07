@@ -14,3 +14,15 @@ class ResumeTests(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class PasswordKeyTests(unittest.TestCase):
+    def test_capitals_hold_shift_and_lowercase_digits_and_dash_map_to_qcodes(self):
+        self.assertEqual(qmp_observe.password_key_steps("Rl-a1"),
+                         [["shift", "r"], ["l"], ["minus"], ["a"], ["1"]])
+
+    def test_other_characters_are_refused(self):
+        with self.assertRaises(ValueError):
+            qmp_observe.password_key_steps("ab c")
+        with self.assertRaises(ValueError):
+            qmp_observe.password_key_steps("x!")
