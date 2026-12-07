@@ -161,6 +161,7 @@ Every claim, question, decision and iteration has a stable ID and is never delet
 | [D-0004](decisions/D-0004.md) | Physical read-only experiments on the owner's PC with a dedicated USB stick | accepted |
 | [D-0005](decisions/D-0005.md) | Emulated machines: QEMU/OVMF machine profiles, including a twin of the owner's PC | accepted |
 | [D-0006](decisions/D-0006.md) | Lab environment: host-native QEMU with hardware acceleration, VM images on the lab USB disk, host-native builds | accepted |
+| [D-0007](decisions/D-0007.md) | Two-vCPU Windows under WHPX: cold restarts instead of warm resets; no patched QEMU | accepted |
 | [I-0001](iterations/I-0001.md) | Model the minimal maintenance state machine (Q-0001) | open |
 | [I-0002](iterations/I-0002.md) | Read-only UEFI inventory in controlled OVMF configurations (Q-0001) | in progress |
 | I-0003 | Reserved for the virtual BIOS-first 0.3 iteration (Q-0002, Q-0006) | not opened |
