@@ -17,7 +17,7 @@ the host's media directory from the profile.
     python scripts/lab_boot.py RUN --base REL --base-sha256 HEX --vars REL --code REL --duration S
         [--interval 15] [--machine q35] [--mem 2048] [--cpu MODEL] [--disk-if virtio]
         [--disk-bootindex N] [--accel auto|whpx|kvm|tcg] [--accel-opts K=V,...] [--send-key-at S [--key QCODE]]
-        [--probe-registers-from S]
+        [--probe-registers-from S] [--key-times 2,3,4]
 
 --accel-opts appends accelerator properties, for example `kernel-irqchip=on` for WHPX, which in
 QEMU 11.1 reads kernel-irqchip from the accelerator and not from -machine (see the WHPX review in
@@ -157,6 +157,7 @@ def main(argv=None):
     ap.add_argument("--accel", default="auto", choices=["auto"] + sorted(lab.ACCELERATORS))
     ap.add_argument("--accel-opts", help="accelerator properties, e.g. kernel-irqchip=on")
     ap.add_argument("--probe-registers-from", type=float)
+    ap.add_argument("--key-times", help="extra comma-separated seconds for further presses of --key")
     ap.add_argument("--send-key-at", type=float)
     ap.add_argument("--key", default="ret")
     args = ap.parse_args(argv)
@@ -224,6 +225,8 @@ def main(argv=None):
                    "--interval", str(args.interval)]
             if args.send_key_at is not None:
                 obs += ["--send-key-at", str(args.send_key_at), "--key", args.key]
+            if args.key_times:
+                obs += ["--send-key-times", args.key_times, "--key", args.key]
             if args.probe_registers_from is not None:
                 obs += ["--probe-registers-from", str(args.probe_registers_from)]
             with open(workdir / "observer.txt", "w", encoding="utf-8") as oout:

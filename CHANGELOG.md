@@ -6,6 +6,11 @@ Newest first. All entries belong to the unreleased 0.1.0 research draft; nothing
 
 ### 2026-12-06
 
+- **A-56 result; A-57 preregistered**:
+  - Under WHPX, Debian boots to its login prompt with two vCPUs, both with QEMU's APIC and with the Hyper-V APIC. The two-vCPU stall is therefore not independent of the guest.
+  - The four Windows runs did not boot the DVD, because the single key missed the prompt, so they are inconclusive.
+  - A-57 repeats them with repeated keys (`lab_boot.py --key-times`).
+
 - **WHPX review; A-55 refuted; A-56 preregistered**:
   - QEMU 11.1 treats this Windows 10 host (build 19044) as a legacy WHPX host, which every WHPX run's warning showed. So all two-vCPU Windows runs used QEMU's userspace APIC and no Hyper-V enlightenments.
   - A-45 and A-52d did not apply the factors they named: `kernel-irqchip` is an accelerator property, and `hv-*` flags are KVM-only.
