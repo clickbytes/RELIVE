@@ -72,6 +72,27 @@ class Qmp:
         self.sock.close()
 
 
+LOWER = set("abcdefghijklmnopqrstuvwxyz")
+DIGITS = set("0123456789")
+SPECIAL = {"-": "minus"}
+
+
+def password_key_steps(text):
+    """QMP qcode steps for text made of letters, digits and '-': one list of qcodes per character,
+    with shift held for capitals. Any other character is refused, so nothing is typed by accident."""
+    steps = []
+    for ch in text:
+        if ch in LOWER or ch in DIGITS:
+            steps.append([ch])
+        elif ch.lower() in LOWER:
+            steps.append(["shift", ch.lower()])
+        elif ch in SPECIAL:
+            steps.append([SPECIAL[ch]])
+        else:
+            raise ValueError("character outside letters, digits and '-' is not typed")
+    return steps
+
+
 def should_resume(status, enabled):
     """True if the observer should send `cont`: resuming was asked for and the VM is paused."""
     return bool(enabled) and status.get("status") == "paused"
@@ -88,6 +109,9 @@ def main():
     parser.add_argument("--send-key-at", type=float, help="send one QMP qcode at this elapsed second")
     parser.add_argument("--key", default="ret", help="QMP qcode for the single optional key event")
     parser.add_argument("--send-key-times", help="comma-separated elapsed seconds, one qcode key press at each")
+    parser.add_argument("--type-file", type=Path,
+                        help="type the first line of this file as key presses (a password: never logged, only its length)")
+    parser.add_argument("--type-at", type=float, help="elapsed second at which --type-file is typed")
     parser.add_argument("--resume-on-pause", action="store_true",
                         help="at each sample, send QMP cont if the VM is paused, and record it (A-60)")
     parser.add_argument("--probe-registers-from", type=float,
@@ -100,21 +124,37 @@ def main():
     key_times = [] if args.send_key_at is None else [args.send_key_at]
     if args.send_key_times:
         key_times += [float(t) for t in args.send_key_times.split(",")]
-    key_times = sorted(key_times)
     if any(not 0 <= t <= args.duration for t in key_times):
         parser.error("every key time must fall within the observation window")
+    if (args.type_file is None) != (args.type_at is None):
+        parser.error("--type-file and --type-at go together")
+    if args.type_at is not None and not 0 <= args.type_at <= args.duration:
+        parser.error("type-at must fall within the observation window")
+    typed = None
+    events = [(t, "key") for t in key_times]
+    if args.type_file is not None:
+        typed = password_key_steps(args.type_file.read_text(encoding="ascii").split(chr(10))[0])
+        events.append((args.type_at, "type"))
+    events.sort()
     args.output.mkdir(parents=True, exist_ok=True)
     qmp = Qmp(args.socket, args.output / "qmp.jsonl", tcp=args.tcp)
     try:
         deadline = time.monotonic() + args.duration
-        pending = [qmp.started + t for t in key_times]
+        pending = [(qmp.started + t, kind) for t, kind in events]
         sample = 0
         while True:
             target = qmp.started + min(sample * args.interval, args.duration)
-            if pending and pending[0] <= target:
-                time.sleep(max(0, pending.pop(0) - time.monotonic()))
-                qmp.command("send-key", {"keys": [{"type": "qcode", "data": args.key}], "hold-time": 100})
-                qmp._record({"action": "send-key", "key": args.key})
+            if pending and pending[0][0] <= target:
+                when, kind = pending.pop(0)
+                time.sleep(max(0, when - time.monotonic()))
+                if kind == "key":
+                    qmp.command("send-key", {"keys": [{"type": "qcode", "data": args.key}], "hold-time": 100})
+                    qmp._record({"action": "send-key", "key": args.key})
+                else:
+                    for combo in typed:
+                        qmp.command("send-key", {"keys": [{"type": "qcode", "data": q} for q in combo], "hold-time": 50})
+                        time.sleep(0.15)
+                    qmp._record({"action": "typed", "characters": len(typed)})
                 continue
             time.sleep(max(0, target - time.monotonic()))
             status = qmp.command("query-status")
