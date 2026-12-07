@@ -6,6 +6,12 @@ Newest first. All entries belong to the unreleased 0.1.0 research draft; nothing
 
 ### 2026-12-06
 
+- **A-64 and A-65 supported: the first Windows 11 desktop on the native lab, a clean shutdown and base v2.**
+  - **A-64:** with one vCPU the A-58 disk reached the sign-in at 85 s and the desktop at about 180 s, with the password typed through QMP and logged nowhere.
+  - **A-65:** the ACPI power button at the desktop shut Windows down in 20 s, and QEMU exited by itself. The overlay was flattened into `images/windows11-whpx-v2.qcow2` (SHA-256 `25d4e8ea…`, identical to the source chain, `qemu-img check` clean).
+  - **Observer:** `scripts/qmp_observe.py` and `scripts/lab_boot.py` got `--powerdown-at`, and the observer now ends normally when QEMU exits.
+  - **Docs:** `lab/README.md`, README, TODO and PROCESS describe the route and the open fault with two vCPUs. Next: A-66, ordinary boots of v2.
+
 - **A-63 supported, A-64 preregistered.** Four boots of the A-58 base with one vCPU passed the servicing reset without the WHPX fault and reached the lock screen at 85 s. A-64 runs the first sign-in with one vCPU.
 
 - **A-62 inconclusive.** The guest's servicing reset ended in WHPX exit code 4 again, and every QMP `cont` faulted at once. That is 2 of 4 boots of the A-58 base so far.

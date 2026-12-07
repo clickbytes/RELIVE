@@ -37,7 +37,9 @@ On the lab's Windows 10 host (build 19044), QEMU 11.1 runs WHPX on its *legacy-h
 | `-smp 2` | Setup refuses one vCPU ("two or more cores") |
 | `ret` repeated in the first seconds (`--key-times`) | One key at a fixed time misses the DVD prompt when the host is busy |
 
-Linux guests (Debian 13) boot with two vCPUs in either APIC mode (A-56e, A-56f). A Windows guest under WHPX with these settings **does not shut down on the ACPI power button** (A-58). Stop it with QMP `quit`, and expect the disk to have had an unclean power-off. Run disks from overlays.
+Linux guests (Debian 13) boot with two vCPUs in either APIC mode (A-56e, A-56f). A Windows guest under WHPX with these settings **does not shut down on the ACPI power button at the lock screen** (A-58), but it does at the desktop (A-65). Run disks from overlays.
+
+**Base v2.** A-64 and A-65 showed that with `-smp 1` the first sign-in and an ACPI shutdown at the desktop work. The settled disk is `images/windows11-whpx-v2.qcow2` (SHA-256 `25d4e8ea7fed4118be9e213f5d7752ecbc28aa53301867a86aef90a24866eadc`), with its variables `images/windows11-whpx-v2.vars.fd` (`2b82bfd6d57af1a8aae6c205bfc3ba390455adc7741dbbbe3b927a27a5140528`). Use it as the base of W3 and W4. With `-smp 1` the guest is slow (lock screen at about 85 s). With two vCPUs the servicing reset faulted in two of four boots of the A-58 base (A-59, A-62: WHPX exit code 4, after which QMP `cont` faults again at once). Do not use `--resume-on-pause`. To type a password, use `scripts/qmp_observe.py --type-file` (through `lab_boot.py`), which logs only the number of characters. `--powerdown-at` sends the ACPI power button, which shuts Windows down at the desktop but not at the lock screen.
 
 The installed Windows disk of A-58 (`runs/a58-windows-install-whpx-irqchip/windows.qcow2`, SHA-256 `629ff737c073104bf3c46a8e40612cd755b42aa2f947b464522f3e4202bc31ea`, variables `57726b09…`) is the base for W3 and W4. It stays on the lab volume and is never committed.
 
