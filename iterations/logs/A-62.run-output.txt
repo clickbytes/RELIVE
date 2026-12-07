@@ -1,0 +1,75 @@
+overlay overlay.qcow2: format=qcow2 backing=I:/runs/a58-windows-install-whpx-irqchip/windows.qcow2 (the base disk)
+run=a62-w3a-signin host=windows accel=whpx,kernel-irqchip=on duration=300s interval=5s machine=q35 mem=4096 cpu=Haswell smp=2 disk_if=ide disk_bootindex=none
+lab volume RELIVE-LAB at I:/; workdir runs/a62-w3a-signin
+base disk runs/a58-windows-install-whpx-irqchip/windows.qcow2 sha256=629ff737c073104bf3c46a8e40612cd755b42aa2f947b464522f3e4202bc31ea, read-only attribute set (opened only as the overlay's backing file)
+vars source runs/a58-windows-install-whpx-irqchip/vars.fd sha256=57726b09679996044d93751850528477e8fdfad2d8851ccad4414cc8b3e9e698, read-only attribute set
+firmware code media/firmware/ubuntu-ovmf-2024.02-2ubuntu0.10/OVMF_CODE_4M.fd sha256=ad23261d43116abc3747d59a7837fbf578c9586a8993f4eeba064cd07eccb083
+qemu QEMU emulator version 11.1.0 (v11.1.0-12130-ge470268ff4)
+command: -accel whpx,kernel-irqchip=on -machine q35 -m 4096 -display none -monitor none -net none -qmp tcp:127.0.0.1:49441,server=on,wait=off -serial file:I:/runs/a62-w3a-signin/serial.log -drive if=pflash,format=raw,readonly=on,file=I:/media/firmware/ubuntu-ovmf-2024.02-2ubuntu0.10/OVMF_CODE_4M.fd -drive if=pflash,format=raw,file=I:/runs/a62-w3a-signin/vars.fd -cpu Haswell -drive if=ide,format=qcow2,file=I:/runs/a62-w3a-signin/overlay.qcow2 -smp 2
+started 2026-12-07T12:47:50Z
+observer rc=0; qemu rc=0 after 301 s (wall clock); quit over QMP=True; qemu output: qemu-system-x86_64.exe: -accel whpx,kernel-irqchip=on: warning: WHPX: Failed to get performance monitoring features, hr=80370300 qemu-system-x86_64.exe: warning: host doesn't support requested feature: CPUID[eax=01h].ECX.tsc-deadline [bit 24] qemu-system-x86_64.exe: warning: host doesn't support requested feature: CPUID[eax=07h,ecx=00h].EBX.hle [bit 4] qemu-system-x86_64.exe: warning: host doesn't support requested feature: CPUID[eax=07h,ecx=00h].EBX.rtm [bit 11] qemu-system-x86_64.exe: warning: host doesn't support requested feature: CPUID[eax=01h].ECX.tsc-deadline [bit 24] qemu-system-x86_64.exe: warning: host doesn't support requested feature: CPUID[eax=07h,ecx=00h].EBX.hle [bit 4] qemu-system-x86_64.exe: warning: host doesn't support requested feature: CPUID[eax=07h,ecx=00h].EBX.rtm [bit 11] qemu-system-x86_64.exe: warning: Ignoring request for interrupt vector 0 qemu-system-x86_64.exe: WHPX: Unexpected VP exit code 4 qemu-system-x86_64.exe: WHPX: Unexpected VP exit code 4 qemu-system-x86_64.exe: WHPX: Unexpected VP exit code 4 qemu-system-x86_64.exe: WHPX: Unexpected VP exit code 4 qemu-system-x86_64.exe: WHPX: Unexpected VP exit code 4 qemu-system-x86_64.exe: WHPX: Unexpected VP exit code 4 qemu-system-x86_64.exe: WHPX: Unexpected VP exit code 4 qemu-system-x86_64.exe: WHPX: Unexpected VP exit code 4 qemu-system-x86_64.exe: WHPX: Unexpected VP exit code 4 qemu-system-x86_64.exe: WHPX: Unexpected VP exit code 4 qemu-system-x86_64.exe: WHPX: Unexpected VP exit code 4 qemu-system-x86_64.exe: WHPX: Unexpected VP exit code 4 qemu-system-x86_64.exe: WHPX: Unexpected VP exit code 4 qemu-system-x86_64.exe: WHPX: Unexpected VP exit code 4 qemu-system-x86_64.exe: WHPX: Unexpected VP exit code 4 qemu-system-x86_64.exe: WHPX: Unexpected VP exit code 4 qemu-system-x86_64.exe: WHPX: Unexpected VP exit code 4 qemu-system-x86_64.exe: WHPX: Unexpected VP exit code 4 qemu-system-x86_64.exe: WHPX: Unexpected VP exit code 4 qemu-system-x86_64.exe: WHPX: Unexpected VP exit code 4 qemu-system-x86_64.exe: WHPX: Unexpected VP exit code 4 qemu-system-x86_64.exe: WHPX: Unexpected VP exit code 4 qemu-system-x86_64.exe: WHPX: Unexpected VP exit code 4 qemu-system-x86_64.exe: WHPX: Unexpected VP exit code 4 qemu-system-x86_64.exe: WHPX: Unexpected VP exit code 4 qemu-system-x86_64.exe: WHPX: Unexpected VP exit code 4 qemu-system-x86_64.exe: WHPX: Unexpected VP exit code 4 qemu-system-x86_64.exe: WHPX: Unexpected VP exit code 4 qemu-system-x86_64.exe: WHPX: Unexpected VP exit code 4 qemu-system-x86_64.exe: WHPX: Unexpected VP exit code 4 qemu-system-x86_64.exe: WHPX: Unexpected VP exit code 4 qemu-system-x86_64.exe: WHPX: Unexpected VP exit code 4 qemu-system-x86_64.exe: WHPX: Unexpected VP exit code 4 qemu-system-x86_64.exe: WHPX: Unexpected VP exit code 4 qemu-system-x86_64.exe: WHPX: Unexpected VP exit code 4 qemu-system-x86_64.exe: WHPX: Unexpected VP exit code 4 qemu-system-x86_64.exe: WHPX: Unexpected VP exit code 4 qemu-system-x86_64.exe: WHPX: Unexpected VP exit code 4 qemu-system-x86_64.exe: WHPX: Unexpected VP exit code 4 qemu-system-x86_64.exe: WHPX: Unexpected VP exit code 4 qemu-system-x86_64.exe: WHPX: Unexpected VP exit code 4 qemu-system-x86_64.exe: WHPX: Unexpected VP exit code 4 qemu-system-x86_64.exe: WHPX: Unexpected VP exit code 4 qemu-system-x86_64.exe: WHPX: Unexpected VP exit code 4 qemu-system-x86_64.exe: WHPX: Unexpected VP exit code 4 qemu-system-x86_64.exe: WHPX: Unexpected VP exit code 4 qemu-system-x86_64.exe: WHPX: Unexpected VP exit code 4 qemu-system-x86_64.exe: WHPX: Unexpected VP exit code 4 qemu-system-x86_64.exe: WHPX: Unexpected VP exit code 4 qemu-system-x86_64.exe: WHPX: Unexpected VP exit code 4 qemu-system-x86_64.exe: WHPX: Unexpected VP exit code 4 qemu-system-x86_64.exe: WHPX: Unexpected VP exit code 4 qemu-system-x86_64.exe: WHPX: Unexpected VP exit code 4 qemu-system-x86_64.exe: WHPX: Unexpected VP exit code 4 qemu-system-x86_64.exe: WHPX: Unexpected VP exit code 4 qemu-system-x86_64.exe: WHPX: Unexpected VP exit code 4
+base disk sha256 after=629ff737c073104bf3c46a8e40612cd755b42aa2f947b464522f3e4202bc31ea unchanged
+vars after sha256=c087afbeeaef74a804325760921f653ad1cc92c7181e38888a59903b4cd45297
+serial sha256=30a3d7be65b4d15946c69d7167d968423cd735632c3b87f288eb8db547a963a8 qmp log sha256=c84762882279d764c50277a871fd0cec63c67ed99a38e4840ade5cfb8b4594fe
+--- screenshots (sample, PPM sha256, wall-clock file time); a PNG copy is written next to each
+screen-00 d4e96a65fd4f8e97bc1d762fc90cf2593bc2efb53a3125a72502fdae0f09395c 12:47:50Z
+screen-01 e18272ba362b79a18b65c2049be26114a043de779d2037873d36d5bcae9de2ec 12:47:55Z
+screen-02 b62f4434b73644b6d1b5eca51256d8f3a22914d2621f7b1a2b27e227461bec2e 12:48:00Z
+screen-03 ff68e2744d468d29feed1763908ba864a49a9bc9f8a49384796f23f64e07bfd7 12:48:05Z
+screen-04 49ed72f59b0a9cd279e5d3542e0b4c76340aeffef661176dfb7f390e5dccbc94 12:48:10Z
+screen-05 526e49f9dd85745f99f5267de9042c91c4a9eca44660c8bca503916c29d5c02c 12:48:15Z
+screen-06 d4e96a65fd4f8e97bc1d762fc90cf2593bc2efb53a3125a72502fdae0f09395c 12:48:20Z
+screen-07 d4e96a65fd4f8e97bc1d762fc90cf2593bc2efb53a3125a72502fdae0f09395c 12:48:25Z
+screen-08 d4e96a65fd4f8e97bc1d762fc90cf2593bc2efb53a3125a72502fdae0f09395c 12:48:30Z
+screen-09 d4e96a65fd4f8e97bc1d762fc90cf2593bc2efb53a3125a72502fdae0f09395c 12:48:35Z
+screen-10 d4e96a65fd4f8e97bc1d762fc90cf2593bc2efb53a3125a72502fdae0f09395c 12:48:40Z
+screen-11 d4e96a65fd4f8e97bc1d762fc90cf2593bc2efb53a3125a72502fdae0f09395c 12:48:45Z
+screen-12 d4e96a65fd4f8e97bc1d762fc90cf2593bc2efb53a3125a72502fdae0f09395c 12:48:50Z
+screen-13 d4e96a65fd4f8e97bc1d762fc90cf2593bc2efb53a3125a72502fdae0f09395c 12:48:59Z
+screen-14 d4e96a65fd4f8e97bc1d762fc90cf2593bc2efb53a3125a72502fdae0f09395c 12:49:00Z
+screen-15 d4e96a65fd4f8e97bc1d762fc90cf2593bc2efb53a3125a72502fdae0f09395c 12:49:05Z
+screen-16 d4e96a65fd4f8e97bc1d762fc90cf2593bc2efb53a3125a72502fdae0f09395c 12:49:10Z
+screen-17 d4e96a65fd4f8e97bc1d762fc90cf2593bc2efb53a3125a72502fdae0f09395c 12:49:15Z
+screen-18 d4e96a65fd4f8e97bc1d762fc90cf2593bc2efb53a3125a72502fdae0f09395c 12:49:20Z
+screen-19 d4e96a65fd4f8e97bc1d762fc90cf2593bc2efb53a3125a72502fdae0f09395c 12:49:25Z
+screen-20 d4e96a65fd4f8e97bc1d762fc90cf2593bc2efb53a3125a72502fdae0f09395c 12:49:30Z
+screen-21 d4e96a65fd4f8e97bc1d762fc90cf2593bc2efb53a3125a72502fdae0f09395c 12:49:35Z
+screen-22 d4e96a65fd4f8e97bc1d762fc90cf2593bc2efb53a3125a72502fdae0f09395c 12:49:40Z
+screen-23 d4e96a65fd4f8e97bc1d762fc90cf2593bc2efb53a3125a72502fdae0f09395c 12:49:45Z
+screen-24 d4e96a65fd4f8e97bc1d762fc90cf2593bc2efb53a3125a72502fdae0f09395c 12:49:50Z
+screen-25 d4e96a65fd4f8e97bc1d762fc90cf2593bc2efb53a3125a72502fdae0f09395c 12:49:55Z
+screen-26 d4e96a65fd4f8e97bc1d762fc90cf2593bc2efb53a3125a72502fdae0f09395c 12:50:00Z
+screen-27 d4e96a65fd4f8e97bc1d762fc90cf2593bc2efb53a3125a72502fdae0f09395c 12:50:05Z
+screen-28 d4e96a65fd4f8e97bc1d762fc90cf2593bc2efb53a3125a72502fdae0f09395c 12:50:10Z
+screen-29 d4e96a65fd4f8e97bc1d762fc90cf2593bc2efb53a3125a72502fdae0f09395c 12:50:15Z
+screen-30 d4e96a65fd4f8e97bc1d762fc90cf2593bc2efb53a3125a72502fdae0f09395c 12:50:20Z
+screen-31 d4e96a65fd4f8e97bc1d762fc90cf2593bc2efb53a3125a72502fdae0f09395c 12:50:25Z
+screen-32 d4e96a65fd4f8e97bc1d762fc90cf2593bc2efb53a3125a72502fdae0f09395c 12:50:30Z
+screen-33 d4e96a65fd4f8e97bc1d762fc90cf2593bc2efb53a3125a72502fdae0f09395c 12:50:35Z
+screen-34 d4e96a65fd4f8e97bc1d762fc90cf2593bc2efb53a3125a72502fdae0f09395c 12:50:40Z
+screen-35 d4e96a65fd4f8e97bc1d762fc90cf2593bc2efb53a3125a72502fdae0f09395c 12:50:45Z
+screen-36 d4e96a65fd4f8e97bc1d762fc90cf2593bc2efb53a3125a72502fdae0f09395c 12:50:50Z
+screen-37 d4e96a65fd4f8e97bc1d762fc90cf2593bc2efb53a3125a72502fdae0f09395c 12:50:55Z
+screen-38 d4e96a65fd4f8e97bc1d762fc90cf2593bc2efb53a3125a72502fdae0f09395c 12:51:00Z
+screen-39 d4e96a65fd4f8e97bc1d762fc90cf2593bc2efb53a3125a72502fdae0f09395c 12:51:05Z
+screen-40 d4e96a65fd4f8e97bc1d762fc90cf2593bc2efb53a3125a72502fdae0f09395c 12:51:10Z
+screen-41 d4e96a65fd4f8e97bc1d762fc90cf2593bc2efb53a3125a72502fdae0f09395c 12:51:15Z
+screen-42 d4e96a65fd4f8e97bc1d762fc90cf2593bc2efb53a3125a72502fdae0f09395c 12:51:20Z
+screen-43 d4e96a65fd4f8e97bc1d762fc90cf2593bc2efb53a3125a72502fdae0f09395c 12:51:25Z
+screen-44 d4e96a65fd4f8e97bc1d762fc90cf2593bc2efb53a3125a72502fdae0f09395c 12:51:30Z
+screen-45 d4e96a65fd4f8e97bc1d762fc90cf2593bc2efb53a3125a72502fdae0f09395c 12:51:35Z
+screen-46 d4e96a65fd4f8e97bc1d762fc90cf2593bc2efb53a3125a72502fdae0f09395c 12:51:40Z
+screen-47 d4e96a65fd4f8e97bc1d762fc90cf2593bc2efb53a3125a72502fdae0f09395c 12:51:45Z
+screen-48 d4e96a65fd4f8e97bc1d762fc90cf2593bc2efb53a3125a72502fdae0f09395c 12:51:50Z
+screen-49 d4e96a65fd4f8e97bc1d762fc90cf2593bc2efb53a3125a72502fdae0f09395c 12:51:55Z
+screen-50 d4e96a65fd4f8e97bc1d762fc90cf2593bc2efb53a3125a72502fdae0f09395c 12:52:00Z
+screen-51 d4e96a65fd4f8e97bc1d762fc90cf2593bc2efb53a3125a72502fdae0f09395c 12:52:05Z
+screen-52 d4e96a65fd4f8e97bc1d762fc90cf2593bc2efb53a3125a72502fdae0f09395c 12:52:10Z
+screen-53 d4e96a65fd4f8e97bc1d762fc90cf2593bc2efb53a3125a72502fdae0f09395c 12:52:15Z
+screen-54 d4e96a65fd4f8e97bc1d762fc90cf2593bc2efb53a3125a72502fdae0f09395c 12:52:20Z
+screen-55 d4e96a65fd4f8e97bc1d762fc90cf2593bc2efb53a3125a72502fdae0f09395c 12:52:25Z
+screen-56 d4e96a65fd4f8e97bc1d762fc90cf2593bc2efb53a3125a72502fdae0f09395c 12:52:30Z
+screen-57 d4e96a65fd4f8e97bc1d762fc90cf2593bc2efb53a3125a72502fdae0f09395c 12:52:35Z
+screen-58 d4e96a65fd4f8e97bc1d762fc90cf2593bc2efb53a3125a72502fdae0f09395c 12:52:40Z
+screen-59 d4e96a65fd4f8e97bc1d762fc90cf2593bc2efb53a3125a72502fdae0f09395c 12:52:45Z
+screen-60 d4e96a65fd4f8e97bc1d762fc90cf2593bc2efb53a3125a72502fdae0f09395c 12:52:50Z
