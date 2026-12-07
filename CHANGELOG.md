@@ -6,6 +6,8 @@ Newest first. All entries belong to the unreleased 0.1.0 research draft; nothing
 
 ### 2026-12-06
 
+- **I4 part 2 and the C1 checklist (0.2 gate).** The review covers the Windows path under WHPX; the checklist finds items 1 to 12 of the VERSIONS 0.2 criterion met on the recorded evidence, and a second reviewer open. No version change and no tag until then.
+
 - **A-80 supported: Windows boots after the RELIVE inventory (W4.0, W4.a done).** A W4 disk (the L2 disk with `uefi/w4/startup.nsh`, built by the new `scripts/make_w4_disk.sh`) runs the read-only inventory from the UEFI Shell, then the Windows Boot Manager; the lock screen appears at 15 s, 2 of 2, base and W4 disk unchanged. `--disk-bootindex` now works with IDE.
 
 - **D-0007 accepted: two-vCPU Windows uses cold restarts; no patched QEMU.** The owner chose the workaround ("zostań przy obejściu, zanotuj wszystko w repo"). The decision records H-R1, the source fix as understood (not built), the minimal reproduction for an upstream report (not filed), and that Debian is not reset under WHPX. S-0018 gets an addendum on the reset path and the related reports.

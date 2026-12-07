@@ -283,7 +283,7 @@ Rows marked "earlier plan" use the node IDs of the plan merged in PR #7.
 | I2 | Done | Inventory 0.3.0: SMBIOS types 0 to 3 from a whitelist, plus the FMP lowest and last-attempt fields. Two identical builds (`8b9f8668…`). I-0005: the remainder of T2-P1 is supported; regression clean |
 | I3 | Done | A-34 and A-35 (I-0002): two machines differing only in the fictional type 2 board version. The inventory and Linux report 1.0 and 1.1 exactly, and nothing else changed. All three predictions supported |
 | L2 | Done | A-37 and A-38 (I-0002): the inventory runs from a separate FAT disk through the UEFI Shell, and the shell then starts the installed Debian loader. The login prompt appears at about 45 s, two of two; base disk unchanged |
-| I4 | Part 1 written (I-0002) | The OVMF/QEMU platform's identity, update and recovery exposure, with evidence links and unknowns. The Windows path (W3) and the physical comparison (H6, E4) follow |
+| I4 | Parts 1 and 2 written (I-0002) | The OVMF/QEMU platform's identity, update and recovery exposure, and the Windows path under WHPX (A-58 to A-80), with evidence links and unknowns. The physical comparison (H6, E4) follows |
 | H6 | Waiting for H4 and H5 | |
 | C, V | Not started | |
 
