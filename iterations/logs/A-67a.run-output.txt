@@ -1,0 +1,39 @@
+overlay overlay.qcow2: format=qcow2 backing=I:/images/windows11-whpx-v2.qcow2 (the base disk)
+run=a67a-v2-reset-smp1 host=windows accel=whpx,kernel-irqchip=on duration=120s interval=5s machine=q35 mem=4096 cpu=Haswell smp=1 disk_if=ide disk_bootindex=none
+lab volume RELIVE-LAB at I:/; workdir runs/a67a-v2-reset-smp1
+base disk images/windows11-whpx-v2.qcow2 sha256=25d4e8ea7fed4118be9e213f5d7752ecbc28aa53301867a86aef90a24866eadc, read-only attribute set (opened only as the overlay's backing file)
+vars source images/windows11-whpx-v2.vars.fd sha256=2b82bfd6d57af1a8aae6c205bfc3ba390455adc7741dbbbe3b927a27a5140528, read-only attribute set
+firmware code media/firmware/ubuntu-ovmf-2024.02-2ubuntu0.10/OVMF_CODE_4M.fd sha256=ad23261d43116abc3747d59a7837fbf578c9586a8993f4eeba064cd07eccb083
+qemu QEMU emulator version 11.1.0 (v11.1.0-12130-ge470268ff4)
+command: -accel whpx,kernel-irqchip=on -machine q35 -m 4096 -display none -monitor none -net none -qmp tcp:127.0.0.1:55494,server=on,wait=off -serial file:I:/runs/a67a-v2-reset-smp1/serial.log -drive if=pflash,format=raw,readonly=on,file=I:/media/firmware/ubuntu-ovmf-2024.02-2ubuntu0.10/OVMF_CODE_4M.fd -drive if=pflash,format=raw,file=I:/runs/a67a-v2-reset-smp1/vars.fd -cpu Haswell -drive if=ide,format=qcow2,file=I:/runs/a67a-v2-reset-smp1/overlay.qcow2 -smp 1
+started 2026-12-07T13:58:00Z
+observer rc=0; qemu rc=0 after 121 s (wall clock); quit over QMP=True; qemu output: qemu-system-x86_64.exe: -accel whpx,kernel-irqchip=on: warning: WHPX: Failed to get performance monitoring features, hr=80370300 qemu-system-x86_64.exe: warning: host doesn't support requested feature: CPUID[eax=01h].ECX.tsc-deadline [bit 24] qemu-system-x86_64.exe: warning: host doesn't support requested feature: CPUID[eax=07h,ecx=00h].EBX.hle [bit 4] qemu-system-x86_64.exe: warning: host doesn't support requested feature: CPUID[eax=07h,ecx=00h].EBX.rtm [bit 11] qemu-system-x86_64.exe: warning: Ignoring request for interrupt vector 0
+base disk sha256 after=25d4e8ea7fed4118be9e213f5d7752ecbc28aa53301867a86aef90a24866eadc unchanged
+vars after sha256=603334a53d565c7007cd41635a7ab6df1a55a6ead74dc10ffb68bc1215cbfcd9
+serial sha256=e497b5988b908906a59e27956c0cf1d1ca92338de6163c58e470cfc79ec1e065 qmp log sha256=8d5f46d764286b60588611417d2da9259f4538b5a875790aa917fdfcb65e746f
+--- screenshots (sample, PPM sha256, wall-clock file time); a PNG copy is written next to each
+screen-00 d4e96a65fd4f8e97bc1d762fc90cf2593bc2efb53a3125a72502fdae0f09395c 13:58:00Z
+screen-01 1277946b508527b04957d01c00269f09bfcc8462b26be6a93e351e1385a00115 13:58:05Z
+screen-02 f8c1f7e566bb10dc7301f63e1b904a5a27ade901b576abeb9bbdec654a23599a 13:58:10Z
+screen-03 f8c1f7e566bb10dc7301f63e1b904a5a27ade901b576abeb9bbdec654a23599a 13:58:15Z
+screen-04 f8c1f7e566bb10dc7301f63e1b904a5a27ade901b576abeb9bbdec654a23599a 13:58:20Z
+screen-05 f8c1f7e566bb10dc7301f63e1b904a5a27ade901b576abeb9bbdec654a23599a 13:58:25Z
+screen-06 f8c1f7e566bb10dc7301f63e1b904a5a27ade901b576abeb9bbdec654a23599a 13:58:30Z
+screen-07 f8c1f7e566bb10dc7301f63e1b904a5a27ade901b576abeb9bbdec654a23599a 13:58:35Z
+screen-08 f8c1f7e566bb10dc7301f63e1b904a5a27ade901b576abeb9bbdec654a23599a 13:58:40Z
+screen-09 faf5e7ff20cd80a85b5bc5647bffc57728b808a58a7df33c852b3d0b2943f7e2 13:58:45Z
+screen-10 ffd78ad4c58a4f787ce456ad335674e25449e2cbe02c751c9bdb5813c9acf029 13:58:50Z
+screen-11 d44b3a83900769708fffad9e42f61897bd9528635951234efef4390a75bd27e3 13:58:55Z
+screen-12 34c1edc8af74adef1f5d349dab4d0a6f72f2c1d1fdf0ad50a4a4005efa31dae3 13:59:00Z
+screen-13 03f9916ec2041643b538357586084aa454a1a0efedc5b25c5125c062341f9c73 13:59:05Z
+screen-14 d4e96a65fd4f8e97bc1d762fc90cf2593bc2efb53a3125a72502fdae0f09395c 13:59:10Z
+screen-15 1015e61ba6c326ea0143fdc3472ed99e40f37c9cec4971567719a889e06d72c5 13:59:15Z
+screen-16 1015e61ba6c326ea0143fdc3472ed99e40f37c9cec4971567719a889e06d72c5 13:59:20Z
+screen-17 1015e61ba6c326ea0143fdc3472ed99e40f37c9cec4971567719a889e06d72c5 13:59:25Z
+screen-18 1015e61ba6c326ea0143fdc3472ed99e40f37c9cec4971567719a889e06d72c5 13:59:30Z
+screen-19 1015e61ba6c326ea0143fdc3472ed99e40f37c9cec4971567719a889e06d72c5 13:59:35Z
+screen-20 1015e61ba6c326ea0143fdc3472ed99e40f37c9cec4971567719a889e06d72c5 13:59:40Z
+screen-21 1015e61ba6c326ea0143fdc3472ed99e40f37c9cec4971567719a889e06d72c5 13:59:45Z
+screen-22 1015e61ba6c326ea0143fdc3472ed99e40f37c9cec4971567719a889e06d72c5 13:59:50Z
+screen-23 1015e61ba6c326ea0143fdc3472ed99e40f37c9cec4971567719a889e06d72c5 13:59:55Z
+screen-24 1015e61ba6c326ea0143fdc3472ed99e40f37c9cec4971567719a889e06d72c5 14:00:00Z
