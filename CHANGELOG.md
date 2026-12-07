@@ -6,6 +6,8 @@ Newest first. All entries belong to the unreleased 0.1.0 research draft; nothing
 
 ### 2026-12-06
 
+- **A-63 supported, A-64 preregistered.** Four boots of the A-58 base with one vCPU passed the servicing reset without the WHPX fault and reached the lock screen at 85 s. A-64 runs the first sign-in with one vCPU.
+
 - **A-62 inconclusive.** The guest's servicing reset ended in WHPX exit code 4 again, and every QMP `cont` faulted at once. That is 2 of 4 boots of the A-58 base so far.
 
 - **W3.a runs A-59 to A-61 and a review of them** (I-0002):
