@@ -21,6 +21,13 @@ class KeySequenceTests(unittest.TestCase):
             with self.assertRaises(ValueError):
                 qmp_observe.key_sequence(bad)
 
+
+class StopTests(unittest.TestCase):
+    def test_stops_only_when_asked_and_shut_down(self):
+        self.assertTrue(qmp_observe.should_stop({"status": "shutdown"}, True))
+        self.assertFalse(qmp_observe.should_stop({"status": "shutdown"}, False))
+        self.assertFalse(qmp_observe.should_stop({"status": "paused"}, True))
+
 if __name__ == "__main__":
     unittest.main()
 

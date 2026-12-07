@@ -116,6 +116,14 @@ def build_command(qemu, accel, machine, mem, port, workdir, code, cpu=None, disk
     return cmd + list(disks) + list(extra)
 
 
+COLD_RESTART_ACTION = ["-action", "reboot=shutdown,shutdown=pause"]
+
+
+def restart_wanted(reason):
+    """True if a QMP SHUTDOWN reason stands for a reset (guest or host), which a cold restart replaces."""
+    return bool(reason) and "reset" in reason
+
+
 def with_serial(cmd, path):
     """Return a copy of a QEMU command with its -serial file replaced (one log per cold-restart leg, A-77)."""
     cmd = list(cmd)
@@ -216,8 +224,8 @@ def main(argv=None):
     ap.add_argument("--resume-on-pause", action="store_true",
                     help="observer sends QMP cont whenever the VM is paused (A-60 diagnostic)")
     ap.add_argument("--cold-restarts", type=int, default=0,
-                    help="run QEMU with -no-reboot and start it again on the same overlay and vars after a "
-                         "reset, at most this many times (A-77)")
+                    help="turn every reset into a shutdown that pauses QEMU (-action reboot=shutdown,shutdown=pause), "
+                         "then start QEMU again on the same overlay and vars, at most this many times (A-77, A-79)")
     ap.add_argument("--send-key-at", type=float)
     ap.add_argument("--key", default="ret")
     args = ap.parse_args(argv)
@@ -270,7 +278,7 @@ def main(argv=None):
     cmd = build_command(qemu, accel_arg(accel, args.accel_opts), args.machine, args.mem, port, workdir, code, args.cpu,
                         disk_args(args.disk_if, overlay, args.disk_bootindex),
                         smp_args(args.smp) + expand(extra, root, host["media_dir"])
-                        + (["-no-reboot"] if args.cold_restarts else []))
+                        + (COLD_RESTART_ACTION if args.cold_restarts else []))
     version, _ = lab.qemu_info(qemu)
     say(f"run={args.run} host={os_name} accel={accel_arg(accel, args.accel_opts)} duration={args.duration}s interval={args.interval}s "
         f"machine={args.machine} mem={args.mem} cpu={args.cpu or 'default'} smp={args.smp or 'default'} disk_if={args.disk_if} "
@@ -306,6 +314,8 @@ def main(argv=None):
                        "--output", str(workdir / f"captures{sfx}"),
                        "--duration", str(max(args.interval, int(args.duration - (time.time() - start)))),
                        "--interval", str(args.interval)]
+                if args.cold_restarts:
+                    obs += ["--stop-on-shutdown"]
                 if not leg:
                     if args.send_key_at is not None:
                         obs += ["--send-key-at", str(args.send_key_at), "--key", args.key]
@@ -346,7 +356,7 @@ def main(argv=None):
         if leg == 0:
             say(f"observer rc={obs_rc}; qemu rc={proc.returncode} after {round(time.time() - start)} s (wall clock); "
                 f"quit over QMP={quit_sent}; qemu output: {qtext}")
-        if not (args.cold_restarts and reason and "reset" in reason and not quit_sent):
+        if not (args.cold_restarts and restart_wanted(reason)):
             break
     after = sha256(base)
     say(f"base disk sha256 after={after} {'unchanged' if after == before else 'CHANGED'}")
