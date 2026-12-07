@@ -72,6 +72,11 @@ class Qmp:
         self.sock.close()
 
 
+def should_resume(status, enabled):
+    """True if the observer should send `cont`: resuming was asked for and the VM is paused."""
+    return bool(enabled) and status.get("status") == "paused"
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     where = parser.add_mutually_exclusive_group(required=True)
@@ -83,6 +88,8 @@ def main():
     parser.add_argument("--send-key-at", type=float, help="send one QMP qcode at this elapsed second")
     parser.add_argument("--key", default="ret", help="QMP qcode for the single optional key event")
     parser.add_argument("--send-key-times", help="comma-separated elapsed seconds, one qcode key press at each")
+    parser.add_argument("--resume-on-pause", action="store_true",
+                        help="at each sample, send QMP cont if the VM is paused, and record it (A-60)")
     parser.add_argument("--probe-registers-from", type=float,
                         help="from this elapsed second, also record HMP 'info registers -a' at each sample (read-only)")
     args = parser.parse_args()
@@ -112,6 +119,11 @@ def main():
             time.sleep(max(0, target - time.monotonic()))
             status = qmp.command("query-status")
             qmp._record({"sample": sample, "status": status})
+            if should_resume(status, args.resume_on_pause):
+                qmp.command("cont")
+                qmp._record({"sample": sample, "action": "cont (VM was paused)"})
+                status = qmp.command("query-status")
+                qmp._record({"sample": sample, "status": status, "after": "cont"})
             if args.probe_registers_from is not None and time.monotonic() - qmp.started >= args.probe_registers_from:
                 registers = qmp.command("human-monitor-command", {"command-line": "info registers -a"})
                 qmp._record({"sample": sample, "probe": "info registers -a", "output": registers})
