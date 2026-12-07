@@ -129,5 +129,19 @@ class RestartWantedTests(unittest.TestCase):
         self.assertFalse(lab_boot.restart_wanted(None))
         self.assertEqual(lab_boot.COLD_RESTART_ACTION, ["-action", "reboot=shutdown,shutdown=pause"])
 
+
+class RunResultTests(unittest.TestCase):
+    def test_every_leg_must_pass(self):
+        self.assertTrue(lab_boot.run_ok([0], True))
+        self.assertTrue(lab_boot.run_ok([0, 0], True))
+        self.assertFalse(lab_boot.run_ok([0, None], True))
+        self.assertFalse(lab_boot.run_ok([0, "timeout"], True))
+        self.assertFalse(lab_boot.run_ok([0], False))
+        self.assertFalse(lab_boot.run_ok([], True))
+
+    def test_screenshot_labels_name_the_leg(self):
+        self.assertEqual(lab_boot.screenshot_label(Path("/r/x/captures/screen-03.ppm")), "screen-03")
+        self.assertEqual(lab_boot.screenshot_label(Path("/r/x/captures-1/screen-03.ppm")), "captures-1/screen-03")
+
 if __name__ == "__main__":
     unittest.main()

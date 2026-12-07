@@ -6,6 +6,8 @@ Newest first. All entries belong to the unreleased 0.1.0 research draft; nothing
 
 ### 2026-12-06
 
+- **0.2 ready for acceptance and further development.** README says so at the top, with what to review (the C1 checklist), what is delivered, the known limits and where to continue; VERSIONS, EMULATED_ALPHA_SCENARIOS and EMULATED_ALPHA_RUNS are brought up to date. Review corrections: C1 rows 1 (inventory builds per run) and 12 (runs without a base disk). Runner fixes: a run passes only if every cold-restart leg's observer ends with 0, and screenshot lines name their leg. Not closed or released: the second review and any tag are the owner's.
+
 - **I4 part 2 and the C1 checklist (0.2 gate).** The review covers the Windows path under WHPX; the checklist finds items 1 to 12 of the VERSIONS 0.2 criterion met on the recorded evidence, and a second reviewer open. No version change and no tag until then.
 
 - **A-80 supported: Windows boots after the RELIVE inventory (W4.0, W4.a done).** A W4 disk (the L2 disk with `uefi/w4/startup.nsh`, built by the new `scripts/make_w4_disk.sh`) runs the read-only inventory from the UEFI Shell, then the Windows Boot Manager; the lock screen appears at 15 s, 2 of 2, base and W4 disk unchanged. `--disk-bootindex` now works with IDE.

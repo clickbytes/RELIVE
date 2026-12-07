@@ -125,6 +125,17 @@ def restart_wanted(reason):
     return bool(reason) and "reset" in reason
 
 
+def run_ok(leg_rcs, base_unchanged):
+    """A run passes only if every started leg's observer ended with 0 and the base disk is unchanged."""
+    return bool(leg_rcs) and all(rc == 0 for rc in leg_rcs) and base_unchanged
+
+
+def screenshot_label(ppm):
+    """`screen-NN` for the first leg, `captures-K/screen-NN` for a cold-restart leg (one list for all legs)."""
+    ppm = Path(ppm)
+    return ppm.stem if ppm.parent.name == "captures" else f"{ppm.parent.name}/{ppm.stem}"
+
+
 def with_serial(cmd, path):
     """Return a copy of a QEMU command with its -serial file replaced (one log per cold-restart leg, A-77)."""
     cmd = list(cmd)
@@ -293,7 +304,7 @@ def main(argv=None):
 
     start = time.time()
     say(f"started {time.strftime('%Y-%m-%dT%H:%M:%SZ', time.gmtime(start))}")
-    obs_rc = None
+    leg_rcs = []
     for leg in range(args.cold_restarts + 1):
         remaining = args.duration - (time.time() - start)
         if leg and remaining < args.interval:
@@ -307,6 +318,7 @@ def main(argv=None):
         with open(workdir / f"qemu-output{sfx}.txt", "w", encoding="utf-8") as qout:
             proc = subprocess.Popen(leg_cmd, stdout=qout, stderr=subprocess.STDOUT)
         leg_start = time.time()
+        obs_rc = None
         try:
             if not wait_listening(port, proc):
                 say("QMP did not come up")
@@ -348,6 +360,7 @@ def main(argv=None):
                 proc.kill()
                 proc.wait()
                 quit_sent = f"{quit_sent}, then killed"
+        leg_rcs.append(obs_rc)
         qtext = (workdir / f"qemu-output{sfx}.txt").read_text(encoding="utf-8", errors="replace")
         qtext = " ".join(line for line in qtext.splitlines() if line.strip())
         reason = shutdown_reason(workdir / f"captures{sfx}" / "qmp.jsonl")
@@ -375,9 +388,9 @@ def main(argv=None):
         if Image is not None:
             Image.open(ppm).save(ppm.with_suffix(".png"))
         stamp = time.strftime("%H:%M:%SZ", time.gmtime(ppm.stat().st_mtime))
-        say(f"{ppm.stem} {sha256(ppm)} {stamp}")
+        say(f"{screenshot_label(ppm)} {sha256(ppm)} {stamp}")
     out.close()
-    return 0 if obs_rc == 0 and after == before else 1
+    return 0 if run_ok(leg_rcs, after == before) else 1
 
 
 if __name__ == "__main__":
