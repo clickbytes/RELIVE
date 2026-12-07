@@ -6,6 +6,8 @@ Newest first. All entries belong to the unreleased 0.1.0 research draft; nothing
 
 ### 2026-12-06
 
+- **A-54 result; A-55 preregistered**: under WHPX, two vCPUs as `cores=2` still stall, but `cores=1,threads=2` passes the boot manager and starts WinPE (a blank `winpeshl.exe` console for 270 s). A-55 gives that topology 900 s to reach Setup.
+
 - **A-53 result; A-54 preregistered**: with one processor under WHPX, Setup refuses ("the processor needs to have two or more cores"). A-54 tests two processors in other topologies (`sockets=1,cores=2` and `cores=1,threads=2`) against the WHPX stall.
 
 - **A-52 result; A-53 preregistered**: under WHPX the Windows stall comes with two virtual processors. With `-smp 1` Windows Setup shows in 30 s (A-52a). HPET off and Hyper-V enlightenments do not remove the stall (A-52c, A-52d); the `pc` machine did not boot the DVD (A-52b, inconclusive). A-53 repeats the unattended install under WHPX with one processor (`lab_install.py --plain-firmware`).
