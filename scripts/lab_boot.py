@@ -7,8 +7,10 @@ placeholder in extra QEMU arguments refer to paths inside that volume; "{media}"
 the host's media directory from the profile.
 
 - The recorded base disk is never written. QEMU boots a fresh qcow2 overlay over it, and the
-  base hash is checked before and after the run.
-- The firmware variables are a fresh copy of --vars.
+  base hash is checked before and after the run. The base and the vars template get the
+  read-only attribute before the run (W3.0), and the overlay's backing file is checked against
+  the base, so a wrong or missing backing file stops the run before QEMU starts.
+- The firmware variables are a fresh copy of --vars; --vars-sha256 pins the template.
 - QEMU has no network device.
 - QMP goes over TCP on 127.0.0.1, and scripts/qmp_observe.py records status and a screenshot
   every --interval seconds. No key input is sent, unless --send-key-at is given.
@@ -16,8 +18,8 @@ the host's media directory from the profile.
 
     python scripts/lab_boot.py RUN --base REL --base-sha256 HEX --vars REL --code REL --duration S
         [--interval 15] [--machine q35] [--mem 2048] [--cpu MODEL] [--disk-if virtio]
-        [--disk-bootindex N] [--accel auto|whpx|kvm|tcg] [--accel-opts K=V,...] [--send-key-at S [--key QCODE]]
-        [--probe-registers-from S] [--key-times 2,3,4]
+        [--disk-bootindex N] [--accel auto|whpx|kvm|tcg] [--accel-opts K=V,...] [--smp N]
+        [--vars-sha256 HEX] [--send-key-at S [--key QCODE]] [--probe-registers-from S] [--key-times 2,3,4]
 
 --accel-opts appends accelerator properties, for example `kernel-irqchip=on` for WHPX, which in
 QEMU 11.1 reads kernel-irqchip from the accelerator and not from -machine (see the WHPX review in
@@ -76,6 +78,30 @@ def disk_args(disk_if, overlay, bootindex=None):
 def accel_arg(accel, opts=None):
     """The -accel value: the accelerator name, then any comma-separated properties."""
     return f"{accel},{opts}" if opts else accel
+
+
+def smp_args(n):
+    """-smp N for n virtual processors; nothing for None, which leaves QEMU's default of one."""
+    return [] if n is None else ["-smp", str(n)]
+
+
+def protect_readonly(*paths):
+    """Clear the write permission of recorded inputs (on Windows, set the read-only attribute)."""
+    for path in paths:
+        os.chmod(path, 0o444)
+
+
+def image_info(qemu_img, path):
+    """qemu-img info of an image, as a dict."""
+    out = subprocess.run([qemu_img, "info", "--output=json", posix(path)], check=True,
+                         capture_output=True, text=True).stdout
+    return json.loads(out)
+
+
+def backing_ok(info, base):
+    """True if the overlay described by info names base as its backing file."""
+    backing = info.get("backing-filename")
+    return bool(backing) and Path(backing).resolve() == Path(base).resolve()
 
 
 def build_command(qemu, accel, machine, mem, port, workdir, code, cpu=None, disks=(), extra=()):
@@ -156,6 +182,8 @@ def main(argv=None):
     ap.add_argument("--disk-bootindex", type=int)
     ap.add_argument("--accel", default="auto", choices=["auto"] + sorted(lab.ACCELERATORS))
     ap.add_argument("--accel-opts", help="accelerator properties, e.g. kernel-irqchip=on")
+    ap.add_argument("--smp", type=int, help="virtual processors (default: QEMU's one)")
+    ap.add_argument("--vars-sha256", help="expected SHA-256 of the vars template")
     ap.add_argument("--probe-registers-from", type=float)
     ap.add_argument("--key-times", help="extra comma-separated seconds for further presses of --key")
     ap.add_argument("--send-key-at", type=float)
@@ -180,6 +208,10 @@ def main(argv=None):
     before = sha256(base)
     if before != args.base_sha256:
         raise SystemExit(f"base disk hash mismatch: {before}")
+    vars_before = sha256(vars_src)
+    if args.vars_sha256 and vars_before != args.vars_sha256:
+        raise SystemExit(f"vars template hash mismatch: {vars_before}")
+    protect_readonly(base, vars_src)
     qemu = os.path.expanduser(host["qemu"])
     qemu_img = os.path.expanduser(host["qemu_img"])
     accel = choose_accel(qemu, host, args.accel)
@@ -195,18 +227,24 @@ def main(argv=None):
     overlay = workdir / "overlay.qcow2"
     subprocess.run([qemu_img, "create", "-q", "-f", "qcow2", "-b", posix(base.resolve()),
                     "-F", "qcow2", posix(overlay)], check=True)
+    info = image_info(qemu_img, overlay)
+    say(f"overlay {overlay.name}: format={info.get('format')} backing={info.get('backing-filename')} "
+        f"({'the base disk' if backing_ok(info, base) else 'NOT THE BASE DISK'})")
+    if not backing_ok(info, base):
+        out.close()
+        return 1
     shutil.copyfile(vars_src, workdir / "vars.fd")
     port = free_port()
     cmd = build_command(qemu, accel_arg(accel, args.accel_opts), args.machine, args.mem, port, workdir, code, args.cpu,
                         disk_args(args.disk_if, overlay, args.disk_bootindex),
-                        expand(extra, root, host["media_dir"]))
+                        smp_args(args.smp) + expand(extra, root, host["media_dir"]))
     version, _ = lab.qemu_info(qemu)
     say(f"run={args.run} host={os_name} accel={accel_arg(accel, args.accel_opts)} duration={args.duration}s interval={args.interval}s "
-        f"machine={args.machine} mem={args.mem} cpu={args.cpu or 'default'} disk_if={args.disk_if} "
+        f"machine={args.machine} mem={args.mem} cpu={args.cpu or 'default'} smp={args.smp or 'default'} disk_if={args.disk_if} "
         f"disk_bootindex={args.disk_bootindex if args.disk_bootindex is not None else 'none'}")
     say(f"lab volume {profile['lab_volume_label']} at {posix(root)}; workdir runs/{args.run}")
-    say(f"base disk {args.base} sha256={before} (opened only as the overlay's backing file)")
-    say(f"vars source {args.vars} sha256={sha256(vars_src)}")
+    say(f"base disk {args.base} sha256={before}, read-only attribute set (opened only as the overlay's backing file)")
+    say(f"vars source {args.vars} sha256={vars_before}, read-only attribute set")
     say(f"firmware code {args.code} sha256={sha256(code)}")
     say(f"qemu {version}")
     say("command: " + " ".join(cmd[1:]))
