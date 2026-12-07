@@ -98,6 +98,11 @@ def should_resume(status, enabled):
     return bool(enabled) and status.get("status") == "paused"
 
 
+def should_stop(status, enabled):
+    """True if the observer should end early: asked to, and the guest has shut down (QEMU paused it, A-79)."""
+    return bool(enabled) and status.get("status") == "shutdown"
+
+
 def key_sequence(spec):
     """Parse 'SECONDS:qcode+qcode,...' into [(seconds, [qcodes])] for key combinations (A-78)."""
     steps = []
@@ -130,6 +135,8 @@ def main():
                         help="send QMP system_reset (a hard guest reset) at this elapsed second (A-67)")
     parser.add_argument("--key-sequence",
                         help="key combinations at given seconds, e.g. '110:meta_l+x,113:u,116:r' (A-78)")
+    parser.add_argument("--stop-on-shutdown", action="store_true",
+                        help="end the observation when the VM's run state is 'shutdown' (A-79)")
     parser.add_argument("--resume-on-pause", action="store_true",
                         help="at each sample, send QMP cont if the VM is paused, and record it (A-60)")
     parser.add_argument("--probe-registers-from", type=float,
@@ -202,6 +209,9 @@ def main():
             time.sleep(max(0, target - time.monotonic()))
             status = qmp.command("query-status")
             qmp._record({"sample": sample, "status": status})
+            if should_stop(status, args.stop_on_shutdown):
+                qmp._record({"sample": sample, "action": "stop: the guest shut down"})
+                break
             if should_resume(status, args.resume_on_pause):
                 qmp.command("cont")
                 qmp._record({"sample": sample, "action": "cont (VM was paused)"})

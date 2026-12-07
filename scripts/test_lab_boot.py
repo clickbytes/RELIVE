@@ -117,5 +117,14 @@ class InstallCommandTests(unittest.TestCase):
         self.assertEqual(plain[plain.index("-smp") + 1], "1")
 
 
+
+class RestartWantedTests(unittest.TestCase):
+    def test_restart_only_for_reset_reasons(self):
+        self.assertTrue(lab_boot.restart_wanted("guest-reset"))
+        self.assertTrue(lab_boot.restart_wanted("host-qmp-system-reset"))
+        self.assertFalse(lab_boot.restart_wanted("guest-shutdown"))
+        self.assertFalse(lab_boot.restart_wanted(None))
+        self.assertEqual(lab_boot.COLD_RESTART_ACTION, ["-action", "reboot=shutdown,shutdown=pause"])
+
 if __name__ == "__main__":
     unittest.main()
