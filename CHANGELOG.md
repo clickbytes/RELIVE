@@ -6,6 +6,8 @@ Newest first. All entries belong to the unreleased 0.1.0 research draft; nothing
 
 ### 2026-12-06
 
+- **A-52 result; A-53 preregistered**: under WHPX the Windows stall comes with two virtual processors. With `-smp 1` Windows Setup shows in 30 s (A-52a). HPET off and Hyper-V enlightenments do not remove the stall (A-52c, A-52d); the `pc` machine did not boot the DVD (A-52b, inconclusive). A-53 repeats the unattended install under WHPX with one processor (`lab_install.py --plain-firmware`).
+
 - **A-52 preregistered**: four parallel single-change WHPX variants for the Windows stall (`-smp 1`, machine `pc`, HPET off, Hyper-V enlightenments). It also records a correction: A-43 to A-47 already used the plain non-SMM firmware, so that was not an untried factor.
 
 - **A-49 result; A-50 invalid; A-51 preregistered**:

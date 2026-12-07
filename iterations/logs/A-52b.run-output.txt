@@ -1,0 +1,34 @@
+run=a52b-whpx-pc host=windows accel=whpx duration=300s interval=15s machine=pc mem=4096 cpu=Haswell disk_if=ide disk_bootindex=none
+lab volume RELIVE-LAB at I:/; workdir runs/a52b-whpx-pc
+base disk images/probe/empty.qcow2 sha256=68b2538c0be9b17a4a5250ac3704811c943a17e3f9315bd2c750b1833be3986d (opened only as the overlay's backing file)
+vars source media/firmware/ubuntu-ovmf-2024.02-2ubuntu0.10/OVMF_VARS_4M.fd sha256=5d2ac383371b408398accee7ec27c8c09ea5b74a0de0ceea6513388b15be5d1e
+firmware code media/firmware/ubuntu-ovmf-2024.02-2ubuntu0.10/OVMF_CODE_4M.fd sha256=ad23261d43116abc3747d59a7837fbf578c9586a8993f4eeba064cd07eccb083
+qemu QEMU emulator version 11.1.0 (v11.1.0-12130-ge470268ff4)
+command: -accel whpx -machine pc -m 4096 -display none -monitor none -net none -qmp tcp:127.0.0.1:49513,server=on,wait=off -serial file:I:/runs/a52b-whpx-pc/serial.log -drive if=pflash,format=raw,readonly=on,file=I:/media/firmware/ubuntu-ovmf-2024.02-2ubuntu0.10/OVMF_CODE_4M.fd -drive if=pflash,format=raw,file=I:/runs/a52b-whpx-pc/vars.fd -cpu Haswell -drive if=ide,format=qcow2,file=I:/runs/a52b-whpx-pc/overlay.qcow2 -smp 2 -drive file=C:/Temp/RELIVE-media/Windows/windows11-26h2-en-us.iso,media=cdrom,format=raw,readonly=on -boot order=d
+started 2026-12-07T03:12:37Z
+observer rc=0; qemu rc=0 after 301 s (wall clock); quit over QMP=True; qemu output: qemu-system-x86_64.exe: -accel whpx: warning: WHPX: Failed to get performance monitoring features, hr=80370300 qemu-system-x86_64.exe: warning: host doesn't support requested feature: CPUID[eax=01h].ECX.tsc-deadline [bit 24] qemu-system-x86_64.exe: warning: host doesn't support requested feature: CPUID[eax=07h,ecx=00h].EBX.hle [bit 4] qemu-system-x86_64.exe: warning: host doesn't support requested feature: CPUID[eax=07h,ecx=00h].EBX.rtm [bit 11] qemu-system-x86_64.exe: warning: host doesn't support requested feature: CPUID[eax=01h].ECX.tsc-deadline [bit 24] qemu-system-x86_64.exe: warning: host doesn't support requested feature: CPUID[eax=07h,ecx=00h].EBX.hle [bit 4] qemu-system-x86_64.exe: warning: host doesn't support requested feature: CPUID[eax=07h,ecx=00h].EBX.rtm [bit 11]
+base disk sha256 after=68b2538c0be9b17a4a5250ac3704811c943a17e3f9315bd2c750b1833be3986d unchanged
+vars after sha256=35a662bfe7fcaf86f38382a7a919acb9a26de98b82e5078989f1bbcbbebcaaa9
+serial sha256=71153232f5f08d49c1abeb89d7a7fed36844b99793a6b29426f26c0919e95a7b qmp log sha256=ecd45765727854cd85313f9db5d123a8033b0d085e9b25b1b0ea030a99118b87
+--- screenshots (sample, PPM sha256, wall-clock file time); a PNG copy is written next to each
+screen-00 15e7d086f38e02fb3b8af538b68d76619b0ecf56927333e1ba7510e79346fb03 03:12:38Z
+screen-01 404b1bf561b3660a48fd32508629bebb56fa85a1edce9a7b024c417ffbc115d1 03:12:53Z
+screen-02 404b1bf561b3660a48fd32508629bebb56fa85a1edce9a7b024c417ffbc115d1 03:13:08Z
+screen-03 404b1bf561b3660a48fd32508629bebb56fa85a1edce9a7b024c417ffbc115d1 03:13:23Z
+screen-04 404b1bf561b3660a48fd32508629bebb56fa85a1edce9a7b024c417ffbc115d1 03:13:38Z
+screen-05 404b1bf561b3660a48fd32508629bebb56fa85a1edce9a7b024c417ffbc115d1 03:13:53Z
+screen-06 404b1bf561b3660a48fd32508629bebb56fa85a1edce9a7b024c417ffbc115d1 03:14:08Z
+screen-07 404b1bf561b3660a48fd32508629bebb56fa85a1edce9a7b024c417ffbc115d1 03:14:23Z
+screen-08 404b1bf561b3660a48fd32508629bebb56fa85a1edce9a7b024c417ffbc115d1 03:14:38Z
+screen-09 404b1bf561b3660a48fd32508629bebb56fa85a1edce9a7b024c417ffbc115d1 03:14:53Z
+screen-10 404b1bf561b3660a48fd32508629bebb56fa85a1edce9a7b024c417ffbc115d1 03:15:08Z
+screen-11 404b1bf561b3660a48fd32508629bebb56fa85a1edce9a7b024c417ffbc115d1 03:15:23Z
+screen-12 404b1bf561b3660a48fd32508629bebb56fa85a1edce9a7b024c417ffbc115d1 03:15:38Z
+screen-13 404b1bf561b3660a48fd32508629bebb56fa85a1edce9a7b024c417ffbc115d1 03:15:53Z
+screen-14 404b1bf561b3660a48fd32508629bebb56fa85a1edce9a7b024c417ffbc115d1 03:16:08Z
+screen-15 404b1bf561b3660a48fd32508629bebb56fa85a1edce9a7b024c417ffbc115d1 03:16:23Z
+screen-16 404b1bf561b3660a48fd32508629bebb56fa85a1edce9a7b024c417ffbc115d1 03:16:38Z
+screen-17 404b1bf561b3660a48fd32508629bebb56fa85a1edce9a7b024c417ffbc115d1 03:16:53Z
+screen-18 404b1bf561b3660a48fd32508629bebb56fa85a1edce9a7b024c417ffbc115d1 03:17:08Z
+screen-19 404b1bf561b3660a48fd32508629bebb56fa85a1edce9a7b024c417ffbc115d1 03:17:23Z
+screen-20 404b1bf561b3660a48fd32508629bebb56fa85a1edce9a7b024c417ffbc115d1 03:17:38Z
