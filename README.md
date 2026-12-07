@@ -8,13 +8,24 @@ An open, offline-first research project for simpler BIOS/UEFI updates, hardware 
 
 > Your hardware. One maintenance path. A history you can read.
 
-**Status (2026-12-06):** v0.1.0 research draft; stage 0.2 is open. The evidence so far:
+**Status (2026-12-07):** v0.1.0 research draft. **Stage 0.2 (read-only alpha) is ready for acceptance and further development.** The evidence so far:
 
 - a browser model;
 - read-only experiments in QEMU/OVMF, including an emulated twin of a real PC;
+- installed Debian and Windows 11 booting offline in a VM, also after the RELIVE inventory in the same boot;
 - one read-only snapshot of that PC, taken from Windows.
 
-No firmware has been written, and no physical update, recovery or manufacturer adoption has been validated. [Project state](#project-state)
+No firmware has been written, and no physical update, recovery or manufacturer adoption has been validated. [Ready for acceptance](#ready-for-acceptance-and-further-development) · [Project state](#project-state)
+
+## Ready for acceptance and further development
+
+Everything below is handed over for review (acceptance) and for further development. Acceptance here means a check of recorded evidence against the 0.2 exit criterion in [VERSIONS](VERSIONS.md); it is not a release.
+
+- **To review:** the [C1 checklist](iterations/I-0002.md#c1-reviewer-checklist-against-the-versions-02-exit-criterion-2026-12-07-prepared-by-the-agent-second-review-pending) in I-0002. Items 1 to 12 are met on the recorded evidence; item 13, a second reviewer, is the owner's (or someone the owner names).
+- **Delivered for 0.2:** a read-only UEFI inventory (`ReliveInventory` 0.3.0) with PCI, SMBIOS, FMP and ESRT reading and bounded handling of malformed data (A-01 to A-10); installed Debian and Windows 11 booting offline, alone and after the inventory (A-31, A-32, A-37, A-38, A-41, A-66, A-80); the identity, update and recovery review (I4 parts 1 and 2); a native lab under WHPX with a runner, an observer and cold restarts ([lab/README](lab/README.md), [D-0006](decisions/D-0006.md), [D-0007](decisions/D-0007.md)).
+- **After acceptance:** C2 updates the records, and a tag such as `v0.2.0-alpha` is made only if the owner asks.
+- **Known limits:** VM evidence is not hardware evidence. Two vCPUs under WHPX need `--cold-restarts`, because a QEMU defect in the reset path is avoided, not fixed (D-0007). A Debian guest aborts QEMU at a forced reset under WHPX (A-69 to A-73). The physical UEFI-shell and Linux views (H4, H5) and the twin comparison (E4) wait for the owner's reboot.
+- **Where to continue:** the [next steps](#project-state) below and the work graph in [PROCESS](docs/PROCESS.md).
 
 [Prototype](#try-it) · [Project state](#project-state) · [BIOS first](#bios-first) · [Architecture](#where-relive-lives) · [Second-hand hardware](#hardware-should-have-a-mileage-too) · [Roadmap](#roadmap) · [Records](#records-and-ids)
 
@@ -89,7 +100,7 @@ Clone the repository, open [prototype/index.html](prototype/index.html) locally 
 git clone https://github.com/clickbytes/RELIVE.git
 cd RELIVE
 node --test prototype/model.test.js                      # model tests
-python -m unittest discover -s scripts -p "test_*.py"    # machine profile validator tests
+python -m unittest discover -s scripts -p "test_*.py"    # validator, lab runner and observer tests
 python scripts/check_local_links.py                      # local links in Markdown and HTML
 ```
 
@@ -99,7 +110,7 @@ The QEMU/OVMF experiments A-01 to A-38 ran in WSL with QEMU, OVMF and EDK II. Fr
 
 ## Project state
 
-Updated 2026-12-07 (`main` after PR #85). Each piece of evidence is labelled as one of:
+Updated 2026-12-07 (`main` after PR #107). Each piece of evidence is labelled as one of:
 
 - **model**: the JavaScript simulation;
 - **VM**: an observation in QEMU/OVMF;
@@ -112,16 +123,16 @@ A VM observation is never treated as hardware evidence.
 |---|---|---|
 | Model ([I-0001](iterations/I-0001.md)) | Browser prototype of BIOS discovery, approval, restart, POST confirmation and independent recovery, including failures; 22/22 model tests | Abstract only: no real flash, trust, power loss or hardware I/O |
 | Read-only UEFI inventory ([I-0002](iterations/I-0002.md)), VM | `ReliveInventory` 0.3.0 lists PCI identity, whitelisted SMBIOS types 0 to 3, FMP (with lowest and last-attempt fields) and ESRT, and its builds are reproducible. Fictional PCI-linked FMP/ESRT fixtures work, malformed data stays bounded, and a fresh boot shows nothing left behind (A-01 to A-10). Two machines differing only in the fictional board version are told apart exactly, with nothing else changed (A-34, A-35) | A-04 itself, a PCI revision change, is unrun. No malformed-SMBIOS fixture |
-| Ordinary offline boot (the 0.2 gate), VM | Debian 13.8 installed (A-19). It boots offline to the login prompt two of two times (A-31, A-32), and two of two times after the RELIVE inventory in the same boot (A-37, A-38). On the native lab under WHPX it boots in about 15 s (A-39 to A-41), also with two vCPUs (A-56). Windows 11 installs unattended under WHPX with the Hyper-V APIC and two vCPUs, from the DVD to the lock screen in 11 minutes, without a key or a product-key page (A-58). With one vCPU the installed disk signs in and reaches the desktop at about 180 s, and shuts down cleanly on the ACPI power button (A-64, A-65) | Ordinary Windows boots of the settled base v2 (W3) and a boot after the RELIVE inventory (W4). With two vCPUs the guest's servicing reset faulted in WHPX (exit code 4) in two of four boots of the A-58 base (A-59, A-62), and with one vCPU in none of seven (A-63 to A-65). The cause is not found |
+| Ordinary offline boot (the 0.2 gate), VM | Debian 13.8 installed (A-19). It boots offline to the login prompt two of two times (A-31, A-32), and two of two times after the RELIVE inventory in the same boot (A-37, A-38). On the native lab under WHPX it boots in about 15 s (A-39 to A-41). Windows 11 installs unattended under WHPX (A-58), signs in and shuts down cleanly (A-64, A-65). Its settled disk boots to the lock screen six of six times, in 10 s with one vCPU and 15 s with two (A-66), and two of two times after the RELIVE inventory in the same boot (A-80). Restarts work with one vCPU (A-67) and, with `--cold-restarts`, with two (A-77 forced, A-79 requested by Windows) | Acceptance: the second reviewer of the C1 checklist. Two vCPUs need cold restarts: a QEMU/WHPX defect leaves the second vCPU running at a warm reset (H-R1, reproduced without Windows in A-74; avoided, not fixed, [D-0007](decisions/D-0007.md)). A Debian guest aborts QEMU at a forced reset (A-69 to A-73) |
 | Physical read-only ([I-0004](iterations/I-0004.md), [D-0004](decisions/D-0004.md)), physical | Windows-side snapshot of the owner's PC: Gigabyte Z690 GAMING X DDR4, AMI BIOS F31b, four ESRT entries (H3). Boot stick built, rehearsed in QEMU, written, and amended to inventory 0.3.0 before the session (H2) | UEFI-shell and Linux views (H4, H5) wait for one reboot by the owner. A source reading found a risk to P7: a menu may appear after the shell returns |
 | Emulated machines ([I-0005](iterations/I-0005.md), [D-0005](decisions/D-0005.md)), VM | Machine profile format v1 with a validator. A twin of the owner's PC whose SMBIOS (T1), ESRT and FMP, including the lowest and last-attempt fields (T2), match the recorded Windows view. The RELIVE OVMF image builds reproducibly and installs nothing without a valid profile | Comparison with the physical H4/H5 views, preregistered (E4, T3). SMBIOS version 3.0 against 3.6 on the PC; types 1 and 3. Windows' view of the twin |
 | BIOS update, stage 0.3 | – | Not started. No write experiment, even virtual, before 0.2 closes |
 
 Next steps, in order:
 
-1. The 0.2 gate review: I4 part 2 (the Windows path) and the C1 checklist. W4 is done: Windows boots after the RELIVE inventory (A-80). W3 is done: six of six ordinary boots of base v2 (A-66), one vCPU works, and two vCPUs work with cold restarts (A-67 to A-77).
-2. The physical H4/H5 run when the owner reboots, then the twin comparison (E4).
-3. The identity, update and recovery review (I4) and the 0.2 gate (C1, C2). The host-native EDK II build (N3) is still open.
+1. **Acceptance of 0.2:** the owner reviews the C1 checklist; then C2 updates VERSIONS, README, TODO and CHANGELOG; a tag only on the owner's decision. W3, W4 and the I4 review are done (A-66 to A-80).
+2. **Physical evidence:** the H4/H5 run when the owner reboots, then the twin comparison (E4, Q-0007).
+3. **Further development:** the RELIVE OVMF with its FMP fixtures under WHPX (E3); the 0.2 loose ends (A-04, Windows' own firmware view, the Debian reset abort); the host-native EDK II build (N3); then I-0003 opens stage 0.3, a virtual update of one emulated platform.
 
 The full work graph is in [PROCESS](docs/PROCESS.md), and research decisions are in [RESEARCH_PLAN](docs/RESEARCH_PLAN.md). GPU lifetime counters and factory drivers are future work.
 
@@ -184,7 +195,7 @@ Other numbering schemes:
 | [`prototype/`](prototype/) | Browser model and its tests (offline) |
 | [`uefi/`](uefi/) | EDK II code: the read-only inventory, FMP/ESRT fixtures, the RELIVE machine driver and the files for the boot stick |
 | [`machines/`](machines/) | Machine profiles for emulated machines, with their format |
-| [`scripts/`](scripts/) | Profile validator, OVMF build, stick staging and rehearsal, QMP observer, link checker |
+| [`scripts/`](scripts/) | Profile validator, OVMF build, stick staging and rehearsal, the native lab runner (`lab_boot.py`, with cold restarts) and QMP observer, the L2 and W4 inventory disk builders, link checker |
 | [`sources/`](sources/) | Prior-art and specification reading queue |
 | [`assets/`](assets/) | Original SVG figures |
 

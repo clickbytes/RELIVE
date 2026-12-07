@@ -15,13 +15,14 @@ Version numbers are planning labels, not dates or commitments. Research draft 0.
 
 Core, Update, Recovery, Driver, Class, Life and repository software may evolve independently. Every version must preserve normal offline operation. New optional features cannot force a device or host to implement unrelated profiles. Negotiate common supported capabilities and reject unsupported updates, not ordinary operation.
 
-**Status (2026-12-06):** 0.2 is open and 0.3 has not begun.
+**Status (2026-12-07):** 0.2 is ready for acceptance: items 1 to 12 of its exit criterion are met on recorded evidence, and the second review (C1 item 13) and any tag are the owner's. It is not closed or released. 0.3 has not begun.
 
-- **VM observations** ([I-0002](iterations/I-0002.md)):
+- **VM observations** ([I-0002](iterations/I-0002.md), checklist in its C1 section):
   - synthetic PCI-linked FMP/ESRT enumeration (A-10);
-  - Debian 13.8 offline login (A-19);
-  - the Windows 11 Setup screen with `-cpu Haswell`, two of two runs (A-29, A-30).
-- **Not yet observed:** repeated Debian boots, a Windows installation, and ordinary offline boot of an installed Windows.
+  - installed Debian 13.8 boots offline, two of two, and after the RELIVE inventory in the same boot (A-31, A-32, A-37, A-38, A-41);
+  - installed Windows 11 boots offline, six of six (A-66), and after the RELIVE inventory, two of two (A-80);
+  - the identity, update and recovery review (I4 parts 1 and 2).
+- **Known limits:** two vCPUs under WHPX need cold restarts ([D-0007](decisions/D-0007.md)); A-04 is unrun.
 - **Owner's PC** ([I-0004](iterations/I-0004.md)): a Windows-side read-only snapshot was recorded. The UEFI-shell and Linux views are prepared but not yet run.
 - **Emulated twin of that PC** ([I-0005](iterations/I-0005.md)): its SMBIOS, ESRT and FMP match the recorded Windows view in the VM. This is a VM observation, not hardware evidence.
 

@@ -122,6 +122,10 @@ The ISO's El Torito UEFI entry points to a FAT12 image containing `EFI/BOOT/BOOT
 
 Repository checks after A-23: `node --test prototype/model.test.js` passed 17/17; `python scripts/check_local_links.py` checked 93 local links in 35 Markdown/HTML files with zero missing targets; `git diff --check` passed. The existing [offline prototype screenshot](../iterations/logs/prototype-offline.png) was manually inspected again; no HTML files changed during A-23. That inspection covers the initial screen, not interactive behavior.
 
+## Later runs (A-24 to A-80)
+
+From A-24 on, the commands, logs, hashes and results are recorded only in [I-0002](../iterations/I-0002.md): the Windows Setup and install runs, the ordinary Debian and Windows boots, the native lab under WHPX ([D-0006](../decisions/D-0006.md)), the two-vCPU reset diagnosis ([D-0007](../decisions/D-0007.md)) and the boots after the inventory (L2, W4). The 0.2 checklist is the C1 section there.
+
 ## Alpha 0.3
 
 Not started. The 0.2 gate must close first; no Q-0002 iteration or update fixture is represented as executed.
