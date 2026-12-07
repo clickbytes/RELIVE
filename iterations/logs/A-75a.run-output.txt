@@ -1,0 +1,51 @@
+overlay overlay.qcow2: format=qcow2 backing=I:/images/windows11-whpx-v2.qcow2 (the base disk)
+run=a75a host=windows accel=whpx,kernel-irqchip=off duration=180s interval=5s machine=q35 mem=4096 cpu=Haswell smp=2 disk_if=ide disk_bootindex=none
+lab volume RELIVE-LAB at I:/; workdir runs/a75a
+base disk images/windows11-whpx-v2.qcow2 sha256=25d4e8ea7fed4118be9e213f5d7752ecbc28aa53301867a86aef90a24866eadc, read-only attribute set (opened only as the overlay's backing file)
+vars source images/windows11-whpx-v2.vars.fd sha256=2b82bfd6d57af1a8aae6c205bfc3ba390455adc7741dbbbe3b927a27a5140528, read-only attribute set
+firmware code media/firmware/ubuntu-ovmf-2024.02-2ubuntu0.10/OVMF_CODE_4M.fd sha256=ad23261d43116abc3747d59a7837fbf578c9586a8993f4eeba064cd07eccb083
+qemu QEMU emulator version 11.1.0 (v11.1.0-12130-ge470268ff4)
+command: -accel whpx,kernel-irqchip=off -machine q35 -m 4096 -display none -monitor none -net none -qmp tcp:127.0.0.1:62241,server=on,wait=off -serial file:I:/runs/a75a/serial.log -drive if=pflash,format=raw,readonly=on,file=I:/media/firmware/ubuntu-ovmf-2024.02-2ubuntu0.10/OVMF_CODE_4M.fd -drive if=pflash,format=raw,file=I:/runs/a75a/vars.fd -cpu Haswell -drive if=ide,format=qcow2,file=I:/runs/a75a/overlay.qcow2 -smp 2
+started 2026-12-07T15:14:34Z
+observer rc=0; qemu rc=0 after 181 s (wall clock); quit over QMP=True; qemu output: qemu-system-x86_64.exe: -accel whpx,kernel-irqchip=off: warning: WHPX: Failed to get performance monitoring features, hr=80370300 qemu-system-x86_64.exe: warning: host doesn't support requested feature: CPUID[eax=01h].ECX.tsc-deadline [bit 24] qemu-system-x86_64.exe: warning: host doesn't support requested feature: CPUID[eax=07h,ecx=00h].EBX.hle [bit 4] qemu-system-x86_64.exe: warning: host doesn't support requested feature: CPUID[eax=07h,ecx=00h].EBX.rtm [bit 11] qemu-system-x86_64.exe: warning: host doesn't support requested feature: CPUID[eax=01h].ECX.tsc-deadline [bit 24] qemu-system-x86_64.exe: warning: host doesn't support requested feature: CPUID[eax=07h,ecx=00h].EBX.hle [bit 4] qemu-system-x86_64.exe: warning: host doesn't support requested feature: CPUID[eax=07h,ecx=00h].EBX.rtm [bit 11]
+base disk sha256 after=25d4e8ea7fed4118be9e213f5d7752ecbc28aa53301867a86aef90a24866eadc unchanged
+vars after sha256=603334a53d565c7007cd41635a7ab6df1a55a6ead74dc10ffb68bc1215cbfcd9
+serial sha256=e497b5988b908906a59e27956c0cf1d1ca92338de6163c58e470cfc79ec1e065 qmp log sha256=18d05a9baf6d879384dacf01d2f4adf11cc349c46c63636e2aec92367f31366d
+--- screenshots (sample, PPM sha256, wall-clock file time); a PNG copy is written next to each
+screen-00 d4e96a65fd4f8e97bc1d762fc90cf2593bc2efb53a3125a72502fdae0f09395c 15:14:35Z
+screen-01 1100014cc077471ebcb542b17b4ccfb9fc25c93b44612022d123c4a2f44a14ab 15:14:40Z
+screen-02 1100014cc077471ebcb542b17b4ccfb9fc25c93b44612022d123c4a2f44a14ab 15:14:45Z
+screen-03 1100014cc077471ebcb542b17b4ccfb9fc25c93b44612022d123c4a2f44a14ab 15:14:50Z
+screen-04 1100014cc077471ebcb542b17b4ccfb9fc25c93b44612022d123c4a2f44a14ab 15:14:55Z
+screen-05 1100014cc077471ebcb542b17b4ccfb9fc25c93b44612022d123c4a2f44a14ab 15:15:00Z
+screen-06 1100014cc077471ebcb542b17b4ccfb9fc25c93b44612022d123c4a2f44a14ab 15:15:05Z
+screen-07 1100014cc077471ebcb542b17b4ccfb9fc25c93b44612022d123c4a2f44a14ab 15:15:10Z
+screen-08 1100014cc077471ebcb542b17b4ccfb9fc25c93b44612022d123c4a2f44a14ab 15:15:15Z
+screen-09 1100014cc077471ebcb542b17b4ccfb9fc25c93b44612022d123c4a2f44a14ab 15:15:20Z
+screen-10 1100014cc077471ebcb542b17b4ccfb9fc25c93b44612022d123c4a2f44a14ab 15:15:25Z
+screen-11 1100014cc077471ebcb542b17b4ccfb9fc25c93b44612022d123c4a2f44a14ab 15:15:30Z
+screen-12 1100014cc077471ebcb542b17b4ccfb9fc25c93b44612022d123c4a2f44a14ab 15:15:35Z
+screen-13 1100014cc077471ebcb542b17b4ccfb9fc25c93b44612022d123c4a2f44a14ab 15:15:40Z
+screen-14 1100014cc077471ebcb542b17b4ccfb9fc25c93b44612022d123c4a2f44a14ab 15:15:45Z
+screen-15 1100014cc077471ebcb542b17b4ccfb9fc25c93b44612022d123c4a2f44a14ab 15:15:50Z
+screen-16 1100014cc077471ebcb542b17b4ccfb9fc25c93b44612022d123c4a2f44a14ab 15:15:55Z
+screen-17 1100014cc077471ebcb542b17b4ccfb9fc25c93b44612022d123c4a2f44a14ab 15:16:00Z
+screen-18 1100014cc077471ebcb542b17b4ccfb9fc25c93b44612022d123c4a2f44a14ab 15:16:05Z
+screen-19 b80bc19302491ef3d70a519c0a7761a71ac5bfbe1586d2bcaaa8c5a404b3d02f 15:16:10Z
+screen-20 b80bc19302491ef3d70a519c0a7761a71ac5bfbe1586d2bcaaa8c5a404b3d02f 15:16:15Z
+screen-21 b80bc19302491ef3d70a519c0a7761a71ac5bfbe1586d2bcaaa8c5a404b3d02f 15:16:20Z
+screen-22 b80bc19302491ef3d70a519c0a7761a71ac5bfbe1586d2bcaaa8c5a404b3d02f 15:16:25Z
+screen-23 b80bc19302491ef3d70a519c0a7761a71ac5bfbe1586d2bcaaa8c5a404b3d02f 15:16:30Z
+screen-24 b80bc19302491ef3d70a519c0a7761a71ac5bfbe1586d2bcaaa8c5a404b3d02f 15:16:35Z
+screen-25 b80bc19302491ef3d70a519c0a7761a71ac5bfbe1586d2bcaaa8c5a404b3d02f 15:16:40Z
+screen-26 b80bc19302491ef3d70a519c0a7761a71ac5bfbe1586d2bcaaa8c5a404b3d02f 15:16:45Z
+screen-27 b80bc19302491ef3d70a519c0a7761a71ac5bfbe1586d2bcaaa8c5a404b3d02f 15:16:50Z
+screen-28 b80bc19302491ef3d70a519c0a7761a71ac5bfbe1586d2bcaaa8c5a404b3d02f 15:16:55Z
+screen-29 b80bc19302491ef3d70a519c0a7761a71ac5bfbe1586d2bcaaa8c5a404b3d02f 15:17:00Z
+screen-30 b80bc19302491ef3d70a519c0a7761a71ac5bfbe1586d2bcaaa8c5a404b3d02f 15:17:05Z
+screen-31 b80bc19302491ef3d70a519c0a7761a71ac5bfbe1586d2bcaaa8c5a404b3d02f 15:17:10Z
+screen-32 b80bc19302491ef3d70a519c0a7761a71ac5bfbe1586d2bcaaa8c5a404b3d02f 15:17:15Z
+screen-33 b80bc19302491ef3d70a519c0a7761a71ac5bfbe1586d2bcaaa8c5a404b3d02f 15:17:20Z
+screen-34 b80bc19302491ef3d70a519c0a7761a71ac5bfbe1586d2bcaaa8c5a404b3d02f 15:17:25Z
+screen-35 b80bc19302491ef3d70a519c0a7761a71ac5bfbe1586d2bcaaa8c5a404b3d02f 15:17:30Z
+screen-36 b80bc19302491ef3d70a519c0a7761a71ac5bfbe1586d2bcaaa8c5a404b3d02f 15:17:35Z
