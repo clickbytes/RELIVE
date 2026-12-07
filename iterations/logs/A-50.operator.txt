@@ -1,0 +1,1 @@
+2026-12-07T01:50:22Z QMP quit sent on the operator port: run invalid, the DVD boot prompt was missed (No bootable option); stopped by the operator

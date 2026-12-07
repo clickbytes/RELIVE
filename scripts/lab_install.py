@@ -14,7 +14,7 @@ disc as read-only CDs, -boot order=d, and a new writable qcow2 disk on the lab v
 - The window is --max seconds (the D-0003 bound of 12 h is 43200). The run ends when QEMU exits.
 
     python scripts/lab_install.py RUN --iso PATH --iso-sha256 HEX --answer PATH --max S
-        [--interval 60] [--key-at 5] [--accel tcg|whpx|auto] [--smp 2] [--low-priority]
+        [--interval 60] [--key-at 5] [--accel tcg|whpx|auto] [--smp 2] [--low-priority] [--key-times 2,3,4]
 
 --smp N gives the guest N virtual processors. Under TCG each one is a host thread, so more of them
 use more host cores (A-49 used 2 of 16 logical processors). --low-priority starts QEMU with the
@@ -61,6 +61,7 @@ def main(argv=None):
     ap.add_argument("--interval", type=int, default=60)
     ap.add_argument("--key-at", type=float, default=5)
     ap.add_argument("--accel", default="tcg", choices=["auto"] + sorted(lab.ACCELERATORS))
+    ap.add_argument("--key-times", help="extra comma-separated seconds for further `ret` presses")
     ap.add_argument("--smp", type=int, default=2)
     ap.add_argument("--low-priority", action="store_true")
     args = ap.parse_args(argv)
@@ -123,7 +124,8 @@ def main(argv=None):
             obs = subprocess.Popen(
                 [sys.executable, str(lab.REPO / "scripts" / "qmp_observe.py"), "--tcp", f"127.0.0.1:{port}",
                  "--output", str(workdir / "captures"), "--duration", str(args.max),
-                 "--interval", str(args.interval), "--send-key-at", str(args.key_at), "--key", "ret"],
+                 "--interval", str(args.interval), "--send-key-at", str(args.key_at), "--key", "ret"]
+                + (["--send-key-times", args.key_times] if args.key_times else []),
                 stdout=open(workdir / "observer.txt", "w"), stderr=subprocess.STDOUT)
         disk = workdir / "windows.qcow2"
         with open(workdir / "progress.tsv", "w", encoding="utf-8", newline="\n") as prog:

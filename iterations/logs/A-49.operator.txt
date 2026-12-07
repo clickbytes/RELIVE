@@ -1,0 +1,1 @@
+2026-12-07T01:47:53Z QMP quit sent on the operator port: run stopped by owner decision (2026-12-07, Polish: give more cores), not by a stop rule

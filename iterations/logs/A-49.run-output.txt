@@ -1,0 +1,14 @@
+run=a49-windows-install host=windows accel=tcg max=43200s interval=60s key_at=5s
+iso sha256=bd4307df32bc8af33b39ccecb1174aeb345386630f89a2b86c7a4e36b55ea650
+answer answer.iso sha256=fa7e8197bc09d0624fee4901857112f47b1843b0dbb1cbcaa52b7d2bbcbfb08a
+code media/firmware/ubuntu-ovmf-2024.02-2ubuntu0.10/OVMF_CODE_4M.ms.fd sha256=1286f2a3217d09b374d05951355d7a561c8bacecd74845c8a1fbb71a48c0de8d vars template media/firmware/ubuntu-ovmf-2024.02-2ubuntu0.10/OVMF_VARS_4M.ms.fd sha256=a9b2b13aba3d4629593913471af7545bd8eef1d414f33cab4c86fff7d5bc09b9
+qemu QEMU emulator version 11.1.0 (v11.1.0-12130-ge470268ff4)
+observer qmp port=54462; operator qmp port=54463 (127.0.0.1)
+command: -accel tcg -machine q35,smm=on -m 4096 -display none -monitor none -net none -qmp tcp:127.0.0.1:54462,server=on,wait=off -serial file:I:/runs/a49-windows-install/serial.log -drive if=pflash,format=raw,readonly=on,file=I:/media/firmware/ubuntu-ovmf-2024.02-2ubuntu0.10/OVMF_CODE_4M.ms.fd -drive if=pflash,format=raw,file=I:/runs/a49-windows-install/vars.fd -cpu Haswell -drive file=I:/runs/a49-windows-install/windows.qcow2,format=qcow2,if=ide,index=2 -smp 2 -global driver=cfi.pflash01,property=secure,value=on -drive file=C:/Temp/RELIVE-media/Windows/windows11-26h2-en-us.iso,media=cdrom,format=raw,readonly=on -drive file=D:/RELIVE-private/W2/a49-answer/answer.iso,media=cdrom,format=raw,readonly=on -qmp tcp:127.0.0.1:54463,server=on,wait=off -boot order=d
+started 2026-12-07T00:52:46Z
+qemu rc=0 ended after 3361 s (wall clock)
+ended 2026-12-07T01:48:46Z
+iso sha256 after=bd4307df32bc8af33b39ccecb1174aeb345386630f89a2b86c7a4e36b55ea650 unchanged
+vars after sha256=60637ec910f6c2d65383e1003af1c54bff4740fdf84ab4679bbdd7df92ba5835
+windows.qcow2 bytes=19036962816 sha256=96739690b67bb7137c94b8f076e1ea4a3f6082bae7ddf01897e4a5860f7c81cf
+screenshots: 56 (hashes in captures-sha256.txt)
