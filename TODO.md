@@ -4,7 +4,7 @@ Updated 2026-12-07. Stage 0.2 (read-only) is still open, and no 0.3 update exper
 
 ## Next, in order
 
-- [ ] **W3, W4** — two ordinary offline boots of the A-58 Windows disk under WHPX, from fresh overlays, with the settings in [lab/README](lab/README.md), then a boot after the RELIVE inventory. Preregister first. Find a clean way to shut the guest down: it ignores the ACPI power button (A-58).
+- [ ] **W3, W4** — two ordinary offline boots of base v2 under WHPX (`images/windows11-whpx-v2.qcow2`, [lab/README](lab/README.md)), from fresh overlays: first with one vCPU, then two as a separate factor. Preregister A-66 first. Then a boot after the RELIVE inventory. The open question is the WHPX exit-code-4 fault with two vCPUs (2 of 4 boots of the A-58 base).
 - [ ] **N3** — the host-native EDK II build (D-0006). Visual Studio, NASM and LLVM are installed; `iasl` is missing.
 - [ ] **H4, H5** — physical read-only run on the owner's PC under [D-0004](decisions/D-0004.md): one reboot through the one-time boot menu. The stick is written and verified, and P3 to P7 are preregistered in [I-0004](iterations/I-0004.md). No firmware writes, no setting or variable changes, no internal-disk writes. Then **H6**: compare the three views in I-0004.
 - [ ] **E4** — compare the twin with the physical views field by field ([I-0005](iterations/I-0005.md), [Q-0007](questions/Q-0007.md)). Extend the twin profile only from recorded observations, for example SMBIOS types 1 and 3.
@@ -26,6 +26,7 @@ Updated 2026-12-07. Stage 0.2 (read-only) is still open, and no 0.3 update exper
 Details and limits are in the linked records.
 
 - [x] **N1, N2** — the native lab (D-0006): `lab/lab.json`, the `RELIVE-LAB` partition, the host-native runner (`lab_boot.py`, `lab_install.py`, QMP over TCP) and new baselines under WHPX (A-39 to A-41).
+- [x] **W3 preparation, W3.b** — one vCPU reaches the desktop (A-64), and an ACPI power button at the desktop shuts Windows down cleanly. The settled disk is base v2 (A-65, SHA-256 `25d4e8ea7fed…`).
 - [x] **W2** — the unattended Windows 11 install: under WHPX with the Hyper-V APIC and two vCPUs, the lock screen in 11 minutes (A-58). The WHPX two-vCPU stall was traced to QEMU's userspace APIC on this legacy host (A-43 to A-57, review in I-0002, S-0018).
 - [x] **RESEARCH_PLAN B — QMP observation harness**: records VM status, events and screenshots on a schedule, without repeated blind key input.
 - [x] **RESEARCH_PLAN C — A-24**: fresh OVMF variables and swtpm state, Windows ISO read-only, no network or installation disk, 180 s of QMP observation and screenshots, no key input. Optical prompt only, no Setup. [I-0002](iterations/I-0002.md)
