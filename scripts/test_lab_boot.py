@@ -17,8 +17,11 @@ class CommandTests(unittest.TestCase):
         self.assertEqual(lab_boot.disk_args("virtio", Path("/lab/runs/x/overlay.qcow2"), 1),
                          ["-drive", "if=none,id=osdisk,format=qcow2,file=/lab/runs/x/overlay.qcow2",
                           "-device", "virtio-blk-pci,drive=osdisk,bootindex=1"])
+        self.assertEqual(lab_boot.disk_args("ide", Path("/lab/runs/x/overlay.qcow2"), 1),
+                         ["-drive", "if=none,id=osdisk,format=qcow2,file=/lab/runs/x/overlay.qcow2",
+                          "-device", "ide-hd,drive=osdisk,bus=ide.0,bootindex=1"])
         with self.assertRaises(ValueError):
-            lab_boot.disk_args("ide", Path("o.qcow2"), 1)
+            lab_boot.disk_args("scsi", Path("o.qcow2"), 1)
 
     def test_build_command_is_offline_and_uses_fresh_vars(self):
         cmd = lab_boot.build_command("qemu", "whpx", "q35", 2048, 5555, Path("/lab/runs/x"),
