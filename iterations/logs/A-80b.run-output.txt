@@ -1,0 +1,46 @@
+overlay overlay.qcow2: format=qcow2 backing=I:/images/windows11-whpx-v2.qcow2 (the base disk)
+run=a80b host=windows accel=whpx,kernel-irqchip=on duration=150s interval=5s machine=q35 mem=4096 cpu=Haswell smp=1 disk_if=ide disk_bootindex=1
+lab volume RELIVE-LAB at I:/; workdir runs/a80b
+base disk images/windows11-whpx-v2.qcow2 sha256=25d4e8ea7fed4118be9e213f5d7752ecbc28aa53301867a86aef90a24866eadc, read-only attribute set (opened only as the overlay's backing file)
+vars source images/windows11-whpx-v2.vars.fd sha256=2b82bfd6d57af1a8aae6c205bfc3ba390455adc7741dbbbe3b927a27a5140528, read-only attribute set
+firmware code media/firmware/ubuntu-ovmf-2024.02-2ubuntu0.10/OVMF_CODE_4M.fd sha256=ad23261d43116abc3747d59a7837fbf578c9586a8993f4eeba064cd07eccb083
+qemu QEMU emulator version 11.1.0 (v11.1.0-12130-ge470268ff4)
+command: -accel whpx,kernel-irqchip=on -machine q35 -m 4096 -display none -monitor none -net none -qmp tcp:127.0.0.1:52995,server=on,wait=off -serial file:I:/runs/a80b/serial.log -drive if=pflash,format=raw,readonly=on,file=I:/media/firmware/ubuntu-ovmf-2024.02-2ubuntu0.10/OVMF_CODE_4M.fd -drive if=pflash,format=raw,file=I:/runs/a80b/vars.fd -cpu Haswell -drive if=none,id=osdisk,format=qcow2,file=I:/runs/a80b/overlay.qcow2 -device ide-hd,drive=osdisk,bus=ide.0,bootindex=1 -smp 1 -drive if=none,id=w4,format=raw,readonly=on,file=I:/media/w4/w4-disk.img -device virtio-blk-pci,drive=w4,bootindex=0
+started 2026-12-07T16:42:14Z
+leg 0: observer rc=0; qemu rc=0 after 150 s (run 150 s); quit over QMP=True; shutdown reason=None; qemu output: qemu-system-x86_64.exe: -accel whpx,kernel-irqchip=on: warning: WHPX: Failed to get performance monitoring features, hr=80370300 qemu-system-x86_64.exe: warning: host doesn't support requested feature: CPUID[eax=01h].ECX.tsc-deadline [bit 24] qemu-system-x86_64.exe: warning: host doesn't support requested feature: CPUID[eax=07h,ecx=00h].EBX.hle [bit 4] qemu-system-x86_64.exe: warning: host doesn't support requested feature: CPUID[eax=07h,ecx=00h].EBX.rtm [bit 11] qemu-system-x86_64.exe: warning: Ignoring request for interrupt vector 0
+observer rc=0; qemu rc=0 after 150 s (wall clock); quit over QMP=True; qemu output: qemu-system-x86_64.exe: -accel whpx,kernel-irqchip=on: warning: WHPX: Failed to get performance monitoring features, hr=80370300 qemu-system-x86_64.exe: warning: host doesn't support requested feature: CPUID[eax=01h].ECX.tsc-deadline [bit 24] qemu-system-x86_64.exe: warning: host doesn't support requested feature: CPUID[eax=07h,ecx=00h].EBX.hle [bit 4] qemu-system-x86_64.exe: warning: host doesn't support requested feature: CPUID[eax=07h,ecx=00h].EBX.rtm [bit 11] qemu-system-x86_64.exe: warning: Ignoring request for interrupt vector 0
+base disk sha256 after=25d4e8ea7fed4118be9e213f5d7752ecbc28aa53301867a86aef90a24866eadc unchanged
+vars after sha256=5717dbe24696457b514cbb87119913749efa17cd32a85cc8f15b74d5d9c07ba2
+serial sha256=95eb3b0f70a11a841293cdc84e2a6affce276d75f0d28d35e08ea09ea60c597f qmp log sha256=bb509040e864253a526d0ac044004adcee27d68eb880a1608b7764ab13898260
+--- screenshots (sample, PPM sha256, wall-clock file time); a PNG copy is written next to each
+screen-00 d4e96a65fd4f8e97bc1d762fc90cf2593bc2efb53a3125a72502fdae0f09395c 16:42:14Z
+screen-01 e798462e465153cfbce6ba3bc775a7d8b76998ef05ffb84fe112be95787b0b11 16:42:19Z
+screen-02 9690d0edbab6baafa8fc81f90b0742aa013772db0a7dcab2ca19bcdfd10ebfc5 16:42:24Z
+screen-03 18650b93d8cd80b72959279a00b2426bec3757d6a706787bb03d691ce9776880 16:42:29Z
+screen-04 965f2de1b2d99f7e8e61362d0c014f9cf1250eb1a84bde24b85029f3c5424063 16:42:34Z
+screen-05 965f2de1b2d99f7e8e61362d0c014f9cf1250eb1a84bde24b85029f3c5424063 16:42:39Z
+screen-06 965f2de1b2d99f7e8e61362d0c014f9cf1250eb1a84bde24b85029f3c5424063 16:42:44Z
+screen-07 965f2de1b2d99f7e8e61362d0c014f9cf1250eb1a84bde24b85029f3c5424063 16:42:49Z
+screen-08 965f2de1b2d99f7e8e61362d0c014f9cf1250eb1a84bde24b85029f3c5424063 16:42:54Z
+screen-09 965f2de1b2d99f7e8e61362d0c014f9cf1250eb1a84bde24b85029f3c5424063 16:42:59Z
+screen-10 965f2de1b2d99f7e8e61362d0c014f9cf1250eb1a84bde24b85029f3c5424063 16:43:04Z
+screen-11 965f2de1b2d99f7e8e61362d0c014f9cf1250eb1a84bde24b85029f3c5424063 16:43:09Z
+screen-12 965f2de1b2d99f7e8e61362d0c014f9cf1250eb1a84bde24b85029f3c5424063 16:43:14Z
+screen-13 965f2de1b2d99f7e8e61362d0c014f9cf1250eb1a84bde24b85029f3c5424063 16:43:19Z
+screen-14 965f2de1b2d99f7e8e61362d0c014f9cf1250eb1a84bde24b85029f3c5424063 16:43:24Z
+screen-15 6fc9c2a4e001eec7e2692ba2d408869da2385985dd52b8f1821daee5c6c8e946 16:43:29Z
+screen-16 6fc9c2a4e001eec7e2692ba2d408869da2385985dd52b8f1821daee5c6c8e946 16:43:34Z
+screen-17 6fc9c2a4e001eec7e2692ba2d408869da2385985dd52b8f1821daee5c6c8e946 16:43:39Z
+screen-18 6fc9c2a4e001eec7e2692ba2d408869da2385985dd52b8f1821daee5c6c8e946 16:43:44Z
+screen-19 6fc9c2a4e001eec7e2692ba2d408869da2385985dd52b8f1821daee5c6c8e946 16:43:49Z
+screen-20 6fc9c2a4e001eec7e2692ba2d408869da2385985dd52b8f1821daee5c6c8e946 16:43:54Z
+screen-21 6fc9c2a4e001eec7e2692ba2d408869da2385985dd52b8f1821daee5c6c8e946 16:43:59Z
+screen-22 6fc9c2a4e001eec7e2692ba2d408869da2385985dd52b8f1821daee5c6c8e946 16:44:04Z
+screen-23 6fc9c2a4e001eec7e2692ba2d408869da2385985dd52b8f1821daee5c6c8e946 16:44:09Z
+screen-24 6fc9c2a4e001eec7e2692ba2d408869da2385985dd52b8f1821daee5c6c8e946 16:44:14Z
+screen-25 6fc9c2a4e001eec7e2692ba2d408869da2385985dd52b8f1821daee5c6c8e946 16:44:19Z
+screen-26 6fc9c2a4e001eec7e2692ba2d408869da2385985dd52b8f1821daee5c6c8e946 16:44:24Z
+screen-27 08698f5dbd3e80ca7afcc6305caa77a5ef29ef08b1439a66148a8212b66d7ec6 16:44:29Z
+screen-28 08698f5dbd3e80ca7afcc6305caa77a5ef29ef08b1439a66148a8212b66d7ec6 16:44:34Z
+screen-29 08698f5dbd3e80ca7afcc6305caa77a5ef29ef08b1439a66148a8212b66d7ec6 16:44:39Z
+screen-30 08698f5dbd3e80ca7afcc6305caa77a5ef29ef08b1439a66148a8212b66d7ec6 16:44:43Z
