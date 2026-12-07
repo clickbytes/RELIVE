@@ -119,7 +119,7 @@ A VM observation is never treated as hardware evidence.
 
 Next steps, in order:
 
-1. W4: the RELIVE inventory on the plain firmware under WHPX with one vCPU, then a Windows boot after it. W3 is done: six of six ordinary boots of base v2 (A-66), one vCPU works, and two vCPUs work with cold restarts (A-67 to A-77).
+1. The 0.2 gate review: I4 part 2 (the Windows path) and the C1 checklist. W4 is done: Windows boots after the RELIVE inventory (A-80). W3 is done: six of six ordinary boots of base v2 (A-66), one vCPU works, and two vCPUs work with cold restarts (A-67 to A-77).
 2. The physical H4/H5 run when the owner reboots, then the twin comparison (E4).
 3. The identity, update and recovery review (I4) and the 0.2 gate (C1, C2). The host-native EDK II build (N3) is still open.
 
