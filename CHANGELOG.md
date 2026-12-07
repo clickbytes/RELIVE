@@ -6,6 +6,8 @@ Newest first. All entries belong to the unreleased 0.1.0 research draft; nothing
 
 ### 2026-12-06
 
+- **A-52 preregistered**: four parallel single-change WHPX variants for the Windows stall (`-smp 1`, machine `pc`, HPET off, Hyper-V enlightenments). It also records a correction: A-43 to A-47 already used the plain non-SMM firmware, so that was not an untried factor.
+
 - **A-49 result; A-50 invalid; A-51 preregistered**:
   - The native TCG install passed Setup's first phase without a product-key or hardware-check page, so the `LabConfig` commands in `RunSynchronous` worked. It reached the first restart at about 42 minutes. The owner stopped it in the second phase to get more cores.
   - A-50 (eight processors) did not boot from the DVD, because the single key missed the prompt. It is invalid.
