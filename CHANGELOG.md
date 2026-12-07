@@ -6,6 +6,11 @@ Newest first. All entries belong to the unreleased 0.1.0 research draft; nothing
 
 ### 2026-12-06
 
+- **A-47, A-48; A-49 preregistered**:
+  - Under WHPX the Windows screen stays frozen for the whole 30 minutes (A-47), so it is a stall.
+  - Under native TCG, with the Secure Boot firmware and no TPM, Windows 11 Setup appears by 75 s (A-48).
+  - Windows therefore goes on under native TCG. `scripts/lab_install.py` is the native install runner. A-49, the unattended install, is preregistered with its answer-file deviation (S-0017).
+
 - **Windows priority**: A-47 (the WHPX configuration for 30 minutes) and A-48 (native TCG with the A-29 configuration) are preregistered.
 
 - **A-46 (virtio-vga)**: refuted. The Windows Setup screen under WHPX was not reached in A-43 to A-46: the boot manager starts, and the screen stays frozen. The track is stopped, and the owner decides. Debian under WHPX works (A-39 to A-41).

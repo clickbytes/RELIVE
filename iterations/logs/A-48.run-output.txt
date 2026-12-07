@@ -1,0 +1,34 @@
+run=a48-windows-setup-screen-tcg host=windows accel=tcg duration=300s interval=15s machine=q35,smm=on mem=4096 cpu=Haswell disk_if=ide disk_bootindex=none
+lab volume RELIVE-LAB at I:/; workdir runs/a48-windows-setup-screen-tcg
+base disk images/probe/empty.qcow2 sha256=68b2538c0be9b17a4a5250ac3704811c943a17e3f9315bd2c750b1833be3986d (opened only as the overlay's backing file)
+vars source media/firmware/ubuntu-ovmf-2024.02-2ubuntu0.10/OVMF_VARS_4M.ms.fd sha256=a9b2b13aba3d4629593913471af7545bd8eef1d414f33cab4c86fff7d5bc09b9
+firmware code media/firmware/ubuntu-ovmf-2024.02-2ubuntu0.10/OVMF_CODE_4M.ms.fd sha256=1286f2a3217d09b374d05951355d7a561c8bacecd74845c8a1fbb71a48c0de8d
+qemu QEMU emulator version 11.1.0 (v11.1.0-12130-ge470268ff4)
+command: -accel tcg -machine q35,smm=on -m 4096 -display none -monitor none -net none -qmp tcp:127.0.0.1:53947,server=on,wait=off -serial file:I:/runs/a48-windows-setup-screen-tcg/serial.log -drive if=pflash,format=raw,readonly=on,file=I:/media/firmware/ubuntu-ovmf-2024.02-2ubuntu0.10/OVMF_CODE_4M.ms.fd -drive if=pflash,format=raw,file=I:/runs/a48-windows-setup-screen-tcg/vars.fd -cpu Haswell -drive if=ide,format=qcow2,file=I:/runs/a48-windows-setup-screen-tcg/overlay.qcow2 -global driver=cfi.pflash01,property=secure,value=on -smp 2 -drive file=C:/Temp/RELIVE-media/Windows/windows11-26h2-en-us.iso,media=cdrom,format=raw,readonly=on -boot order=d
+started 2026-12-07T00:45:49Z
+observer rc=0; qemu rc=0 after 301 s (wall clock); quit over QMP=True; qemu output: qemu-system-x86_64.exe: warning: TCG doesn't support requested feature: CPUID[eax=01h].ECX.pcid [bit 17] qemu-system-x86_64.exe: warning: TCG doesn't support requested feature: CPUID[eax=01h].ECX.tsc-deadline [bit 24] qemu-system-x86_64.exe: warning: TCG doesn't support requested feature: CPUID[eax=07h,ecx=00h].EBX.hle [bit 4] qemu-system-x86_64.exe: warning: TCG doesn't support requested feature: CPUID[eax=07h,ecx=00h].EBX.invpcid [bit 10] qemu-system-x86_64.exe: warning: TCG doesn't support requested feature: CPUID[eax=07h,ecx=00h].EBX.rtm [bit 11] qemu-system-x86_64.exe: warning: TCG doesn't support requested feature: CPUID[eax=01h].ECX.pcid [bit 17] qemu-system-x86_64.exe: warning: TCG doesn't support requested feature: CPUID[eax=01h].ECX.tsc-deadline [bit 24] qemu-system-x86_64.exe: warning: TCG doesn't support requested feature: CPUID[eax=07h,ecx=00h].EBX.hle [bit 4] qemu-system-x86_64.exe: warning: TCG doesn't support requested feature: CPUID[eax=07h,ecx=00h].EBX.invpcid [bit 10] qemu-system-x86_64.exe: warning: TCG doesn't support requested feature: CPUID[eax=07h,ecx=00h].EBX.rtm [bit 11]
+base disk sha256 after=68b2538c0be9b17a4a5250ac3704811c943a17e3f9315bd2c750b1833be3986d unchanged
+vars after sha256=e3abb7ebf268544bbe84653e110f23fb833cf484613cbfa3f26342ee047932f8
+serial sha256=85682bad9aa2bb1d6dc541e102d3fbf9a03be5ffd5c02900725ba9b233052fc3 qmp log sha256=87cc9e7107b47c85c752aaed9cd80eec2f4fe68a24d5859141a92b83aff8d5fe
+--- screenshots (sample, PPM sha256, wall-clock file time); a PNG copy is written next to each
+screen-00 15e7d086f38e02fb3b8af538b68d76619b0ecf56927333e1ba7510e79346fb03 00:45:50Z
+screen-01 33fbf5344b99a6057fbe1a41c3b573cabaf329f20081397db8cd60c2652c9427 00:46:05Z
+screen-02 99ea1a0c57ced7d355157bffc6a15b13bafd64d648620ad483a6ad905961efab 00:46:20Z
+screen-03 d4e96a65fd4f8e97bc1d762fc90cf2593bc2efb53a3125a72502fdae0f09395c 00:46:35Z
+screen-04 d0a86eebf80d025de50ae2c4120299189ad2260ca5ae285f85e686621e676b87 00:46:50Z
+screen-05 e3965eedef47a7da55c6a37b98a2947f2a24766a5c5c6a3425c722ff6d351f36 00:47:05Z
+screen-06 e3965eedef47a7da55c6a37b98a2947f2a24766a5c5c6a3425c722ff6d351f36 00:47:20Z
+screen-07 e3965eedef47a7da55c6a37b98a2947f2a24766a5c5c6a3425c722ff6d351f36 00:47:35Z
+screen-08 e3965eedef47a7da55c6a37b98a2947f2a24766a5c5c6a3425c722ff6d351f36 00:47:50Z
+screen-09 e3965eedef47a7da55c6a37b98a2947f2a24766a5c5c6a3425c722ff6d351f36 00:48:05Z
+screen-10 e3965eedef47a7da55c6a37b98a2947f2a24766a5c5c6a3425c722ff6d351f36 00:48:20Z
+screen-11 e3965eedef47a7da55c6a37b98a2947f2a24766a5c5c6a3425c722ff6d351f36 00:48:35Z
+screen-12 e3965eedef47a7da55c6a37b98a2947f2a24766a5c5c6a3425c722ff6d351f36 00:48:50Z
+screen-13 e3965eedef47a7da55c6a37b98a2947f2a24766a5c5c6a3425c722ff6d351f36 00:49:05Z
+screen-14 e3965eedef47a7da55c6a37b98a2947f2a24766a5c5c6a3425c722ff6d351f36 00:49:20Z
+screen-15 e3965eedef47a7da55c6a37b98a2947f2a24766a5c5c6a3425c722ff6d351f36 00:49:35Z
+screen-16 e3965eedef47a7da55c6a37b98a2947f2a24766a5c5c6a3425c722ff6d351f36 00:49:50Z
+screen-17 e3965eedef47a7da55c6a37b98a2947f2a24766a5c5c6a3425c722ff6d351f36 00:50:05Z
+screen-18 e3965eedef47a7da55c6a37b98a2947f2a24766a5c5c6a3425c722ff6d351f36 00:50:20Z
+screen-19 e3965eedef47a7da55c6a37b98a2947f2a24766a5c5c6a3425c722ff6d351f36 00:50:35Z
+screen-20 e3965eedef47a7da55c6a37b98a2947f2a24766a5c5c6a3425c722ff6d351f36 00:50:50Z
