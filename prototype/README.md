@@ -4,4 +4,6 @@ Open index.html locally; no server or network is required. The default target is
 
 The model abstracts persistence across a simulated reset; the reset-demo button restores fictional factory fixtures. Real flash layout, cryptographic trust, network traffic, actual self-tests, persistent power loss, dependency resolution, TPM and hardware I/O are not implemented. Independent recovery is a simulated input, not a demonstrated recovery mechanism.
 
+The [640x480](640x480/README.md) folder holds a separate concept demo of the lifetime report (RELIVE Life), with hypothetical data.
+
 Run `node --test prototype/model.test.js`. Assertions exercise the pure model, not UEFI, browser UI or real hardware.

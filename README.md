@@ -103,13 +103,16 @@ Clone the repository, open [prototype/index.html](prototype/index.html) locally 
 git clone https://github.com/clickbytes/RELIVE.git
 cd RELIVE
 node --test prototype/model.test.js                      # model tests
+node --test prototype/640x480/probes.test.js             # 640x480 demo probe model
 python -m unittest discover -s scripts -p "test_*.py"    # validator, lab runner and observer tests
 python scripts/check_local_links.py                      # local links in Markdown and HTML
 ```
 
 The QEMU/OVMF experiments A-01 to A-38 ran in WSL with QEMU, OVMF and EDK II. From [D-0006](decisions/D-0006.md) on, VMs run under the host's own QEMU with hardware acceleration (WHPX on Windows, KVM on Linux), described by the [lab profile](lab/README.md). Their exact commands and hashes are in the iteration records. [Machine profiles](machines/README.md) explains how to start an emulated machine.
 
-[Prototype notes](prototype/README.md) · [Demo publication](docs/DEMO_PUBLICATION.md)
+**640x480** is a second, smaller demo of the lifetime idea above: a simulated text-mode boot of a hypothetical machine, then a RELIVE Life report with probes for a graphics card, a processor and memory. Open [prototype/640x480/index.html](prototype/640x480/index.html); all data is hypothetical.
+
+[Prototype notes](prototype/README.md) · [640x480 notes](prototype/640x480/README.md) · [Demo publication](docs/DEMO_PUBLICATION.md)
 
 ## Project state
 
