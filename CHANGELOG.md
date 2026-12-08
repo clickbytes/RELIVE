@@ -6,6 +6,8 @@ Newest first. All entries belong to the unreleased 0.1.0 research draft; nothing
 
 ### 2026-12-06
 
+- **Anonymized and records brought up to date.** The local user name is removed from all tracked files: home paths read `$HOME` and the owner of two build listings reads `user` (no hash in the records covers these log files). README has one navigation line under the status, and Figure 3 shows 0.1 as the current version and 0.2 as ready for acceptance. TODO, OPEN_QUESTIONS, ROADMAP_2027_2031, EMULATED_ALPHA_RUNS and PROCESS no longer call the 0.2 gate open; I-0002, Q-0001 and C-0002 get dated appended entries. Git history still carries the author name; rewriting it is the owner's decision.
+
 - **README: a concept to be revised.** A note at the top says that RELIVE is a proposal to review, challenge and change, not a product; the used-GPU section gains a tongue-in-cheek remark that honest odometers could potentially raise the prices of well-kept graphics cards.
 
 - **0.2 ready for acceptance and further development.** README says so at the top, with what to review (the C1 checklist), what is delivered, the known limits and where to continue; VERSIONS, EMULATED_ALPHA_SCENARIOS and EMULATED_ALPHA_RUNS are brought up to date. Review corrections: C1 rows 1 (inventory builds per run) and 12 (runs without a base disk). Runner fixes: a run passes only if every cold-restart leg's observer ends with 0, and screenshot lines name their leg. Not closed or released: the second review and any tag are the owner's.

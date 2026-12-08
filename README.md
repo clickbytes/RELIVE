@@ -18,7 +18,9 @@ An open, offline-first research project for simpler BIOS/UEFI updates, hardware 
 - installed Debian and Windows 11 booting offline in a VM, also after the RELIVE inventory in the same boot;
 - one read-only snapshot of that PC, taken from Windows.
 
-No firmware has been written, and no physical update, recovery or manufacturer adoption has been validated. [Ready for acceptance](#ready-for-acceptance-and-further-development) · [Project state](#project-state)
+No firmware has been written, and no physical update, recovery or manufacturer adoption has been validated.
+
+[Ready for acceptance](#ready-for-acceptance-and-further-development) · [Prototype](#try-it) · [Project state](#project-state) · [BIOS first](#bios-first) · [Architecture](#where-relive-lives) · [Second-hand hardware](#hardware-should-have-a-mileage-too) · [Roadmap](#roadmap) · [Records](#records-and-ids)
 
 ## Ready for acceptance and further development
 
@@ -29,8 +31,6 @@ Everything below is handed over for review (acceptance) and for further developm
 - **After acceptance:** C2 updates the records, and a tag such as `v0.2.0-alpha` is made only if the owner asks.
 - **Known limits:** VM evidence is not hardware evidence. Two vCPUs under WHPX need `--cold-restarts`, because a QEMU defect in the reset path is avoided, not fixed (D-0007). A Debian guest aborts QEMU at a forced reset under WHPX (A-69 to A-73). The physical UEFI-shell and Linux views (H4, H5) and the twin comparison (E4) wait for the owner's reboot.
 - **Where to continue:** the [next steps](#project-state) below and the work graph in [PROCESS](docs/PROCESS.md).
-
-[Prototype](#try-it) · [Project state](#project-state) · [BIOS first](#bios-first) · [Architecture](#where-relive-lives) · [Second-hand hardware](#hardware-should-have-a-mileage-too) · [Roadmap](#roadmap) · [Records](#records-and-ids)
 
 ## BIOS first
 

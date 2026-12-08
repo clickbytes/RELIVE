@@ -130,6 +130,8 @@ One step at a time, each with a preregistration PR before any run and a result P
 
 ### Next ten steps (2026-12-07)
 
+Status at the end of 2026-12-07: steps 1 to 8 are done (A-66 to A-80, I4 parts 1 and 2), and step 9 has its C1 checklist, waiting for the owner's review. Step 10 waits for the owner's reboot.
+
 After W2 (A-58). Windows stays Windows 11 as installed: a changed edition or a community-stripped build in the middle of the series would break the comparison, and stripped builds often remove the update path under study. Windows 10/11 IoT Enterprise LTSC is a possible separate question later, not part of these ten.
 
 ```mermaid
@@ -181,7 +183,7 @@ Size is a planning estimate, not a measurement: **S** fits in part of a session,
 | N2.b | Preregister and run new baselines on the D-0006 platform: Debian ordinary boot, Windows Setup screen, one inventory run | Researcher | M | Results recorded |
 | N3.a | Host-native EDK II build: detect the host; on Windows a Visual Studio toolchain at the pinned revision; two clean builds compared | Developer | M | Reproducibility recorded per toolchain |
 | W3.0 | Base disk of A-58 on the lab volume: SHA-256 `629ff737…` recorded, read-only attribute set, never written. Runner support for a qcow2 overlay over a backing file and for `--accel-opts`, with tests | Developer | S | Tests merged; base hash unchanged after the next run; done 2026-12-07 (PR #74); settled base v2 `25d4e8ea…` made from A-65 |
-| W3.a | Two ordinary offline boots of the installed guest, from fresh overlays | Researcher | S | Two desktop or login screens captured, or the failure recorded |
+| W3.a | Two ordinary offline boots of the installed guest, from fresh overlays | Researcher | S | Two desktop or login screens captured, or the failure recorded; done 2026-12-07 (A-66: six of six to the lock screen) |
 | W3.b | Guest shutdown: one factor per run (the ACPI button on the desktop; `shutdown /s` from an answer-file command; keys through QMP). The answer file has no AutoLogon, so the password is typed through QMP and stays outside Git | Researcher | S | A clean shutdown, or the hard stop recorded as a limit; done 2026-12-07: the ACPI button shuts Windows down at the desktop, not at the lock screen (A-58, A-65) |
 | W4.0 | The inventory on the plain firmware under WHPX: does `ReliveInventory` run there, and does the shell then start the Windows loader | Developer, Researcher | S | One run recorded; done 2026-12-07 (A-80) |
 | W4.a | Boot after RELIVE inventory, as in L2 | Developer (UEFI), Researcher | S | Inventory output and the Windows login in one record; done 2026-12-07 (A-80, lock screen) |
@@ -190,8 +192,8 @@ Size is a planning estimate, not a measurement: **S** fits in part of a session,
 | I2.a | Extend `ReliveInventory` to print the SMBIOS Type 0, 1, 2 (and 3) strings, read-only and with bounded string handling. Record the build hash | Developer (UEFI), Reviewer | M | Builds; the reviewer confirms there are no writes |
 | I3.a | Preregister a new case linked to A-04: two boots that differ only in a fictional QEMU SMBIOS Type 2 version string. A-04 as written stays unrun | Researcher | S | Preregistration merged |
 | I3.b | Run it and record the result | Researcher | S | Result recorded either way |
-| I4.a | Write a review in I-0002 of what the OVMF/QEMU platform exposes for identity (SMBIOS, ESRT, FMP), for supported platform update and for recovery, with links to the evidence and the unknowns stated | Researcher, Reviewer | M | Review merged |
-| C1.a | Reviewer checklist against the VERSIONS 0.2 exit criterion, item by item, with links | Reviewer | S | Checklist in the gate PR |
+| I4.a | Write a review in I-0002 of what the OVMF/QEMU platform exposes for identity (SMBIOS, ESRT, FMP), for supported platform update and for recovery, with links to the evidence and the unknowns stated | Researcher, Reviewer | M | Review merged; done 2026-12-07 (I-0002, parts 1 and 2) |
+| C1.a | Reviewer checklist against the VERSIONS 0.2 exit criterion, item by item, with links | Reviewer | S | Checklist in the gate PR; written 2026-12-07 (I-0002), items 1 to 12 met, item 13 the owner's |
 | C2.a | If the criterion is met: update VERSIONS, README, TODO and CHANGELOG; tag only if the owner asks. If not: list the gaps and stop | Researcher | S | Records agree |
 | V1.a | Read the PI and the capsule and recovery sections; write source records | Researcher | M | Records in `sources/` |
 | V2.a | Preregister I-0003 for Q-0002 and Q-0006 | Researcher | S | Merged before any 0.3 run |

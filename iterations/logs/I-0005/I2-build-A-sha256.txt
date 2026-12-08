@@ -1,4 +1,4 @@
--rw-r--r-- 1 ppotepa ppotepa 12672 Dec  6 21:42 Build/RelivePkg/DEBUG_GCC5/X64/ReliveInventory.efi
+-rw-r--r-- 1 user user 12672 Dec  6 21:42 Build/RelivePkg/DEBUG_GCC5/X64/ReliveInventory.efi
 8b9f8668ed134119cd719dd12344646529af9867924ff77d1e6b0ddd23cbc356  Build/RelivePkg/DEBUG_GCC5/X64/ReliveInventory.efi
 687a5beb085b28a2f02ef1db6f49296428476588a29f615166ff87c05d273c4c  RelivePkg/ReliveInventory.c
 29036671dbba3d594146980b44fa31616744eb186488a8f196c203956b7bb7cd  RelivePkg/ReliveInventory.inf

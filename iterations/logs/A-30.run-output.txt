@@ -14,21 +14,21 @@ qemu-system-x86_64: warning: TCG doesn't support requested feature: CPUID.07H:EB
 qemu-system-x86_64: warning: TCG doesn't support requested feature: CPUID.07H:EBX.invpcid [bit 10]
 qemu-system-x86_64: warning: TCG doesn't support requested feature: CPUID.07H:EBX.rtm [bit 11]
 qemu-system-x86_64: terminating on signal 15 from pid 11837 (timeout)
-d71c970b991de4612b48c05d8ad4d064b1acec9f9de8ae91b586e0fa2674557f  /home/ppotepa/relive-tools/a30-windows-cpu-haswell-repeat/vars.fd
-b2ec7c64583884b4d898d3c6edf1ecebdd05e59200ecd0b3e1bce3c295f1cd1a  /home/ppotepa/relive-tools/a30-windows-cpu-haswell-repeat/serial.log
-a5b845d165d36d2377319125ccdbe73e335c57cf7a4bdd67c0edc1a961cd1ea4  /home/ppotepa/relive-tools/a30-windows-cpu-haswell-repeat/captures/qmp.jsonl
-15e7d086f38e02fb3b8af538b68d76619b0ecf56927333e1ba7510e79346fb03  /home/ppotepa/relive-tools/a30-windows-cpu-haswell-repeat/captures/screen-00.ppm
-33fbf5344b99a6057fbe1a41c3b573cabaf329f20081397db8cd60c2652c9427  /home/ppotepa/relive-tools/a30-windows-cpu-haswell-repeat/captures/screen-01.ppm
-33fbf5344b99a6057fbe1a41c3b573cabaf329f20081397db8cd60c2652c9427  /home/ppotepa/relive-tools/a30-windows-cpu-haswell-repeat/captures/screen-02.ppm
-6c8cb692818c9bd635874ea9f91406b169aa5124ab7c424dbe0a75448f38514a  /home/ppotepa/relive-tools/a30-windows-cpu-haswell-repeat/captures/screen-03.ppm
-6524740927cfa05e0d706677e7c2d19d191b49323e8974391ae4ce9f347fb669  /home/ppotepa/relive-tools/a30-windows-cpu-haswell-repeat/captures/screen-04.ppm
-d4e96a65fd4f8e97bc1d762fc90cf2593bc2efb53a3125a72502fdae0f09395c  /home/ppotepa/relive-tools/a30-windows-cpu-haswell-repeat/captures/screen-05.ppm
-baca06d6b3c618fd854afc9e50fd043faa5cd1035329232b6463d29172a8cf52  /home/ppotepa/relive-tools/a30-windows-cpu-haswell-repeat/captures/screen-06.ppm
-e3965eedef47a7da55c6a37b98a2947f2a24766a5c5c6a3425c722ff6d351f36  /home/ppotepa/relive-tools/a30-windows-cpu-haswell-repeat/captures/screen-07.ppm
-e3965eedef47a7da55c6a37b98a2947f2a24766a5c5c6a3425c722ff6d351f36  /home/ppotepa/relive-tools/a30-windows-cpu-haswell-repeat/captures/screen-08.ppm
-e3965eedef47a7da55c6a37b98a2947f2a24766a5c5c6a3425c722ff6d351f36  /home/ppotepa/relive-tools/a30-windows-cpu-haswell-repeat/captures/screen-09.ppm
-e3965eedef47a7da55c6a37b98a2947f2a24766a5c5c6a3425c722ff6d351f36  /home/ppotepa/relive-tools/a30-windows-cpu-haswell-repeat/captures/screen-10.ppm
+d71c970b991de4612b48c05d8ad4d064b1acec9f9de8ae91b586e0fa2674557f  $HOME/relive-tools/a30-windows-cpu-haswell-repeat/vars.fd
+b2ec7c64583884b4d898d3c6edf1ecebdd05e59200ecd0b3e1bce3c295f1cd1a  $HOME/relive-tools/a30-windows-cpu-haswell-repeat/serial.log
+a5b845d165d36d2377319125ccdbe73e335c57cf7a4bdd67c0edc1a961cd1ea4  $HOME/relive-tools/a30-windows-cpu-haswell-repeat/captures/qmp.jsonl
+15e7d086f38e02fb3b8af538b68d76619b0ecf56927333e1ba7510e79346fb03  $HOME/relive-tools/a30-windows-cpu-haswell-repeat/captures/screen-00.ppm
+33fbf5344b99a6057fbe1a41c3b573cabaf329f20081397db8cd60c2652c9427  $HOME/relive-tools/a30-windows-cpu-haswell-repeat/captures/screen-01.ppm
+33fbf5344b99a6057fbe1a41c3b573cabaf329f20081397db8cd60c2652c9427  $HOME/relive-tools/a30-windows-cpu-haswell-repeat/captures/screen-02.ppm
+6c8cb692818c9bd635874ea9f91406b169aa5124ab7c424dbe0a75448f38514a  $HOME/relive-tools/a30-windows-cpu-haswell-repeat/captures/screen-03.ppm
+6524740927cfa05e0d706677e7c2d19d191b49323e8974391ae4ce9f347fb669  $HOME/relive-tools/a30-windows-cpu-haswell-repeat/captures/screen-04.ppm
+d4e96a65fd4f8e97bc1d762fc90cf2593bc2efb53a3125a72502fdae0f09395c  $HOME/relive-tools/a30-windows-cpu-haswell-repeat/captures/screen-05.ppm
+baca06d6b3c618fd854afc9e50fd043faa5cd1035329232b6463d29172a8cf52  $HOME/relive-tools/a30-windows-cpu-haswell-repeat/captures/screen-06.ppm
+e3965eedef47a7da55c6a37b98a2947f2a24766a5c5c6a3425c722ff6d351f36  $HOME/relive-tools/a30-windows-cpu-haswell-repeat/captures/screen-07.ppm
+e3965eedef47a7da55c6a37b98a2947f2a24766a5c5c6a3425c722ff6d351f36  $HOME/relive-tools/a30-windows-cpu-haswell-repeat/captures/screen-08.ppm
+e3965eedef47a7da55c6a37b98a2947f2a24766a5c5c6a3425c722ff6d351f36  $HOME/relive-tools/a30-windows-cpu-haswell-repeat/captures/screen-09.ppm
+e3965eedef47a7da55c6a37b98a2947f2a24766a5c5c6a3425c722ff6d351f36  $HOME/relive-tools/a30-windows-cpu-haswell-repeat/captures/screen-10.ppm
 QEMU timeout/exit status: 124
-cat: /home/ppotepa/relive-tools/a30-windows-cpu-haswell-repeat/swtpm.pid: No such file or directory
+cat: $HOME/relive-tools/a30-windows-cpu-haswell-repeat/swtpm.pid: No such file or directory
 
 [exited with code 0]
