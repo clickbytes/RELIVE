@@ -7,7 +7,7 @@ Open [index.html](index.html) locally; no server or network is required. It is a
 One page with three zones and a time bar.
 
 - **Computer (left):** an SVG of the board with the processor, four memory slots, the graphics card, the drive, the power supply and the board firmware. A part with RELIVE has a filled mark; a dashed outline means no RELIVE counters (unknown, not zero). Click a part to see its probes.
-- **Firmware window (middle):** a 640×480 text screen (80×30 cells of 8×16 pixels) in a monitor frame. Simulated POST, a boot menu, Setup (DEL), **RELIVE Life** (F11), **RELIVE Maintenance** (F12). Without RAM POST stops with a beep code; mixed memory runs at the slowest module.
+- **Firmware window (middle):** a 960×540 graphical screen in a monitor frame, drawn like a modern UEFI: a logo splash with a progress bar, tiles for the boot menu, a Tweaker list for Setup, a dashboard for RELIVE Life. It answers the mouse as well as the keys. The **Retro** button switches to the original 640×480 text mode (80×30 cells of 8×16 pixels). Simulated POST, a boot menu, Setup (DEL), **RELIVE Life** (F11), **RELIVE Maintenance** (F12). Without RAM POST stops with a beep code; mixed memory runs at the slowest module.
 - **Owner app (right):** tabs for Overview, Hardware, Scenarios, Simulation, Identity, Firmware Center, Report, Market and the BIOS update of the first prototype.
 - **Time bar:** speed (pause, 1 h/s, 1 day/s, 1 week/s) and a slider through the whole life of the computer. Drag it back to look at the past; "Continue from here" forks the computer from that moment, "Back to now" returns.
 - **Evidence labels** on every card: `model` (this simulation), `spec` (shaped after a specification), `vm` (the shape of what the read-only QEMU inventory showed). Nothing is `physical`.
@@ -38,7 +38,7 @@ Tabs in detail:
 | `sim/timeline.js`, `sim/evidence.js` | Time travel (snapshots, rewind, fork) and the evidence labels |
 | `sim/firmware.js`, `sim/report.js`, `sim/shelf.js` | Firmware of four devices, packages, checks, plan and failures; report, listings, comparison and signed export; parts shelf, ordinary twin and fictional profiles |
 | `sim/` | `hardware.js` (parts, builder rules, POST), `engine.js` (clock, events, journal), `probes.js` (probes over the live state), `scenarios.js`, `vocab.js` (shared sources, states, seeded randomness) |
-| `screen/` | `term.js` (the 640×480 text screen), `machine.js` (phases, keys, Setup, Maintenance), `screens.js` (what each phase draws) |
+| `screen/` | `machine.js` (phases, keys, Setup, Maintenance), `modern.js` (the graphical window and its clickable regions), `term.js` and `screens.js` (the retro text-mode window) |
 | `model.js` | The abstract BIOS update state machine of [I-0001](../iterations/I-0001.md) |
 | `classic/` | The first page: the update workflow alone, without the simulated computer |
 

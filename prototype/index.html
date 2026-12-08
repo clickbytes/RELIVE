@@ -12,13 +12,14 @@
   <span class="concept" title="Everything here is hypothetical.">concept to be revised, not a product</span>
   <span class="grow"></span>
   <button class="btn sm" type="button" id="evBtn" title="What the evidence labels mean">Evidence labels</button>
+  <button class="btn sm" type="button" id="retroBtn" title="Draw the window as an old text-mode BIOS">Retro</button>
   <button class="btn sm" type="button" id="crtBtn" title="CRT scanlines in the window">CRT</button>
   <button class="btn sm" type="button" id="themeBtn" title="Light or dark page">Light / dark</button>
 </header>
 <main class="grid">
   <section class="card" aria-labelledby="bh"><header><h2 id="bh">Computer</h2><span class="chip">click a part</span></header><div class="body board" id="board"></div></section>
   <section class="monitor" aria-label="Firmware window">
-    <div class="bezel"><canvas id="screen" width="640" height="480" tabindex="0" aria-label="A simulated 640 by 480 text-mode screen of a hypothetical computer. Click it and use the keys shown on its bottom bar."></canvas><span class="brandmark">HYPOTHETICA</span><span class="led" id="led"></span></div>
+    <div class="bezel"><canvas id="screen" width="960" height="540" tabindex="0" aria-label="The simulated firmware screen of a hypothetical computer. Click it or use the keys shown at its bottom."></canvas><span class="brandmark">HYPOTHETICA</span><span class="led" id="led"></span></div>
     <div class="keys" id="keys" aria-label="On-screen keys"></div>
     <p class="hint">The window is the firmware before the operating system. Press F11 at the boot menu for the lifetime report, F12 for maintenance.</p>
   </section>
@@ -50,6 +51,7 @@
 <script src="screen/term.js"></script>
 <script src="screen/machine.js"></script>
 <script src="screen/screens.js"></script>
+<script src="screen/modern.js"></script>
 <script src="ui/dom.js"></script>
 <script src="ui/store.js"></script>
 <script src="ui/board.js"></script>

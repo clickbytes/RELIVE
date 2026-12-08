@@ -9,8 +9,9 @@
   const KEYPAD = [['Esc', 'Escape'], ['Enter', 'Enter'], ['←', 'ArrowLeft'], ['↑', 'ArrowUp'], ['↓', 'ArrowDown'], ['→', 'ArrowRight'], ['DEL', 'Delete'],
     ['F1', 'F1'], ['F2', 'F2'], ['F3', 'F3'], ['F4', 'F4'], ['F5', 'F5'], ['F6', 'F6'], ['F7', 'F7'], ['F9', 'F9'], ['F10', 'F10'], ['F11', 'F11'], ['F12', 'F12'], ['R', 'r'], ['N', 'N'], ['C', 'C'], ['P', 'P'], ['X', 'X']];
   KEYPAD.forEach(([label, k]) => $('keys').append(h('button', { type: 'button', title: 'Send ' + label + ' to the window', onclick: () => { winKey(k); $('screen').focus(); } }, label)));
+  const MO = RELIVE_MODERN; let hits = [];
   function winKey(k) {
-    if (k === 't') { term.cycleTheme(); return paintWindow(); }
+    if (k === 't') { if (S.retro) term.cycleTheme(); else MO.cycleAccent(); return paintWindow(); }
     if (k === 's') { document.body.classList.toggle('crt'); return; }
     S.key(k);
   }
@@ -25,9 +26,17 @@
   });
   $('screen').addEventListener('click', () => $('screen').focus());
   function paintWindow() {
-    SCR.draw(term, S.machine); term.paint();
+    const cv = $('screen');
+    if (S.retro) { if (cv.width !== 640) { cv.width = 640; cv.height = 480; } SCR.draw(term, S.machine); term.paint(); hits = []; }
+    else { if (cv.width !== MO.W) { cv.width = MO.W; cv.height = MO.H; } hits = MO.draw(cv.getContext('2d'), S.machine, performance.now()); }
     $('led').className = 'led' + (S.machine.sim.powered && S.machine.phase !== 'off' ? ' on' : '');
   }
+  $('screen').addEventListener('mousemove', (e) => { const cv = $('screen'), r = cv.getBoundingClientRect(); cv.style.cursor = !S.retro && MO.keyAt(hits, (e.clientX - r.left) * cv.width / r.width, (e.clientY - r.top) * cv.height / r.height) ? 'pointer' : 'default'; });
+  $('screen').addEventListener('click', (e) => {
+    if (S.retro) return; const cv = $('screen'), r = cv.getBoundingClientRect(), k = MO.keyAt(hits, (e.clientX - r.left) * cv.width / r.width, (e.clientY - r.top) * cv.height / r.height);
+    if (k && !S.guard()) { MO.click(S.machine, k); S.emit(); }
+  });
+  $('retroBtn').onclick = () => { S.retro = !S.retro; document.body.classList.toggle('retro', S.retro); $('retroBtn').setAttribute('aria-pressed', String(S.retro)); paintWindow(); };
 
   // ---- owner app
   let lastTab = null;
@@ -100,6 +109,8 @@
   if (q.get('tab') && V.TABS.some((t) => t[0] === q.get('tab'))) S.tab = q.get('tab');
   if (q.get('speed')) S.speed = +q.get('speed');
   if (q.get('theme') && term.THEME_ORDER.includes(q.get('theme'))) term.theme = q.get('theme');
+  if (q.get('accent') && MO.ACCENTS[q.get('accent')]) MO.state.accent = q.get('accent');
+  if (q.get('retro')) { S.retro = true; document.body.classList.add('retro'); }
   if (q.get('post')) M.tick(S.machine, +q.get('post'));
   else if (q.get('key') || q.get('run')) M.tick(S.machine, M.POST_MS + 10);
   if (q.get('run')) { const n = 40, per = +q.get('run') / n; for (let i = 0; i < n; i++) { SIM.advance(S.machine.sim, per); TL.record(S.tl, S.machine.sim); M.sample(S.machine); } }
