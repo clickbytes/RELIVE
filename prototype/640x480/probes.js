@@ -3,22 +3,8 @@
 (function (root) {
   'use strict';
 
-  const SOURCES = {
-    FW: 'firmware setting or firmware log',
-    SPD: 'memory module data',
-    SMART: 'drive self-report',
-    SENSOR: 'on-device sensor counter',
-    LOG: 'RELIVE maintenance log',
-    NONE: 'not measurable',
-  };
-  const STATES = ['OK', '!!', '--'];
-  // Keys a lifetime record must never carry (D-0004 spirit: no personal telemetry).
-  const FORBIDDEN = ['location', 'gps', 'latitude', 'longitude', 'user', 'username', 'serial',
-    'mac', 'ip', 'hostname', 'account', 'ownername', 'email', 'programs', 'applications'];
-
-  function fmt(n) {
-    return String(Math.round(n)).replace(/\B(?=(\d{3})+(?!\d))/g, ' ');
-  }
+  const V = typeof module !== 'undefined' && module.exports ? require('../sim/vocab.js') : root.RELIVE_VOCAB;
+  const { SOURCES, STATES, FORBIDDEN, fmt, forbiddenKeys } = V;
 
   const KINDS = {
     hours(p) {
@@ -89,15 +75,6 @@
     const measured = rows.filter((r) => r.state !== '--').length;
     const coverage = device.powerOnHours ? (device.powerOnHours - device.missingHours) / device.powerOnHours : null;
     return { rows, measured, total: rows.length, coverage, flags: rows.filter((r) => r.state === '!!').length };
-  }
-
-  function forbiddenKeys(obj, path = '') {
-    if (obj === null || typeof obj !== 'object') return [];
-    return Object.keys(obj).flatMap((k) => {
-      const here = path ? `${path}.${k}` : k;
-      const bad = FORBIDDEN.includes(k.toLowerCase().replace(/[_-]/g, '')) ? [here] : [];
-      return bad.concat(forbiddenKeys(obj[k], here));
-    });
   }
 
   // Hypothetical machine shown in the simulated POST. No real vendor, board or product.

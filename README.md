@@ -97,13 +97,14 @@ Build on UEFI/FMP/ESRT and compare with fwupd/LVFS; reuse standards before inven
 
 ## Try it
 
-Clone the repository, open [prototype/index.html](prototype/index.html) locally and simulate BIOS discovery, approval, restart and independent recovery — including failure. No hardware, firmware, network or cryptography is accessed.
+Clone the repository and open [prototype/index.html](prototype/index.html) locally. The [classic page](prototype/classic/index.html) simulates BIOS discovery, approval, restart and independent recovery, including failure. No hardware, firmware, network or cryptography is accessed.
 
 ```sh
 git clone https://github.com/clickbytes/RELIVE.git
 cd RELIVE
 node --test prototype/model.test.js                      # model tests
 node --test prototype/640x480/probes.test.js             # 640x480 demo probe model
+node --test prototype/sim/vocab.test.js                  # shared simulation vocabulary
 python -m unittest discover -s scripts -p "test_*.py"    # validator, lab runner and observer tests
 python scripts/check_local_links.py                      # local links in Markdown and HTML
 ```
