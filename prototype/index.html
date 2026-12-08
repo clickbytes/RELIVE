@@ -1,61 +1,39 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-theme="dark">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>RELIVE prototype · a simulated computer</title>
-<style>
-  :root { color-scheme: dark; --bg: #0b1f29; --card: #12303c; --line: #2c5360; --fg: #e8f1f2; --dim: #9db8bf; --acc: #7ee2bd; --warn: #ffd166; --bad: #ff7b7b; }
-  * { box-sizing: border-box; }
-  body { margin: 0; background: var(--bg); color: var(--fg); font: 15px/1.5 system-ui, "Segoe UI", sans-serif; }
-  header, main { max-width: 1040px; margin: 0 auto; padding: 0 16px; }
-  h1 { margin: 20px 0 2px; font-size: 24px; letter-spacing: .12em; color: var(--acc); }
-  .sub { color: var(--dim); margin: 0 0 14px; }
-  .stage { display: flex; flex-direction: column; align-items: center; gap: 8px; background: #000; border: 1px solid var(--line); border-radius: 10px; padding: 12px; }
-  .wrap { position: relative; line-height: 0; }
-  canvas { image-rendering: pixelated; image-rendering: crisp-edges; display: block; outline: none; max-width: 100%; }
-  canvas:focus { box-shadow: 0 0 0 2px var(--acc); }
-  .crt .wrap::after { content: ""; position: absolute; inset: 0; pointer-events: none;
-    background: repeating-linear-gradient(to bottom, rgba(0,0,0,0) 0, rgba(0,0,0,0) 2px, rgba(0,0,0,.28) 3px); box-shadow: inset 0 0 80px rgba(0,0,0,.55); }
-  .keys { display: flex; flex-wrap: wrap; gap: 4px; justify-content: center; }
-  button, select { font: inherit; color: var(--fg); background: var(--card); border: 1px solid var(--line); border-radius: 6px; padding: 5px 10px; cursor: pointer; }
-  button:hover:not(:disabled) { border-color: var(--acc); }
-  button:disabled { opacity: .45; cursor: not-allowed; }
-  button.on { background: var(--acc); color: #062; border-color: var(--acc); }
-  .keys button { padding: 2px 8px; font: 13px ui-monospace, Consolas, monospace; }
-  .tabs { display: flex; gap: 4px; margin-top: 14px; border-bottom: 1px solid var(--line); }
-  .tabs button { border-radius: 6px 6px 0 0; border-bottom: 0; }
-  .panel { background: var(--card); border: 1px solid var(--line); border-top: 0; border-radius: 0 0 10px 10px; padding: 14px; min-height: 220px; }
-  .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 10px 16px; }
-  label { display: block; color: var(--dim); font-size: 13px; }
-  label select { display: block; width: 100%; margin-top: 2px; }
-  .badge { font-size: 12px; padding: 0 6px; border-radius: 8px; border: 1px solid var(--line); margin-left: 6px; }
-  .yes { color: var(--acc); } .no { color: var(--dim); } .err { color: var(--bad); } .warn { color: var(--warn); }
-  .row { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; margin: 8px 0; }
-  .card { border: 1px solid var(--line); border-radius: 8px; padding: 10px; margin: 8px 0; }
-  .card h3 { margin: 0 0 4px; font-size: 16px; } .card p { margin: 3px 0; color: var(--dim); }
-  pre { margin: 6px 0; padding: 8px; background: #0b1f29; border-radius: 6px; max-height: 190px; overflow: auto; font: 12.5px/1.4 ui-monospace, Consolas, monospace; white-space: pre-wrap; }
-  footer { max-width: 1040px; margin: 14px auto 28px; padding: 0 16px; color: var(--dim); font-size: 13px; }
-  a { color: var(--acc); }
-  .clock { font: 14px ui-monospace, Consolas, monospace; color: var(--acc); }
-</style>
+<link rel="stylesheet" href="ui/app.css">
 </head>
 <body>
-<header>
-  <h1>RELIVE</h1>
-  <p class="sub">A simulated computer with a lifetime report. A concept to be revised, not a product: every name and number is hypothetical, nothing is read from this computer, nothing leaves it.</p>
+<header class="top">
+  <div class="brand"><h1>RELIVE</h1><span>a simulated computer and its lifetime report</span></div>
+  <span class="concept" title="Everything here is hypothetical.">concept to be revised, not a product</span>
+  <span class="grow"></span>
+  <button class="btn sm" type="button" id="evBtn" title="What the evidence labels mean">Evidence labels</button>
+  <button class="btn sm" type="button" id="crtBtn" title="CRT scanlines in the window">CRT</button>
+  <button class="btn sm" type="button" id="themeBtn" title="Light or dark page">Light / dark</button>
 </header>
-<main>
-  <div class="stage" id="stage">
-    <div class="wrap"><canvas id="screen" width="640" height="480" tabindex="0" aria-label="A simulated 640 by 480 text-mode screen of a hypothetical computer. Click it and use the keys shown on its bottom bar."></canvas></div>
+<main class="grid">
+  <section class="card" aria-labelledby="bh"><header><h2 id="bh">Computer</h2><span class="chip">click a part</span></header><div class="body board" id="board"></div></section>
+  <section class="monitor" aria-label="Firmware window">
+    <div class="bezel"><canvas id="screen" width="640" height="480" tabindex="0" aria-label="A simulated 640 by 480 text-mode screen of a hypothetical computer. Click it and use the keys shown on its bottom bar."></canvas><span class="brandmark">HYPOTHETICA</span><span class="led" id="led"></span></div>
     <div class="keys" id="keys" aria-label="On-screen keys"></div>
-  </div>
-  <div class="tabs" role="tablist" id="tabs"></div>
-  <div class="panel" id="panel" role="tabpanel"></div>
+    <p class="hint">The window is the firmware before the operating system. Press F11 at the boot menu for the lifetime report, F12 for maintenance.</p>
+  </section>
+  <section class="card owner" aria-label="Owner app"><div class="tabs" role="tablist" id="tabs"></div><div class="body" id="panel" role="tabpanel"></div></section>
 </main>
-<footer>
-  The BIOS update workflow of the first prototype is built into the window (F12 at the boot menu) and also exists on its own as the <a href="classic/index.html">classic page</a>.
-  <a href="README.md">About this prototype</a>.
+<div class="time" role="group" aria-label="Time">
+  <div class="seg" id="speeds" role="group" aria-label="Speed"></div>
+  <span class="clock" id="clock"></span>
+  <input type="range" id="scrub" min="0" max="1" value="0" step="1" aria-label="Move through the life of this computer">
+  <span id="viewing" class="row"></span>
+</div>
+<div class="toast" id="toast" hidden role="status"></div>
+<dialog id="evDialog" style="background:var(--panel);color:var(--text);border:1px solid var(--line);border-radius:12px;max-width:560px"></dialog>
+<footer class="foot">
+  The BIOS update workflow of the first prototype is built into the window and also exists alone as the <a href="classic/index.html">classic page</a>. <a href="README.md">About this prototype</a>.
 </footer>
 <noscript>This page needs JavaScript. It runs offline.</noscript>
 <script src="sim/vocab.js"></script>
@@ -63,10 +41,16 @@
 <script src="sim/engine.js"></script>
 <script src="sim/probes.js"></script>
 <script src="sim/scenarios.js"></script>
+<script src="sim/timeline.js"></script>
+<script src="sim/evidence.js"></script>
 <script src="model.js"></script>
 <script src="screen/term.js"></script>
 <script src="screen/machine.js"></script>
 <script src="screen/screens.js"></script>
-<script src="ui.js"></script>
+<script src="ui/dom.js"></script>
+<script src="ui/store.js"></script>
+<script src="ui/board.js"></script>
+<script src="ui/views.js"></script>
+<script src="ui/main.js"></script>
 </body>
 </html>
