@@ -44,7 +44,7 @@
     const items = [{ key: 'Enter', label: 'Boot the operating system', go: 'os' }];
     if (relive(m)) {
       items.push({ key: 'F11', label: 'RELIVE Life: the lifetime report', go: 'life' });
-      items.push({ key: 'F12', label: 'RELIVE Maintenance: update the BIOS', go: 'maint' });
+      items.push({ key: 'F12', label: 'RELIVE Maintenance: BIOS update', go: 'maint' });
     }
     items.push({ key: 'DEL', label: 'Setup', go: 'setup' });
     return items;
@@ -59,6 +59,7 @@
   // Real time passing: POST animation and the boot countdown. Simulation time is advanced by the page.
   function tick(m, dtMs) {
     if (!m.sim.powered && m.phase !== 'off') { m.phase = 'off'; return m; }
+    if (m.sim.powered && m.phase === 'off') { powerCycle(m); return m; } // power came back: POST again
     if (m.phase === 'post') {
       m.ms += dtMs;
       if (m.ms >= POST_MS) {
@@ -209,7 +210,7 @@
   function hints(m) {
     const h = { off: [], post: [['F11', 'Life'], ['F12', 'Maint'], ['DEL', 'Setup']], postfail: [['R', 'Restart']], service: [['R', 'Restart']],
       menu: [['↑↓', 'Select'], ['Enter', 'Go'], ['R', 'Restart']], os: [['R', 'Restart']],
-      life: [...LIFE_TABS.map((t) => [t[0], t[1]]), ['Esc', 'Exit']],
+      life: [...LIFE_TABS.map((t) => [t[0], t[1]]), ['Esc', '']],
       setup: [['↑↓', 'Item'], ['←→', 'Change'], ['Enter', 'Apply'], ['Esc', 'Exit']],
       maint: [['Enter', 'Next'], ['Esc', 'Menu']] };
     return h[m.phase] || [];

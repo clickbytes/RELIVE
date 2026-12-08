@@ -97,7 +97,7 @@
   function panelScenarios() {
     const out = h('div');
     SC.SCENARIOS.forEach((s) => out.append(h('div', { class: 'card' },
-      h('h3', {}, `${s.id} · ${s.name}`), h('p', {}, s.blurb), h('p', { class: 'yes' }, 'Watch: ' + s.watch),
+      h('h3', {}, `${s.id} · ${s.name}`), h('p', {}, s.blurb), h('p', { class: 'yes' }, 'Watch: ' + s.watch), s.tryIt ? h('p', {}, 'Try: ' + s.tryIt) : '',
       h('button', { type: 'button', class: state.scenario === s.id ? 'on' : '', onclick: () => startScenario(s) }, state.scenario === s.id ? 'Restart this scenario' : 'Load and power on'))));
     out.append(h('p', { class: 'no' }, 'A scenario sets the hardware, its past, and events that happen while it runs. Loading one replaces the current computer.'));
     return out;
@@ -164,7 +164,7 @@
   setInterval(() => {
     const now = performance.now(), dt = Math.min(500, now - last); last = now;
     const m = state.machine;
-    if (m.sim.powered && state.speed > 0) {
+    if (state.speed > 0) { // a computer that is off still ages on the calendar, and scheduled events still fire
       SIM.advance(m.sim, state.speed * dt / 1000, () => { fired++; });
     }
     M.tick(m, dt);

@@ -156,7 +156,7 @@
     });
     T.put(0, 26, '─'.repeat(80), 'dim');
     T.put(1, 27, '[ OK ] fine  [ !! ] worth a look, not a verdict  [ -- ] unknown, not guessed', 'fg');
-    if (rows.length > room) T.put(74, 27, '↑↓ more', 'dim');
+    if (rows.length > room) T.put(70, 26, ' more ↑↓ ', 'dim');
   }
 
   function tabRam(T, m) {
