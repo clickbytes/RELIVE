@@ -104,7 +104,7 @@ git clone https://github.com/clickbytes/RELIVE.git
 cd RELIVE
 node --test prototype/model.test.js                      # model tests
 node --test prototype/640x480/probes.test.js             # 640x480 demo probe model
-node --test prototype/sim/vocab.test.js                  # shared simulation vocabulary
+node --test prototype/sim/vocab.test.js prototype/sim/sim.test.js   # simulation: hardware, engine, probes
 python -m unittest discover -s scripts -p "test_*.py"    # validator, lab runner and observer tests
 python scripts/check_local_links.py                      # local links in Markdown and HTML
 ```
