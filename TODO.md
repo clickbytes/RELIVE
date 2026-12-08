@@ -1,6 +1,6 @@
 # Outstanding work
 
-Updated 2026-12-07. Stage 0.2 (read-only) is still open, and no 0.3 update experiment has started. The order of work and the work graph are in [PROCESS](docs/PROCESS.md); research decisions are in [RESEARCH_PLAN](docs/RESEARCH_PLAN.md). Bold IDs are PROCESS nodes, unless marked as RESEARCH_PLAN nodes.
+Updated 2026-12-07. Stage 0.2 (read-only) is ready for acceptance: the C1 checklist in [I-0002](iterations/I-0002.md) meets items 1 to 12 and waits for the owner's review. It is not closed, and no 0.3 update experiment has started. The order of work and the work graph are in [PROCESS](docs/PROCESS.md); research decisions are in [RESEARCH_PLAN](docs/RESEARCH_PLAN.md). Bold IDs are PROCESS nodes, unless marked as RESEARCH_PLAN nodes.
 
 ## Next, in order
 
@@ -8,8 +8,8 @@ Updated 2026-12-07. Stage 0.2 (read-only) is still open, and no 0.3 update exper
 - [ ] **N3** — the host-native EDK II build (D-0006). Visual Studio, NASM and LLVM are installed; `iasl` is missing.
 - [ ] **H4, H5** — physical read-only run on the owner's PC under [D-0004](decisions/D-0004.md): one reboot through the one-time boot menu. The stick is written and verified, and P3 to P7 are preregistered in [I-0004](iterations/I-0004.md). No firmware writes, no setting or variable changes, no internal-disk writes. Then **H6**: compare the three views in I-0004.
 - [ ] **E4** — compare the twin with the physical views field by field ([I-0005](iterations/I-0005.md), [Q-0007](questions/Q-0007.md)). Extend the twin profile only from recorded observations, for example SMBIOS types 1 and 3.
-- [ ] **I4** — review the observed Debian and Windows boot paths and the platform FMP/ESRT identity against primary specifications and model-specific OEM documentation.
-- [ ] **C1, C2** — close 0.2 only after repeatable ordinary offline Debian and Windows boots and reviewed platform identity, FMP/ESRT, supported-update and independent-recovery evidence. Otherwise list the gaps.
+- [x] **I4** — done 2026-12-07 (I-0002, parts 1 and 2). Review the observed Debian and Windows boot paths and the platform FMP/ESRT identity against primary specifications and model-specific OEM documentation.
+- [ ] **C1, C2** — C1 checklist written 2026-12-07, items 1 to 12 met; item 13, the second review, is the owner's. Then C2. Close 0.2 only after repeatable ordinary offline Debian and Windows boots and reviewed platform identity, FMP/ESRT, supported-update and independent-recovery evidence. Otherwise list the gaps.
 - [ ] **V1 to V3** — after 0.2 closes:
   1. Open I-0003 for Q-0002 and Q-0006.
   2. Read the relevant UEFI/PI and recovery specifications before any implementation.
