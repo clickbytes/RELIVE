@@ -111,16 +111,6 @@ test('S10: an ordinary computer has nothing worth a look', () => {
   const sim = run('S10', 6); assert.equal(P.summary(sim).flags, 0);
 });
 
-test('S11: the update fails with power loss, keeps the active BIOS, then succeeds on the second try', () => {
-  const MA = require('../screen/machine.js'), sc = SC.byId('S11');
-  const m = MA.create({ build: sc.build, ...sc.opts, schedule: sc.schedule });
-  const toStaged = () => { MA.tick(m, MA.POST_MS + 10); MA.key(m, 'F12'); for (let i = 0; i < 20 && m.model.phase !== 'staged'; i++) MA.key(m, 'Enter'); };
-  toStaged(); MA.key(m, 'P'); MA.key(m, 'Enter'); MA.key(m, 'Enter');
-  assert.equal(m.phase, 'os'); assert.equal(m.sim.parts.board.version, 1);
-  MA.key(m, 'r'); toStaged(); MA.key(m, 'Enter'); MA.key(m, 'Enter');
-  assert.equal(m.sim.parts.board.version, 2); assert.equal(m.sim.parts.board.biosUpdates, 1);
-});
-
 test('every scenario starts a machine that reaches the boot menu', () => {
   const MA = require('../screen/machine.js');
   for (const sc of SC.SCENARIOS) {

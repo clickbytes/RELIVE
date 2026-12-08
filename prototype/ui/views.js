@@ -1,8 +1,8 @@
-// RELIVE prototype: the views of the owner app (overview, hardware, scenarios, simulation, BIOS update).
+// RELIVE prototype: the views of the owner app (overview, hardware, scenarios, simulation and the world around the computer).
 (function (root) {
   'use strict';
   const { h, icon } = root.RELIVE_DOM, { S, SPEEDS } = root.RELIVE_STORE;
-  const V = root.RELIVE_VOCAB, HW = root.RELIVE_HW, SIM = root.RELIVE_SIM, P = root.RELIVE_PROBES, M = root.RELIVE_MACHINE, SC = root.RELIVE_SCENARIOS, EV = root.RELIVE_EVIDENCE;
+  const V = root.RELIVE_VOCAB, HW = root.RELIVE_HW, SIM = root.RELIVE_SIM, P = root.RELIVE_PROBES, M = root.RELIVE_MACHINE, SC = root.RELIVE_SCENARIOS, EV = root.RELIVE_EVIDENCE, F = root.RELIVE_FW, NET = root.RELIVE_NET;
   const { CATALOG, SLOT_NAMES } = HW;
   const NS = 'http://www.w3.org/2000/svg';
   const svg = (tag, a, ...k) => { const e = document.createElementNS(NS, tag); for (const [x, y] of Object.entries(a || {})) e.setAttribute(x, y); k.flat().forEach((c) => c && e.append(c)); return e; };
@@ -99,22 +99,30 @@
           h('label', { class: 'field', style: 'flex:1;min-width:180px' }, `Room temperature: ${s.ambient}°C`, h('input', { type: 'range', min: 10, max: 45, value: s.ambient, 'aria-label': 'Room temperature', oninput: (e) => S.fire({ type: 'ambient', c: +e.target.value }) })),
           h('label', { class: 'field' }, h('input', { type: 'checkbox', checked: !S.noAuto, onchange: (e) => { S.noAuto = !e.target.checked; S.machine.noAuto = S.noAuto; } }), ' boot menu counts down to the OS'))], 'simulation', 'clock'),
       card('Events', h('div', { class: 'row' }, EVENTS.map(([l, ev, ic]) => btn(l, () => S.fire(ev), { icon: ic, cls: 'sm' }))), 'simulation', 'bolt'),
+      ...world(),
       card('Journal', h('pre', { class: 'log', 'aria-live': 'polite' }, s.journal.slice(-14).map((e) => `${SIM.dateOf(s, e.t)}  ${e.text}`).join('\n')), 'simulation', 'list'));
   }
 
-  // ---- BIOS update (the workflow of the first prototype, inside the window)
-  function update() {
-    const m = S.machine, board = CATALOG.board[m.sim.build.board], out = [];
-    out.push(h('p', {}, `BIOS version ${m.sim.parts.board.version} · updates via RELIVE: ${m.sim.parts.board.biosUpdates} · recoveries: ${m.sim.parts.board.recoveries}`));
-    if (!board.relive) return card('BIOS update', note('This board has no RELIVE: there is no maintenance path to show. Choose another board in Hardware.', 'warn'), 'firmware', 'chip');
-    out.push(note('Restart, press F12 at the boot menu, step through with Enter. Failures are offered where they can happen.'));
-    out.push(h('div', { class: 'row' }, btn('Restart and open Maintenance (F12)', () => { if (S.guard()) return; SIM.apply(m.sim, { type: 'power', on: true }); M.powerCycle(m); m.queued.push('F12'); S.emit(); }, { cls: 'primary' })));
-    const a = m.phase === 'maint' ? M.nextAction(m) : null, f = m.phase === 'maint' ? M.failures(m) : [];
-    out.push(h('div', { class: 'row' }, btn(a ? 'Next: ' + a.label : 'Next step (open Maintenance first)', () => S.key('Enter'), { disabled: !a }), f.map(([k, l]) => btn(`${k}: ${l}`, () => S.key(k), { cls: 'danger' }))));
-    out.push(h('pre', { class: 'log' }, (m.model.log.slice(-8).join('\n') || 'No maintenance session yet.') + (m.notes.length ? '\n\n' + m.notes[m.notes.length - 1] : '')));
-    return card('BIOS update', out, 'firmware', 'chip');
+  // ---- the world around the computer: what the BIOS finds when it looks (network, files, platform). Nothing here is a BIOS setting.
+  const STAGES = [['', 'no'], ['read', 'while reading the file'], ['download', 'while downloading'], ['verify', 'while verifying'], ['copy', 'while writing the candidate (B-04)'], ['switch', 'while switching the active image (B-05)'], ['selftest', 'before the self-test confirms (B-05)']];
+  function world() {
+    const s = S.machine.sim, fw = F.ensure(s), n = NET.ensure(s), act = (fn) => () => { if (S.guard()) return; fn(); S.emit(); };
+    const tog = (label, on, fn, title) => h('label', { class: 'row', style: 'gap:6px', title }, h('input', { type: 'checkbox', checked: on, onchange: act(() => fn(!on)) }), label);
+    return [
+      card('Network outside the computer', [h('div', { class: 'row' }, tog('Cable plugged in', n.cable, (v) => { n.cable = v; }), tog('Router gives addresses (DHCP)', n.dhcpUp, (v) => { n.dhcpUp = v; }), tog('Names resolve (DNS)', n.dnsUp, (v) => { n.dnsUp = v; }),
+        h('label', { class: 'field' }, 'Link speed', h('select', { 'aria-label': 'Link speed', onchange: (e) => { n.speedMBs = +e.target.value; S.emit(); } }, [[2, 'slow (2 MB/s)'], [8, 'home (8 MB/s)'], [40, 'fast (40 MB/s)']].map(([v, t]) => h('option', { value: v, selected: v === n.speedMBs }, t))))),
+        h('div', { class: 'row' }, Object.keys(n.mirrors).map((k) => tog(`${F.SOURCES[k].label} answers`, n.mirrors[k], (v) => { n.mirrors[k] = v; }))),
+        note('The firmware network stack is a BIOS setting (Advanced › Network Stack, off by default). These are the facts it meets when it is on.')], 'simulation', 'link'),
+      card('Package files on this disk', [h('div', { class: 'row' }, Object.entries(F.PACKAGES).map(([id, p]) => tog(p.name, fw.localFiles.includes(id), (v) => { fw.localFiles = v ? [...fw.localFiles, id] : fw.localFiles.filter((x) => x !== id); }, p.notes))),
+        note('F12 › Check for updates finds these without a network. Altered, damaged and faulty files are here to be refused or to fail.')], 'packages', 'box'),
+      card('Platform and operating system', [h('div', { class: 'row' }, tog('The platform reports its exact board revision', fw.revKnown, (v) => { fw.revKnown = v; }), tog('The disk is encrypted by the OS', fw.settings.diskEncryption, (v) => { fw.settings.diskEncryption = v; }),
+        tog('The board has no working independent recovery', fw.noRecovery, (v) => { fw.noRecovery = v; }), btn('The OS queues a firmware update', act(() => F.queueOsCapsule(s)), { cls: 'sm', icon: 'warn' })),
+        h('label', { class: 'field' }, 'Rehearse a power loss during the next update', h('select', { 'aria-label': 'Power loss during the update', onchange: (e) => { fw.inject = e.target.value ? { stage: e.target.value } : null; S.emit(); } }, STAGES.map(([v, t]) => h('option', { value: v, selected: (fw.inject ? fw.inject.stage : '') === v }, t)))),
+        note('A rehearsal in the model, not a recorded run: the power fails once, at that moment of the first item. The power button and "Power loss" above work at any moment too.')], 'firmware', 'shield'),
+      root.RELIVE_VIEWS.profileCard ? root.RELIVE_VIEWS.profileCard(fw) : null,
+    ];
   }
 
-  const TABS = [['overview', 'Overview', 'shield', overview], ['hardware', 'Hardware', 'board', hardware], ['scenarios', 'Scenarios', 'list', scenarios], ['simulation', 'Simulation', 'clock', simulation], ['update', 'BIOS update', 'chip', update]];
+  const TABS = [['overview', 'Overview', 'shield', overview], ['hardware', 'Hardware', 'board', hardware], ['scenarios', 'Scenarios', 'list', scenarios], ['simulation', 'Simulation', 'clock', simulation]];
   root.RELIVE_VIEWS = { TABS, replace(id, fn) { const t = TABS.find((x) => x[0] === id); if (t) t[3] = fn; }, register(id, label, ico, fn, after) { const at = after ? TABS.findIndex((t) => t[0] === after) + 1 : TABS.length; TABS.splice(at, 0, [id, label, ico, fn]); } };
 })(window);
