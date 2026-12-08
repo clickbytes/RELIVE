@@ -116,5 +116,5 @@
   }
 
   const TABS = [['overview', 'Overview', 'shield', overview], ['hardware', 'Hardware', 'board', hardware], ['scenarios', 'Scenarios', 'list', scenarios], ['simulation', 'Simulation', 'clock', simulation], ['update', 'BIOS update', 'chip', update]];
-  root.RELIVE_VIEWS = { TABS, register(id, label, ico, fn, after) { const at = after ? TABS.findIndex((t) => t[0] === after) + 1 : TABS.length; TABS.splice(at, 0, [id, label, ico, fn]); } };
+  root.RELIVE_VIEWS = { TABS, replace(id, fn) { const t = TABS.find((x) => x[0] === id); if (t) t[3] = fn; }, register(id, label, ico, fn, after) { const at = after ? TABS.findIndex((t) => t[0] === after) + 1 : TABS.length; TABS.splice(at, 0, [id, label, ico, fn]); } };
 })(window);

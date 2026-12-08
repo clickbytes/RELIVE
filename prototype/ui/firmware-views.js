@@ -16,6 +16,7 @@
     return h('div', { class: 'stack' },
       card('Identity (read only)', [note(i.note, i.boardRevisionKnown ? 'ok' : 'warn'),
         toggle('This platform reports its exact board revision', fw.revKnown, (v) => { fw.revKnown = v; })], 'identity', 'info'),
+      V.afterIdentity ? V.afterIdentity(fw) : null,
       card('SMBIOS', table(i.smbios), 'identity', 'board'),
       card('PCI', table(i.pci.map(([a, b, c]) => [`${a} ${b}`, c])), 'identity', 'chip'),
       card('Firmware (FMP) and pending capsules (ESRT)', table([...i.fmp, ...i.esrt]), 'identity', 'box'),

@@ -22,11 +22,14 @@
     },
     gpu: {
       nx7070: { name: 'Novagraph NX-7070 16G', relive: true, power: 260, vcore: 1.05 },
+      nx7090: { name: 'Novagraph NX-7090 24G', relive: true, power: 320, vcore: 1.10 },
       nx3050: { name: 'Novagraph NX-3050 8G (old)', relive: false, power: 130, vcore: 1.00 },
       none: { name: 'no graphics card', relive: false, power: 0, vcore: 0 },
     },
     disk: {
       nv2: { name: 'Fictive NV-2 2 TB', tb: 2, tbw: 1200 },
+      nv3: { name: 'Fictive NV-3 4 TB', tb: 4, tbw: 2400 },
+      hd4: { name: 'Rotor HD-4 4 TB (hard disk)', tb: 4, tbw: 4000 },
       s900: { name: 'Stellar S900 1 TB', tb: 1, tbw: 600 },
     },
     psu: {
