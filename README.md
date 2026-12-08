@@ -97,23 +97,20 @@ Build on UEFI/FMP/ESRT and compare with fwupd/LVFS; reuse standards before inven
 
 ## Try it
 
-Clone the repository and open [prototype/index.html](prototype/index.html) locally. The [classic page](prototype/classic/index.html) simulates BIOS discovery, approval, restart and independent recovery, including failure. No hardware, firmware, network or cryptography is accessed.
+Clone the repository and open [prototype/index.html](prototype/index.html) locally: a simulated computer in a 640×480 text-mode window, with a panel under it. Build the hardware yourself (a board, a processor, four memory slots, a graphics card), load a scenario, and watch its lifetime report change in real time as the simulation runs. Remove a memory module, overclock in Setup, lose power, sell the computer; press F11 at the boot menu for the RELIVE Life report and F12 for the BIOS update workflow, including its failures. Everything is hypothetical. The [classic page](prototype/classic/index.html) keeps the original, plain BIOS-update simulation. No hardware, firmware, network or cryptography is accessed.
 
 ```sh
 git clone https://github.com/clickbytes/RELIVE.git
 cd RELIVE
-node --test prototype/model.test.js                      # model tests
-node --test prototype/640x480/probes.test.js             # 640x480 demo probe model
-node --test prototype/sim/vocab.test.js prototype/sim/sim.test.js   # simulation: hardware, engine, probes
+node --test prototype/model.test.js                      # the BIOS update model (22 tests)
+node --test "prototype/**/*.test.js"                     # all prototype tests: model, simulation, window
 python -m unittest discover -s scripts -p "test_*.py"    # validator, lab runner and observer tests
 python scripts/check_local_links.py                      # local links in Markdown and HTML
 ```
 
 The QEMU/OVMF experiments A-01 to A-38 ran in WSL with QEMU, OVMF and EDK II. From [D-0006](decisions/D-0006.md) on, VMs run under the host's own QEMU with hardware acceleration (WHPX on Windows, KVM on Linux), described by the [lab profile](lab/README.md). Their exact commands and hashes are in the iteration records. [Machine profiles](machines/README.md) explains how to start an emulated machine.
 
-**640x480** is a second, smaller demo of the lifetime idea above: a simulated text-mode boot of a hypothetical machine, then a RELIVE Life report with probes for a graphics card, a processor and memory. Open [prototype/640x480/index.html](prototype/640x480/index.html); all data is hypothetical.
-
-[Prototype notes](prototype/README.md) · [640x480 notes](prototype/640x480/README.md) · [Demo publication](docs/DEMO_PUBLICATION.md)
+[Prototype notes](prototype/README.md) · [Demo publication](docs/DEMO_PUBLICATION.md)
 
 ## Project state
 
