@@ -7,6 +7,9 @@
   const SIM = isNode ? require('../sim/engine.js') : root.RELIVE_SIM;
   const P = isNode ? require('../sim/probes.js') : root.RELIVE_PROBES;
   const M = isNode ? require('./machine.js') : root.RELIVE_MACHINE;
+  const BIOS = isNode ? require('./bios.js') : root.RELIVE_BIOS;
+  const F = isNode ? require('../sim/firmware.js') : root.RELIVE_FW;
+  const FL = isNode ? require('../sim/flash.js') : root.RELIVE_FLASH;
   const { CATALOG, SLOT_NAMES } = HW;
   const { fmt } = V;
   const stateColor = (s) => (s === 'OK' ? 'ok' : s === '!!' ? 'warn' : 'unk');
@@ -14,7 +17,7 @@
 
   function draw(T, m) {
     T.clear('bg', 'fg');
-    const f = { off: off, post, postfail, menu, os, life, setup, maint, service }[m.phase];
+    const f = { off: off, post, postfail, menu, os, bios, flash, recovery, service }[m.phase];
     f(T, m);
     return T;
   }
@@ -23,7 +26,7 @@
     T.fill(0, 29, 80, 1, 'barBg', ' ', 'barFg');
     let x = 1;
     M.hints(m).forEach(([k, label]) => {
-      const sel = m.phase === 'life' && ((M.LIFE_TABS.find((t) => t[0] === k) || [])[2] === m.tab);
+      const sel = m.phase === 'bios' && BIOS.page(m) === 'life' && ((M.LIFE_TABS.find((t) => t[0] === k) || [])[2] === m.tab);
       T.put(x, 29, `${k} ${label}`, sel ? 'hi' : 'barFg', sel ? 'sel' : 'barBg'); x += k.length + label.length + 3;
     });
   }
@@ -58,7 +61,7 @@
       p.warnings.forEach((w, i) => T.put(1, y + i, 'WARNING: ' + w, 'warn'));
       const r = CATALOG.board[b.board].relive;
       T.put(1, y + p.warnings.length + 1, r ? `RELIVE maintenance layer present · ${p.reliveParts.length} source(s): ${p.reliveParts.join(', ')}` : 'RELIVE maintenance layer: not present on this board', r ? 'ok' : 'dim');
-      T.put(1, y + p.warnings.length + 3, r ? 'DEL Setup   F11 RELIVE Life   F12 RELIVE Maintenance' : 'DEL Setup', 'fg');
+      T.put(1, y + p.warnings.length + 3, r ? 'DEL Setup   F11 RELIVE Life   F12 RELIVE Firmware Update' : 'DEL Setup', 'fg');
     }
     if (frac >= 1 && !p.ok) { T.put(1, y + 1, 'POST halted: ' + p.reason, 'bad'); }
     T.put(1, 28, `${board.firmware} · POST 0xA2 · simulated, nothing is read from this computer`, 'dim');
@@ -217,53 +220,76 @@
     T.put(2, 23, 'the report shows the load profile and leaves the judgement to the reader.', 'warn');
   }
 
-  function setup(T, m) {
-    const board = CATALOG.board[m.sim.build.board];
-    T.put(1, 0, `Hypothetica UEFI Setup · ${board.firmware}`, 'hi'); T.put(0, 1, '═'.repeat(80), 'dim');
-    const items = M.setupItems(m);
-    if (!items.length) {
-      T.put(3, 4, 'Advanced settings are not offered on this board.', 'fg');
-      T.put(3, 6, 'It has no RELIVE: changes would not be recorded, so none are allowed here.', 'dim');
-    } else {
-      T.put(3, 3, T.fit('SETTING', 26) + T.fit('VALUE', 16) + 'STOCK', 'acc');
-      items.forEach((it, i) => {
-        const y = 5 + i, sel = i === m.setupIdx, c = sel ? 'sel' : undefined;
-        if (it.action) { T.put(3, y + 1, T.fit(it.label, 60), sel ? 'hi' : 'fg', c); return; }
-        const val = it.options ? it.value : `${it.value.toFixed(it.dec)}${it.unit}`;
-        const stock = it.options ? it.stock : `${it.stock}${it.unit}`.replace(/^(\d+\.\d+)/, (x) => (+x).toFixed(it.dec));
-        T.put(3, y, T.fit(it.label, 26), sel ? 'hi' : 'fg', c);
-        T.put(29, y, T.fit(it.locked ? 'locked' : val, 16), it.locked ? 'dim' : val !== (it.options ? it.stock : it.value) && String(it.value) !== String(it.stock) ? 'warn' : 'hi', c);
-        T.put(45, y, stock, 'dim');
-      });
-      T.put(3, 18, 'Every change is written to the RELIVE log with its date (see Timeline).', 'ok');
-      if (!CATALOG.cpu[m.sim.build.cpu].unlocked) T.put(3, 20, 'This processor is locked: it cannot be overclocked.', 'dim');
-      T.put(3, 22, 'Overclocking is allowed: RELIVE only records it, it never forbids it.', 'dim');
-    }
-    hintBar(T, m);
+  // ---- the BIOS, drawn from the same view as the modern window
+  const TONE = { ok: 'ok', warn: 'warn', bad: 'bad', unk: 'unk', acc: 'acc', '': 'hi' };
+  function bios(T, m) {
+    const v = BIOS.view(m);
+    if (v.page === 'life') { life(T, m); dialog(T, v); return; }
+    T.put(1, 0, `Hypothetica UEFI · ${v.mode === 'ez' ? 'EZ Mode' : 'Advanced Mode'}`, 'hi');
+    T.put(40, 0, T.fit(`${v.net.text}${v.pending ? ` · ${v.pending} change(s) F10` : ''}`, 39), v.pending ? 'warn' : v.net.level === 'ok' ? 'ok' : 'dim');
+    T.put(0, 1, '═'.repeat(80), 'dim');
+    if (v.mode === 'adv') { let x = 1; v.tabs.forEach((t) => { T.put(x, 2, ` ${t.label} `, t.sel ? 'hi' : 'fg', t.sel ? 'sel' : undefined); x += t.label.length + 3; }); }
+    else T.put(1, 2, 'EZ Mode: the essentials. F7 opens every setting.', 'dim');
+    T.put(1, 3, T.fit(v.crumbs.join(' > '), 54), 'acc'); T.put(0, 4, '─'.repeat(56), 'dim');
+    for (let y = 2; y < 28; y++) if (y > 3) T.put(56, y, '│', 'dim');
+    const room = 23, rows = v.rows, top = v.page === 'log' ? Math.min(m.scroll, Math.max(0, rows.length - room)) : Math.max(0, Math.min(v.idx - 11, rows.length - room));
+    rows.slice(top, top + room).forEach((r, k) => {
+      const i = top + k, y = 5 + k, sel = i === v.idx && r.kind !== 'info' && r.kind !== 'head', c = sel ? 'sel' : undefined;
+      if (r.kind === 'head') { if (r.label) T.put(1, y, r.label.toUpperCase(), 'acc'); return; }
+      const val = r.kind === 'link' ? (r.value ? r.value + ' >' : '>') : r.kind === 'set' ? `[${r.value}]` : r.value || '';
+      const lw = Math.max(18, 54 - Math.min(val.length, 30));
+      T.put(1, y, T.fit((r.kind === 'link' ? '> ' : r.kind === 'act' ? '* ' : '') + r.label, lw - 1), sel ? 'hi' : r.kind === 'pkg' ? 'dim' : 'fg', c);
+      T.put(1 + lw, y, T.fit(val, 54 - lw), TONE[r.tone || ''] || 'hi', c);
+    });
+    if (rows.length > room) T.put(46, 28, ' more ↑↓ ', 'dim');
+    T.put(58, 5, 'HELP', 'acc');
+    const words = (v.help || 'Select an item.').split(' '), lines = []; let cur = '';
+    words.forEach((w) => { if ((cur + ' ' + w).trim().length > 21) { lines.push(cur); cur = w; } else cur = (cur + ' ' + w).trim(); }); lines.push(cur);
+    lines.slice(0, 16).forEach((l, i) => T.put(58, 7 + i, l, 'fg'));
+    if (v.check) { const st = v.check.done ? (v.check.netFailed ? 'network failed' : 'check finished') : 'checking...'; T.put(58, 25, T.fit(st, 21), v.check.netFailed ? 'warn' : 'ok'); }
+    if (v.page === 'update') T.put(58, 26, `plan: ${v.planSize} package(s)`, v.planSize ? 'acc' : 'dim');
+    hintBar(T, m); dialog(T, v);
+  }
+  function dialog(T, v) {
+    const d = v.dialog; if (!d) return;
+    const lines = [];
+    (d.lines || []).forEach((l) => { const ws = String(l).split(' '); let cur = ''; ws.forEach((w) => { if ((cur + ' ' + w).trim().length > 56) { lines.push(cur); cur = w; } else cur = (cur + ' ' + w).trim(); }); lines.push(cur); });
+    const show = lines.slice(0, 14), h = show.length + (d.edit ? 8 : 6), y0 = Math.max(2, Math.floor((30 - h) / 2));
+    T.fill(10, y0, 60, h, 'bg', ' ', 'fg'); T.box(10, y0, 60, h, TONE[d.tone || 'acc'] || 'acc', true);
+    T.put(12, y0 + 1, T.fit(d.title, 56), 'hi');
+    show.forEach((l, i) => T.put(12, y0 + 3 + i, l, /^⚠/.test(l) ? 'warn' : 'fg'));
+    let by = y0 + 3 + show.length + 1;
+    if (d.edit) { const st = BIOS.SETTINGS[d.edit.id]; T.put(12, by, `< ${st.type === 'num' ? (+d.edit.value).toFixed(st.dec) + st.unit : d.edit.value} >`, 'acc'); by += 2; }
+    let x = 12; d.buttons.forEach((b, i) => { const sel = d.edit ? i === 0 : i === d.sel; T.put(x, by, `[ ${b.label} ]`, sel ? 'hi' : 'fg', sel ? 'sel' : undefined); x += b.label.length + 6; });
   }
 
-  function maint(T, m) {
-    const md = m.model, board = CATALOG.board[m.sim.build.board];
-    T.put(1, 0, 'RELIVE Maintenance · BIOS update (simulated)', 'hi'); T.put(54, 0, 'DEMO · hypothetical', 'warn'); T.put(0, 1, '═'.repeat(80), 'dim');
-    T.put(1, 2, `${board.name} · BIOS v${md.devices.find((d) => d.id === 'board').version} · ${md.phase}`, 'fg');
-    M.STEPS.forEach((st, i) => {
-      const n = i + 1, done = md.step > n || (md.phase === 'booted') || (n === 7 && md.pending), cur = md.step === n || (n === 1 && md.mode === 'maintenance' && md.step === 0);
-      T.put(1, 4 + i, `${done ? '[x]' : cur ? '[>]' : '[ ]'} ${n}. ${st}`, done ? 'ok' : cur ? 'hi' : 'dim');
+  function flash(T, m) {
+    const job = m.job;
+    T.put(1, 0, 'RELIVE Firmware Update · applying', 'hi'); T.put(54, 0, 'DEMO · hypothetical', 'warn'); T.put(0, 1, '═'.repeat(80), 'dim');
+    T.put(1, 2, 'Do not switch the computer off.', 'warn');
+    if (!job) return;
+    const cur = FL.current(job), stage = FL.stageOf(job), p = FL.progress(job, m.sim);
+    job.items.forEach((it, i) => {
+      const y = 4 + i * 4, active = it === cur && !job.done;
+      T.put(1, y, `${it.outcome === 'applied' ? '[x]' : it.outcome ? '[!]' : active ? '[>]' : '[ ]'} ${it.pkg.name}`, it.outcome === 'applied' ? 'ok' : it.outcome ? 'warn' : active ? 'hi' : 'dim');
+      T.put(5, y + 1, T.fit(`${it.target} · v${it.from == null ? '?' : it.from} -> v${it.pkg.ver} · ${F.SOURCES[it.source].label}`, 74), 'fg');
+      if (active) { T.put(5, y + 2, it.stages.map((st) => (st === stage ? `[${st}]` : st)).join(' > '), 'acc'); T.put(5, y + 3, '█'.repeat(Math.round(p * 40)).padEnd(40, '░') + '  ' + FL.LABEL[stage], 'ok'); }
+      else if (it.outcome) T.put(5, y + 2, T.fit(it.why, 74), it.outcome === 'applied' ? 'ok' : 'warn');
     });
-    T.put(0, 13, '─'.repeat(80), 'dim');
-    md.log.slice(-8).forEach((l, i) => T.put(1, 14 + i, T.fit(l, 78), /REJECT|fail|required/i.test(l) ? 'warn' : 'fg'));
-    const a = M.nextAction(m), f = M.failures(m);
-    T.put(0, 23, '─'.repeat(80), 'dim');
-    T.put(1, 24, a ? `Enter: ${a.label}` : 'No further action here.', 'hi');
-    if (f.length) T.put(1, 25, f.map(([k, l]) => `${k}: ${l}`).join('   '), 'warn');
-    (m.notes || []).slice(-1).forEach((n) => T.put(1, 27, n, 'ok'));
-    if (md.phase === 'recovery_required') T.put(1, 26, 'NO POST or failed confirmation: the coordinator is unavailable. Independent recovery is a separate mechanism.', 'bad');
-    hintBar(T, m);
+    T.put(1, 27, 'Approved by the owner. The platform engine writes; RELIVE coordinates and records.', 'dim');
+  }
+  function recovery(T, m) {
+    const f = Math.min(1, m.ms / M.RECOVERY_MS);
+    T.center(9, 'INDEPENDENT RECOVERY', 'warn');
+    T.center(11, 'The power failed while the new firmware was not confirmed.', 'hi');
+    T.center(13, F.ensure(m.sim).noRecovery ? 'Looking for a working recovery image...' : 'Restoring the previous image from the recovery copy...', 'fg');
+    T.center(15, '█'.repeat(Math.round(f * 40)).padEnd(40, '░'), 'warn');
+    T.center(18, 'A separate mechanism: it does not depend on RELIVE or on the failed image.', 'dim');
   }
 
   function service(T, m) {
     T.center(9, 'SERVICE REQUIRED', 'bad');
-    T.center(11, 'The candidate BIOS failed and independent recovery failed too.', 'hi');
+    T.center(11, 'The new BIOS was interrupted and independent recovery failed too.', 'hi');
     T.center(13, 'In a real computer this is a repair job. The model never shows a fictional success here.', 'fg');
     T.center(16, 'Press R to restart the simulation of this machine.', 'dim');
     hintBar(T, m);

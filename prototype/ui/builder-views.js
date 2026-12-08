@@ -43,8 +43,8 @@
   }
   V.replace('hardware', hardware);
 
-  // machine profile in the Identity tab
-  V.afterIdentity = function (fw) {
+  // machine profile, shown with the platform facts in the Simulation tab
+  V.profileCard = function (fw) {
     return card('Machine profile (fictional)', [h('label', { class: 'field' }, 'Platform reports as', h('select', { 'aria-label': 'Machine profile', onchange: (e) => { if (S.guard()) return; SH.applyProfile(fw, e.target.value || null); S.emit(); } },
       h('option', { value: '', selected: !fw.profile }, 'default (board revision B)'), ...Object.values(SH.PROFILES).map((p) => h('option', { value: p.name, selected: fw.profile === p.name }, `${p.name} (revision ${p.rev})`)))),
       fw.profile ? h('ul', { class: 'list' }, [['Board version', SH.PROFILES[fw.profile].board], ['BIOS', SH.PROFILES[fw.profile].bios], ...SH.PROFILES[fw.profile].esrt.map((e) => ['ESRT ' + e[1], `${e[0]} · v${e[2]}`])].map(([k, v]) => h('li', {}, h('span', { class: 'lab' }, k), h('span', { class: 'val' }, v)))) : null,

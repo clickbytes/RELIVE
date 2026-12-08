@@ -3,6 +3,7 @@
 const test = require('node:test');
 const assert = require('node:assert/strict');
 const HW = require('../sim/hardware.js'), SIM = require('../sim/engine.js');
+const F = require('../sim/firmware.js'), B = require('./bios.js');
 const M = require('./machine.js'), Term = require('./term.js'), S = require('./screens.js');
 
 const T = Term.create(null);
@@ -14,11 +15,21 @@ test('every phase draws', () => {
   const m = mk();
   assert.match(screen(m), /Hypothetica UEFI/);
   toMenu(m); assert.match(screen(m), /BOOT MENU/);
-  M.key(m, 'F12'); assert.match(screen(m), /RELIVE Maintenance/);
-  M.key(m, 'Escape'); M.key(m, 'Delete'); assert.match(screen(m), /Setup/);
-  M.key(m, 'Escape'); M.key(m, 'F11'); assert.match(screen(m), /RELIVE Life/);
+  M.key(m, 'F12'); assert.match(screen(m), /RELIVE Firmware Update[\s\S]*Board BIOS\/UEFI/);
+  M.key(m, 'Escape'); M.key(m, 'Delete'); assert.match(screen(m), /EZ Mode/);
+  M.key(m, 'F7'); for (const [id] of B.TABS) { M.click(m, 'tab:' + id); assert.ok(screen(m).length > 300, id); }
+  M.key(m, 'F10'); assert.match(screen(m), /Save & Exit[\s\S]*Save and reset/); M.key(m, 'Escape');
+  M.key(m, 'Escape'); M.key(m, 'Escape'); assert.equal(m.phase, 'menu'); M.key(m, 'F11'); assert.equal(B.page(m), 'life'); assert.match(screen(m), /RELIVE Life/);
   M.key(m, 'Escape'); M.key(m, 'Enter'); assert.match(screen(m), /boot complete/);
   M.powerOff(m); assert.match(screen(m), /power off/);
+});
+
+test('an update draws its stages, and recovery and service draw', () => {
+  const m = toMenu(mk()); M.key(m, 'F12'); M.key(m, 'F5'); for (let i = 0; i < 30; i++) M.tick(m, 100);
+  m.bios.idx = B.rowsOf(m).findIndex((r) => r.kind === 'pkg' && r.id === 'bios2'); M.key(m, ' ');
+  m.bios.idx = B.rowsOf(m).findIndex((r) => /Review and apply/.test(r.label || '')); M.key(m, 'Enter'); assert.match(screen(m), /Apply firmware updates\?/);
+  M.click(m, 'btn:0'); for (let i = 0; i < 80; i++) M.tick(m, 100); assert.equal(m.phase, 'flash'); assert.match(screen(m), /\[switch\]|\[copy\]/);
+  M.powerOff(m); M.powerCycle(m); assert.equal(m.phase, 'recovery'); assert.match(screen(m), /INDEPENDENT RECOVERY/);
 });
 
 test('every Life tab draws, with live data', () => {
@@ -37,7 +48,7 @@ test('POST failures explain themselves', () => {
 test('a board without RELIVE says so at POST and in the menu', () => {
   const m = mk({ board: 'hx550' }); M.tick(m, M.POST_MS + 10);
   assert.match(screen(m), /only the normal boot and Setup/);
-  M.key(m, 'Delete'); assert.match(screen(m), /not offered on this board/);
+  M.key(m, 'Delete'); M.key(m, 'F7'); M.key(m, 'ArrowRight'); assert.match(screen(m), /not offered/);
 });
 
 test('the report never says what a device was used for', () => {

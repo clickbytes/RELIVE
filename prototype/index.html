@@ -21,7 +21,7 @@
   <section class="monitor" aria-label="Firmware window">
     <div class="bezel"><canvas id="screen" width="960" height="540" tabindex="0" aria-label="The simulated firmware screen of a hypothetical computer. Click it or use the keys shown at its bottom."></canvas><span class="brandmark">HYPOTHETICA</span><span class="led" id="led"></span></div>
     <div class="keys" id="keys" aria-label="On-screen keys"></div>
-    <p class="hint">The window is the firmware before the operating system. Press F11 at the boot menu for the lifetime report, F12 for maintenance.</p>
+    <p class="hint">The window is the firmware before the operating system. Press F11 at the boot menu for the lifetime report, F12 for RELIVE Firmware Update, DEL for the BIOS.</p>
   </section>
   <section class="card owner" aria-label="Owner app"><div id="guide"></div><div class="tabs" role="tablist" id="tabs"></div><div class="body" id="panel" role="tabpanel"></div></section>
 </main>
@@ -45,10 +45,12 @@
 <script src="sim/timeline.js"></script>
 <script src="sim/evidence.js"></script>
 <script src="sim/firmware.js"></script>
+<script src="sim/net.js"></script>
+<script src="sim/flash.js"></script>
 <script src="sim/report.js"></script>
 <script src="sim/shelf.js"></script>
-<script src="model.js"></script>
 <script src="screen/term.js"></script>
+<script src="screen/bios.js"></script>
 <script src="screen/machine.js"></script>
 <script src="screen/screens.js"></script>
 <script src="screen/modern.js"></script>
@@ -56,7 +58,6 @@
 <script src="ui/store.js"></script>
 <script src="ui/board.js"></script>
 <script src="ui/views.js"></script>
-<script src="ui/firmware-views.js"></script>
 <script src="ui/report-views.js"></script>
 <script src="ui/builder-views.js"></script>
 <script src="ui/guide.js"></script>

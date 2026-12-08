@@ -23,7 +23,10 @@
     if (s.fw) return s.fw;
     const devs = {}; devicesOf(s.build).forEach((d) => { devs[d.id] = { ver: d.id === 'board' ? s.parts.board.version : (d.id === 'nic' ? null : 1) }; });
     s.fw = { devs, history: [], network: false, trust: ['hypothetica'], revKnown: true, pendingOs: false, noRecovery: false,
-      settings: { tpm: true, secureBoot: true, diskEncryption: true }, rev: 'B', floor: { board: 1, ssd: 1, gpu: 1, nic: 0 } };
+      settings: { tpm: true, secureBoot: true, diskEncryption: true }, rev: 'B', floor: { board: 1, ssd: 1, gpu: 1, nic: 0 },
+      // What exists where: package files on the local disk, and what each mirror offers.
+      localFiles: ['bios2', 'ssd2', 'gpu2'], mirrors: { vendor: ['bios2', 'ssd2', 'gpu2'], community: ['bios2c', 'bios2h'], legacy: ['bios0'] },
+      sources: { local: true, vendor: true, community: false, legacy: false }, catalog: null, checkedAt: null, sourceStatus: {}, inject: null };
     return s.fw;
   }
   const verOf = (s, id) => (id === 'board' ? s.parts.board.version : ensure(s).devs[id].ver);
@@ -52,6 +55,7 @@
     bios2h: { id: 'bios2h', target: 'board', name: 'HX-690 BIOS 2 (damaged copy)', ver: 2, rev: 'B', signer: 'hypothetica', sig: true, hash: false, sources: ['local', 'community'], needs: [], notes: 'The hash does not match the manifest.' },
     bios2r: { id: 'bios2r', target: 'board', name: 'HX-690 BIOS 2 (revoked key)', ver: 2, rev: 'B', signer: 'old-hypothetica', sig: true, hash: true, revoked: true, sources: ['local'], needs: [], notes: 'Signed with a key that was revoked.' },
     bios0: { id: 'bios0', target: 'board', name: 'HX-690 BIOS 0 (older)', ver: 0, rev: 'B', signer: 'hypothetica', sig: true, hash: true, sources: ['local', 'legacy'], needs: [], notes: 'An older release.' },
+    bios2st: { id: 'bios2st', target: 'board', name: 'HX-690 BIOS 2 (faulty build)', ver: 2, rev: 'B', signer: 'hypothetica', sig: true, hash: true, sources: ['local'], needs: [], selfTestFails: true, notes: 'Boots, but fails its own self-test.' },
     bios2c: { id: 'bios2c', target: 'board', name: 'HX-690 BIOS 2 community build', ver: 2, rev: 'B', signer: 'community-lab', sig: true, hash: true, sources: ['community'], needs: [], notes: 'Built and signed by a community lab.' },
     ssd2: { id: 'ssd2', target: 'ssd', name: 'NV-2 firmware 1.2', ver: 2, rev: null, signer: 'hypothetica', sig: true, hash: true, sources: ['local', 'vendor'], needs: [], notes: 'Better wear levelling.' },
     gpu2: { id: 'gpu2', target: 'gpu', name: 'NX-7070 VBIOS 1.2', ver: 2, rev: null, signer: 'hypothetica', sig: true, hash: true, sources: ['local', 'vendor'], needs: ['board>=2'], notes: 'Needs BIOS 2 on the board first.' },
@@ -59,6 +63,9 @@
     nic2: { id: 'nic2', target: 'nic', name: 'NetLink 2.5G firmware 2', ver: 2, rev: null, signer: 'hypothetica', sig: true, hash: true, sources: ['vendor'], needs: ['pkg:ssdc'], notes: 'Wants the drive package first.' },
     ssdc: { id: 'ssdc', target: 'ssd', name: 'NV-2 firmware 1.3', ver: 3, rev: null, signer: 'hypothetica', sig: true, hash: true, sources: ['vendor'], needs: ['pkg:nic2'], notes: 'Wants the network package first.' },
   };
+  const SIZE = { board: 32, ssd: 12, gpu: 2, nic: 1 }; // MB, for download and write times
+  const sizeOf = (p) => SIZE[p.target] || 4;
+  const available = (fw, id, source) => (source === 'local' ? fw.localFiles.includes(id) : (fw.mirrors[source] || []).includes(id));
   const SOURCES = { local: { label: 'Local file (this disk)', needsNet: false }, vendor: { label: 'Vendor mirror', needsNet: true }, community: { label: 'Community mirror', needsNet: true }, legacy: { label: 'Legacy archive', needsNet: true } };
   const FAILURES = { none: 'no failure', B04: 'B-04 power loss while copying the candidate', B05: 'B-05 power loss while switching to the new image', B06: 'B-06 self-test fails after activation' };
 
@@ -68,7 +75,7 @@
     if (!dev) why.push('this computer has no such device');
     else if (!dev.recovery) why.push('no independent recovery for this device: shown read-only, not updated');
     if (pkg.target === 'board' && !CATALOG.board[s.build.board].relive) why.push('this board has no RELIVE path');
-    if (!SOURCES[source] || !pkg.sources.includes(source)) why.push('this package is not available from that source');
+    if (!SOURCES[source] || !available(fw, pkg.id, source)) why.push('this package is not available from that source');
     else if (SOURCES[source].needsNet && !fw.network) why.push('the network is off: this source cannot be reached (the computer still boots normally)');
     if (pkg.target === 'board' && pkg.rev && !fw.revKnown) why.push('the exact board revision is unknown: the package cannot be matched (B-02a)');
     else if (pkg.target === 'board' && pkg.rev && pkg.rev !== fw.rev) why.push(`built for board revision ${pkg.rev}, this board is revision ${fw.rev} (B-02)`);
@@ -143,8 +150,39 @@
     return res;
   }
   const log = (s, t) => SIM.log(s, t);
+
+  // ---- the catalog after a check (sim/net.js): what was found, where, and the state of each device.
+  function catalogFrom(s, job) {
+    const fw = ensure(s), out = [], st = { local: `${fw.localFiles.length} package file(s) on the disk` };
+    fw.localFiles.forEach((id) => PACKAGES[id] && out.push({ id, source: 'local' }));
+    ['vendor', 'community', 'legacy'].forEach((k) => {
+      if (!fw.sources[k]) { st[k] = 'disabled'; return; }
+      if (job.reach[k]) { (fw.mirrors[k] || []).forEach((id) => PACKAGES[id] && out.push({ id, source: k })); st[k] = `${(fw.mirrors[k] || []).length} package(s)`; }
+      else st[k] = job.netFailed ? 'not reached: ' + job.netFailed : 'the mirror does not answer';
+    });
+    fw.network = Object.values(job.reach).some(Boolean);
+    fw.catalog = out; fw.checkedAt = s.t; fw.sourceStatus = st;
+    return out;
+  }
+
+  // One device as the update screen shows it.
+  function deviceStatus(s, id) {
+    const fw = ensure(s), dev = devicesOf(s.build).find((d) => d.id === id);
+    if (!dev) return null;
+    const cands = (fw.catalog || []).filter((c) => PACKAGES[c.id].target === id).map((c) => ({ pkg: PACKAGES[c.id], source: c.source, check: verify(s, PACKAGES[c.id], c.source) }));
+    const base = { dev, version: verOf(s, id), candidates: cands };
+    if (!dev.recovery) return Object.assign(base, { status: 'read-only', text: 'no independent recovery: never updated' });
+    if (id === 'board' && !fw.revKnown) return Object.assign(base, { status: 'read-only', text: 'exact board revision unknown' });
+    if (!fw.catalog) return Object.assign(base, { status: 'not checked', text: 'check for updates first' });
+    const ok = cands.filter((c) => c.check.ok);
+    if (!cands.length || cands.every((c) => /not newer|security floor/.test(c.check.why.join()) && c.check.why.length === 1)) return Object.assign(base, { status: 'up to date', text: 'no newer package found' });
+    if (!ok.length) return Object.assign(base, { status: 'refused', text: `${cands.length} package(s) found, none passes the checks` });
+    const best = ok.sort((a, b) => b.pkg.ver - a.pkg.ver)[0], pl = plan(s, [best.pkg.id]);
+    if (!pl.ok) return Object.assign(base, { status: 'needs another update', text: pl.problems.join('; '), best });
+    return Object.assign(base, { status: 'update available', text: `v${base.version == null ? '?' : base.version} → v${best.pkg.ver} (${SOURCES[best.source].label.toLowerCase()})`, best });
+  }
   function queueOsCapsule(s) { ensure(s).pendingOs = true; log(s, 'the operating system queued a firmware capsule'); }
 
-  const api = { devicesOf, ensure, verOf, identity, PACKAGES, SOURCES, FAILURES, verify, offers, plan, execute, queueOsCapsule };
+  const api = { devicesOf, ensure, verOf, identity, PACKAGES, SOURCES, FAILURES, SIZE, sizeOf, available, verify, offers, plan, execute, queueOsCapsule, catalogFrom, deviceStatus };
   if (isNode) module.exports = api; else root.RELIVE_FW = api;
 })(typeof window !== 'undefined' ? window : globalThis);

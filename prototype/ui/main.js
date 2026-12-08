@@ -7,7 +7,7 @@
 
   // ---- window
   const KEYPAD = [['Esc', 'Escape'], ['Enter', 'Enter'], ['←', 'ArrowLeft'], ['↑', 'ArrowUp'], ['↓', 'ArrowDown'], ['→', 'ArrowRight'], ['DEL', 'Delete'],
-    ['F1', 'F1'], ['F2', 'F2'], ['F3', 'F3'], ['F4', 'F4'], ['F5', 'F5'], ['F6', 'F6'], ['F7', 'F7'], ['F9', 'F9'], ['F10', 'F10'], ['F11', 'F11'], ['F12', 'F12'], ['R', 'r'], ['N', 'N'], ['C', 'C'], ['P', 'P'], ['X', 'X']];
+    ['F1', 'F1'], ['F2', 'F2'], ['F3', 'F3'], ['F4', 'F4'], ['F5', 'F5'], ['F6', 'F6'], ['F7', 'F7'], ['F9', 'F9'], ['F10', 'F10'], ['F11', 'F11'], ['F12', 'F12'], ['Space', ' '], ['+', '+'], ['-', '-'], ['R', 'r']];
   KEYPAD.forEach(([label, k]) => $('keys').append(h('button', { type: 'button', title: 'Send ' + label + ' to the window', onclick: () => { winKey(k); $('screen').focus(); } }, label)));
   const MO = RELIVE_MODERN; let hits = [];
   function winKey(k) {
@@ -20,8 +20,8 @@
     if (/^(INPUT|SELECT|TEXTAREA)$/.test(e.target.tagName)) return;
     if (e.target.tagName === 'BUTTON' && !/^F\d+$/.test(e.key)) return;
     if (e.target.closest && e.target.closest('dialog')) return;
-    let k = e.key; if (k.length === 1) k = 'ncpx'.includes(k.toLowerCase()) ? k.toUpperCase() : k.toLowerCase();
-    if (!/^(F\d+|Enter|Escape|Delete|Arrow(Up|Down|Left|Right)|[a-zA-Z])$/.test(k)) return;
+    let k = e.key; if (k.length === 1 && /[a-zA-Z]/.test(k)) k = k.toLowerCase();
+    if (!/^(F\d+|Enter|Escape|Delete|Arrow(Up|Down|Left|Right)|[a-zA-Z +-])$/.test(k)) return;
     e.preventDefault(); winKey(k);
   });
   $('screen').addEventListener('click', () => $('screen').focus());

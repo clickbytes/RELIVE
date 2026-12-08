@@ -67,6 +67,6 @@
           h('tbody', {}, rows.map((r) => h('tr', { style: 'border-top:1px solid var(--line)' }, h('td', { style: 'padding:6px' }, r.question), h('td', { style: 'padding:6px' }, r.a), h('td', { style: 'padding:6px' }, r.b))))),
         note('"Unknown" means the part has no RELIVE counters. It is not a zero and not a bad sign by itself: it is a question to ask the seller.')], 'market', 'tag'));
   }
-  V.register('report', 'Report', 'shield', report, 'firmware');
+  V.register('report', 'Report', 'shield', report, 'simulation');
   V.register('market', 'Market', 'store', market, 'report');
 })(window);

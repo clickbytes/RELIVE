@@ -4,7 +4,7 @@
   'use strict';
   const isNode = typeof module !== 'undefined' && module.exports;
   const need = (n, p) => (isNode ? require(p) : root[n]);
-  const V = need('RELIVE_VOCAB', '../sim/vocab.js'), HW = need('RELIVE_HW', '../sim/hardware.js'), SIM = need('RELIVE_SIM', '../sim/engine.js'), P = need('RELIVE_PROBES', '../sim/probes.js'), M = need('RELIVE_MACHINE', './machine.js');
+  const V = need('RELIVE_VOCAB', '../sim/vocab.js'), HW = need('RELIVE_HW', '../sim/hardware.js'), SIM = need('RELIVE_SIM', '../sim/engine.js'), P = need('RELIVE_PROBES', '../sim/probes.js'), M = need('RELIVE_MACHINE', './machine.js'), BIOS = need('RELIVE_BIOS', './bios.js'), F = need('RELIVE_FW', '../sim/firmware.js'), FL = need('RELIVE_FLASH', '../sim/flash.js'), NET = need('RELIVE_NET', '../sim/net.js');
   const { CATALOG, SLOT_NAMES } = HW, { fmt } = V;
   const W = 960, H = 540;
   const ACCENTS = { teal: '#5fe0b0', blue: '#6db4ff', amber: '#f0b865', violet: '#b79bff' };
@@ -20,7 +20,7 @@
   function draw(ctx, m, now) {
     const hits = [], g = mk(ctx, hits, now == null ? 0 : now);
     ctx.save(); ctx.clearRect(0, 0, W, H); ctx.textBaseline = 'alphabetic';
-    ({ off, post, postfail, menu, os, life, setup, maint, service }[m.phase])(g, m);
+    ({ off, post, postfail, menu, os, bios, flash, recovery, service }[m.phase])(g, m);
     ctx.restore();
     return hits;
   }
@@ -50,8 +50,8 @@
   function hints(g, m, y) {
     let x = 24; y = y == null ? H - 40 : y;
     M.hints(m).forEach(([k, label]) => {
-      const t = label ? `${k}  ${label}` : k; g.ctx.font = `600 12px ${SANS}`; const w = g.ctx.measureText(t).width + 20;
-      g.box(x, y, w, 26, { r: 13, fill: C.card2, stroke: C.line }); g.text(t, x + 10, y + 18, { size: 12, weight: 600, color: C.dim }); g.hit(x, y, w, 26, k === 'Esc' ? 'Escape' : k === 'R' ? 'r' : k); x += w + 8;
+      const t = label ? `${k}  ${label}` : k; g.ctx.font = `600 ${sz(12)}px ${SANS}`; const w = g.ctx.measureText(t).width + 20;
+      g.box(x, y, w, 26, { r: 13, fill: C.card2, stroke: C.line }); g.text(t, x + 10, y + 18, { size: 12, weight: 600, color: C.dim }); g.hit(x, y, w, 26, { Esc: 'Escape', R: 'r', Space: ' ', '↑↓': 'ArrowDown', '←→': 'ArrowRight', '+/-': '+' }[k] || k); x += w + 8;
     });
   }
   function topbar(g, m, title, sub) {
@@ -75,6 +75,8 @@
     g.logo(W / 2, 140, 44); g.text('HYPOTHETICA', W / 2, 232, { size: 30, weight: 300, align: 'center', color: C.text }); g.text(`${board.name.replace('Hypothetica ', '')}`, W / 2, 256, { size: 14, color: C.dim, align: 'center' });
     const total = p.ok ? p.memoryMB : b.ram.reduce((a, id) => a + (id ? CATALOG.ram[id].gb * 1024 : 0), 0), mem = Math.floor(total * Math.min(1, f * 1.6));
     const steps = ['Initializing memory', 'Detecting storage', 'Detecting graphics', 'Starting the boot manager'], si = Math.min(3, Math.floor(f * 4));
+    if (m.afterPost === 'flash') g.text(`Starting the new firmware v${m.sim.parts.board.version === (m.job && m.job.items[m.job.i] && m.job.items[m.job.i].from) ? m.job.items[m.job.i].pkg.ver : m.sim.parts.board.version}: self-test follows`, W / 2, 278, { size: 13, color: acc(), align: 'center' });
+    if (m.afterPost === 'result') g.text('Starting after a firmware change: the result follows', W / 2, 278, { size: 13, color: C.warn, align: 'center' });
     g.bar(W / 2 - 170, 290, 340, 5, f); g.text(f >= 1 ? 'Ready' : steps[si] + '…', W / 2, 322, { size: 13, color: C.dim, align: 'center' });
     if (f < 1) for (let i = 0; i < 8; i++) { g.ctx.globalAlpha = 0.25 + 0.75 * (((g.now / 120 | 0) + i) % 8 === 0 ? 1 : 0.2); g.ctx.fillStyle = acc(); g.ctx.beginPath(); g.ctx.arc(W / 2 + Math.cos(i * 0.785) * 10, 354 + Math.sin(i * 0.785) * 10, 2.5, 0, 7); g.ctx.fill(); } g.ctx.globalAlpha = 1;
     const cards = [['Processor', cpu.name.replace('Fictional Core ', ''), `${(s.settings.mult / 10).toFixed(2)} GHz · ${cpu.cores} cores`], ['Memory', total ? `${fmt(mem)} MB${mem >= total && p.ok ? ' OK' : ''}` : 'none detected', p.ok && mem >= total ? `${p.memorySpeed} MT/s` : ''],
@@ -129,15 +131,6 @@
     hints(g, m);
   }
 
-  function life(g, m) {
-    const sm = P.summary(m.sim), s = m.sim, board = CATALOG.board[s.build.board];
-    g.bg(); topbar(g, m, 'RELIVE Life', `${m.name} · ${board.name} · day ${Math.floor(s.t / 24)}`);
-    M.LIFE_TABS.forEach(([k, label, id], i) => { const y = 80 + i * 40, sel = m.tab === id; g.box(18, y, 150, 34, { r: 10, fill: sel ? C.card2 : 'transparent', stroke: sel ? acc() : null }); g.text(label, 34, y + 22, { size: 14.5, weight: sel ? 600 : 400, color: sel ? C.text : C.dim }); g.text(k, 152, y + 22, { size: 11, color: '#58737f', align: 'right' }); g.hit(18, y, 150, 34, k); });
-    g.box(18, 372, 150, 110, { fill: C.card }); g.ring(93, 410, 28, sm.coverage || 0, acc(), sm.coverage == null ? 'n/a' : Math.round(sm.coverage * 100) + '%'); g.text('coverage', 93, 452, { size: 11, color: C.dim, align: 'center' }); g.text(`${sm.flags} worth a look`, 93, 472, { size: 11.5, color: sm.flags ? C.warn : C.ok, align: 'center' });
-    const x0 = 188, w0 = W - x0 - 20; g.ctx.save(); g.ctx.beginPath(); g.ctx.rect(x0, 72, w0, 410); g.ctx.clip();
-    ({ live, probes: tabProbes, ram: tabRam, timeline: tabTimeline, privacy: tabPrivacy, verify: tabVerify, help: tabHelp })[m.tab](g, m, sm, x0, w0); g.ctx.restore();
-    hints(g, m);
-  }
   const title = (g, t, x, y) => g.text(t.toUpperCase(), x, y, { size: 11, weight: 700, color: C.dim });
 
   function live(g, m, sm, x, w) {
@@ -196,42 +189,6 @@
     g.text('The purpose of a workload (mining, AI training, rendering) cannot be measured:', x, 412, { size: 13.5, color: C.warn }); g.text('the report shows the load profile and leaves the judgement to the reader.', x, 434, { size: 13.5, color: C.warn });
   }
 
-  function setup(g, m) {
-    const board = CATALOG.board[m.sim.build.board], items = M.setupItems(m);
-    g.bg('#0d1822', '#070d13'); topbar(g, m, 'Setup', `Hypothetica UEFI 2.7 · ${board.firmware}`);
-    if (!items.length) { g.box(48, 110, W - 96, 150, { fill: C.card }); g.text('Advanced settings are not offered on this board.', 72, 160, { size: 20 }); g.text('It has no RELIVE: changes would not be recorded, so none are allowed here.', 72, 192, { size: 14, color: C.dim }); hints(g, m); return; }
-    g.text('Tweaker', 48, 104, { size: 26, weight: 300 }); g.text('SETTING', 72, 140, { size: 11, weight: 700, color: C.dim }); g.text('VALUE', 420, 140, { size: 11, weight: 700, color: C.dim }); g.text('STOCK', 700, 140, { size: 11, weight: 700, color: C.dim });
-    items.forEach((it, i) => {
-      const y = 152 + i * 44, sel = i === m.setupIdx; g.box(48, y, W - 96, 38, { r: 10, fill: sel ? C.card2 : C.card, stroke: sel ? acc() : null, lw: 2 });
-      if (it.action) { g.text(it.label, 72, y + 25, { size: 14.5, color: sel ? acc() : C.text, weight: 600 }); g.hit(48, y, W - 96, 38, 'setup:' + i); return; }
-      const val = it.options ? it.value : `${it.value.toFixed(it.dec)}${it.unit}`, stock = it.options ? it.stock : `${(+it.stock).toFixed(it.dec)}${it.unit}`, changed = !it.locked && String(it.value) !== String(it.stock);
-      g.text(it.label, 72, y + 25, { size: 14.5 }); if (sel && !it.locked) g.text('◀', 396, y + 25, { size: 13, color: acc() });
-      g.pill(it.locked ? 'locked' : val, 420, y + 7, { size: 13, color: it.locked ? C.dim : changed ? C.warn : C.text, stroke: changed ? C.warn : null }); g.text(stock, 700, y + 25, { size: 13, color: C.dim }); g.hit(48, y, W - 96, 38, 'setup:' + i);
-    });
-    const yy = 152 + items.length * 44 + 14;
-    g.text('Every change is written to the RELIVE log with its date (see Timeline).', 48, yy, { size: 13, color: C.ok });
-    g.text(CATALOG.cpu[m.sim.build.cpu].unlocked ? 'Overclocking is allowed: RELIVE only records it, it never forbids it.' : 'This processor is locked: it cannot be overclocked.', 48, yy + 22, { size: 13, color: C.dim });
-    hints(g, m);
-  }
-
-  function maint(g, m) {
-    const md = m.model, board = CATALOG.board[m.sim.build.board];
-    g.bg(); topbar(g, m, 'RELIVE Maintenance', `BIOS update (simulated) · ${board.name} · v${md.devices.find((d) => d.id === 'board').version} · ${md.phase}`);
-    g.box(24, 78, 330, 400, { fill: C.card });
-    M.STEPS.forEach((st, i) => { const n = i + 1, done = md.step > n || md.phase === 'booted' || (n === 7 && md.pending), cur = md.step === n || (n === 1 && md.mode === 'maintenance' && md.step === 0), y = 112 + i * 48, col = done ? C.ok : cur ? acc() : '#3f5864';
-      if (i < M.STEPS.length - 1) { g.ctx.fillStyle = C.line; g.ctx.fillRect(48, y + 12, 2, 36); } g.ctx.fillStyle = done ? C.ok : cur ? acc() : C.card2; g.ctx.beginPath(); g.ctx.arc(49, y, 11, 0, 7); g.ctx.fill(); g.ctx.strokeStyle = col; g.ctx.lineWidth = 2; g.ctx.stroke();
-      g.text(done ? '✓' : String(n), 49, y + 5, { size: 12, weight: 700, color: done || cur ? '#06281c' : C.dim, align: 'center' }); g.text(g.fit(st, 250, { size: 14 }), 72, y + 5, { size: 14, color: done ? C.ok : cur ? C.text : C.dim, weight: cur ? 600 : 400 }); });
-    g.box(372, 78, W - 396, 250, { fill: C.card }); title(g, 'Log', 390, 102);
-    md.log.slice(-8).forEach((l, i) => g.text(g.fit(l, W - 440, { size: 13, mono: true }), 390, 130 + i * 24, { size: 13, mono: true, color: /REJECT|fail|required/i.test(l) ? C.warn : C.text }));
-    const a = M.nextAction(m), f = M.failures(m);
-    g.box(372, 342, W - 396, 136, { fill: C.card }); let bx = 390;
-    if (a) { const t = a.label; g.ctx.font = `600 15px ${SANS}`; const bw = g.ctx.measureText(t).width + 40; g.box(bx, 366, bw, 40, { r: 20, fill: acc() }); g.text(t, bx + 20, 392, { size: 15, weight: 600, color: '#06281c' }); g.hit(bx, 366, bw, 40, 'Enter'); } else g.text('No further action here.', bx, 392, { size: 14, color: C.dim });
-    let fy = 424; f.forEach(([k, l]) => { const t = `${k}  ${l}`; g.ctx.font = `600 12px ${SANS}`; const bw = g.ctx.measureText(t).width + 20; if (bx + bw > W - 30) { bx = 390; fy += 34; } g.box(bx, fy, bw, 26, { r: 13, fill: 'transparent', stroke: C.warn }); g.text(t, bx + 10, fy + 18, { size: 12, weight: 600, color: C.warn }); g.hit(bx, fy, bw, 26, k); bx += bw + 8; });
-    (m.notes || []).slice(-1).forEach((n) => g.text(g.fit(n, W - 440, { size: 13 }), 390, 462, { size: 13, color: C.ok }));
-    if (md.phase === 'recovery_required') g.text('No POST or failed confirmation: independent recovery is a separate mechanism.', 390, 316, { size: 13, color: C.bad });
-    hints(g, m);
-  }
-
   function service(g, m) {
     g.bg('#2a0f12', '#0a0405'); g.box(W / 2 - 320, 150, 640, 230, { fill: 'rgba(255,123,114,0.07)', stroke: C.bad, r: 18 });
     g.text('Service required', W / 2, 220, { size: 32, weight: 600, color: C.bad, align: 'center' }); g.text('The candidate BIOS failed and independent recovery failed too.', W / 2, 262, { size: 16, align: 'center' });
@@ -239,14 +196,150 @@
     hints(g, m);
   }
 
+  // ---- the BIOS: header, tabs, list with a help column, EZ dashboard, special pages, dialogs
+  const TONE = () => ({ ok: C.ok, warn: C.warn, bad: C.bad, unk: C.dim, acc: acc(), '': C.text });
+  function biosHeader(g, m, v) {
+    const s = m.sim;
+    g.box(0, 0, W, 54, { r: 0, fill: 'rgba(255,255,255,0.035)' }); g.logo(32, 27, 13);
+    g.text('Hypothetica UEFI', 56, 25, { size: 17, weight: 600 }); g.text(v.page === 'life' ? 'RELIVE Life · ' + m.name : v.page === 'update' ? 'RELIVE Firmware Update' : v.mode === 'ez' ? 'EZ Mode' : 'Advanced Mode', 56, 43, { size: 11.5, color: v.page === 'life' || v.page === 'update' ? acc() : C.dim });
+    const T = SIM.temps(s), d = SIM.dateOf(s), hh = String(Math.floor(s.t % 24)).padStart(2, '0'), mm = String(Math.floor((s.t * 60) % 60)).padStart(2, '0');
+    g.text(`${d}  ${hh}:${mm}`, 330, 25, { size: 14, mono: true }); g.text(`CPU ${Math.round(T.cpu)}°C · BIOS v${s.parts.board.version}`, 330, 43, { size: 11.5, color: C.dim });
+    let x = W - 20;
+    const chip = (t, col) => { g.ctx.font = `600 ${sz(11)}px ${SANS}`; const w = g.ctx.measureText(t).width + 20; x -= w; g.box(x, 15, w, 24, { r: 12, fill: 'transparent', stroke: col }); g.text(t, x + 10, 32, { size: 11, weight: 600, color: col }); x -= 8; };
+    chip('DEMO · hypothetical', C.warn);
+    chip(v.net.text, v.net.level === 'ok' ? C.ok : v.net.level === 'bad' ? C.bad : C.dim);
+    if (v.pending) chip(`${v.pending} change(s) · F10`, C.warn);
+  }
+  function biosTabs(g, v) {
+    let x = 20;
+    v.tabs.forEach((t) => { g.ctx.font = `${t.sel ? 600 : 400} ${sz(13.5)}px ${SANS}`; const w = g.ctx.measureText(t.label).width + 28; if (t.sel) g.box(x, 60, w, 30, { r: 15, fill: C.card2, stroke: acc() }); g.text(t.label, x + 14, 81, { size: 13.5, weight: t.sel ? 600 : 400, color: t.sel ? C.text : C.dim }); g.hit(x, 60, w, 30, 'tab:' + t.id); x += w + 6; });
+  }
+  function crumbs(g, v, y) { g.text(v.crumbs.join('  ›  '), 24, y, { size: 12, color: C.dim }); }
+  function rowList(g, m, v, x, y, w, h) {
+    const RH = 28, n = Math.floor(h / RH), rows = v.rows, tone = TONE();
+    const pinned = v.page === 'log' ? Math.min(m.scroll, Math.max(0, rows.length - n)) : Math.max(0, Math.min(v.idx - n + 3, rows.length - n)); // scroll only as far as the selection needs
+    rows.slice(pinned, pinned + n).forEach((r, k) => {
+      const i = pinned + k, yy = y + k * RH, sel = i === v.idx && ['set', 'link', 'act', 'pkg', 'dev'].includes(r.kind);
+      if (r.kind === 'head') { if (r.label) g.text(r.label.toUpperCase(), x + 4, yy + 22, { size: 10.5, weight: 700, color: C.dim }); return; }
+      if (sel) g.box(x, yy + 1, w, RH - 2, { r: 8, fill: C.card2, stroke: acc() });
+      else if (r.kind === 'dev') g.box(x, yy + 2, w, RH - 4, { r: 8, fill: 'rgba(255,255,255,0.03)' });
+      const lw = r.kind === 'info' ? w * 0.42 : w * 0.55, bold = r.kind === 'dev' || r.kind === 'act';
+      g.text(g.fit(r.label, lw - 16, { size: 13, weight: bold ? 600 : 400 }), x + 12, yy + 20, { size: 13, weight: bold ? 600 : 400, color: r.kind === 'act' ? (r.tone === 'unk' ? C.dim : acc()) : r.kind === 'pkg' ? C.dim : C.text });
+      const vx = x + w - 12, col = tone[r.tone || ''] || C.text, val = r.kind === 'link' ? (r.value ? r.value + '  ›' : '›') : r.value || '';
+      if (r.kind === 'set') { g.ctx.font = `600 ${sz(12)}px ${SANS}`; const pw = g.ctx.measureText(val).width + 20; g.box(vx - pw, yy + 6, pw, 20, { r: 10, fill: r.pending ? 'rgba(240,184,101,0.12)' : C.bg0, stroke: r.pending ? C.warn : C.line }); g.text(val, vx - pw + 10, yy + 20, { size: 12, weight: 600, color: r.locked ? C.dim : col }); }
+      else g.text(g.fit(val, w - lw - 24, { size: 12.5 }), vx, yy + 20, { size: 12.5, color: r.kind === 'link' ? C.dim : col, align: 'right' });
+      g.hit(x, yy + 2, w, RH - 4, 'row:' + i);
+    });
+    if (rows.length > n) { const f = pinned / Math.max(1, rows.length - n); g.box(x + w + 6, y, 3, h, { r: 2, fill: C.line }); g.box(x + w + 6, y + f * (h - 40), 3, 40, { r: 2, fill: C.dim }); }
+  }
+  function helpPanel(g, m, v, x, y, w, h) {
+    g.box(x, y, w, h, { fill: C.card });
+    const sel = v.rows[v.idx];
+    g.text('HELP', x + 16, y + 24, { size: 10.5, weight: 700, color: C.dim });
+    if (sel && sel.label) g.wrap(sel.label.trim(), x + 16, y + 48, w - 32, 20, { size: 14, weight: 600 }, 2);
+    g.wrap(v.help || 'Select an item.', x + 16, y + 92, w - 32, 19, { size: 12.5, color: C.dim }, 10);
+    if (v.page === 'update' && v.check) {
+      const p = NET.progress(v.check), cur = v.check.steps[Math.min(v.check.i, v.check.steps.length - 1)];
+      g.text(v.check.done ? 'CHECK FINISHED' : 'CHECKING', x + 16, y + h - 54, { size: 10.5, weight: 700, color: v.check.done ? C.ok : acc() });
+      g.text(g.fit(v.check.done ? (v.check.netFailed ? 'network: ' + v.check.netFailed : 'all sources answered') : cur.label + '…', w - 32, { size: 12 }), x + 16, y + h - 34, { size: 12, color: v.check.netFailed ? C.warn : C.text });
+      g.bar(x + 16, y + h - 22, w - 32, 5, p, v.check.netFailed ? C.warn : acc());
+    } else if (v.page === 'update') g.text(`Plan: ${v.planSize} package(s)`, x + 16, y + h - 20, { size: 12.5, color: v.planSize ? acc() : C.dim });
+  }
+  function dialog(g, v) {
+    const d = v.dialog; if (!d) return;
+    g.ctx.fillStyle = 'rgba(3,7,10,0.62)'; g.ctx.fillRect(0, 0, W, H);
+    const lines = d.lines || [], w = 600, lh = 21, wrapped = [];
+    g.ctx.font = `400 ${sz(13)}px ${SANS}`;
+    lines.forEach((l) => { const words = String(l).split(' '); let cur = ''; words.forEach((t) => { const tt = cur ? cur + ' ' + t : t; if (cur && g.ctx.measureText(tt).width > w - 48) { wrapped.push(cur); cur = t; } else cur = tt; }); wrapped.push(cur); });
+    const show = wrapped.slice(0, 14), h = 112 + show.length * lh + (d.edit ? 50 : 0), x = (W - w) / 2, y = Math.max(40, (H - h) / 2), col = TONE()[d.tone || 'acc'] || acc();
+    g.box(x, y, w, h, { fill: C.card, stroke: col, lw: 2, r: 16 }); g.box(x, y, w, 5, { r: 2, fill: col });
+    g.text(d.title, x + 24, y + 38, { size: 18, weight: 600 });
+    show.forEach((l, i) => g.text(l, x + 24, y + 68 + i * lh, { size: 13, color: /^⚠/.test(l) ? C.warn : C.text }));
+    let by = y + 76 + show.length * lh;
+    if (d.edit) { const st = BIOS.SETTINGS[d.edit.id]; const val = st.type === 'num' ? `${(+d.edit.value).toFixed(st.dec)}${st.unit}` : String(d.edit.value); g.box(x + 24, by - 6, 240, 36, { r: 10, fill: C.bg0, stroke: acc() }); g.text('◀  ' + val + '  ▶', x + 144, by + 17, { size: 16, weight: 600, align: 'center' }); g.hit(x + 24, by - 6, 60, 36, 'ArrowLeft'); g.hit(x + 204, by - 6, 60, 36, 'ArrowRight'); by += 50; }
+    let bx = x + w - 24;
+    d.buttons.slice().reverse().forEach((b, ri) => { const i = d.buttons.length - 1 - ri, sel = d.edit ? i === 0 : i === d.sel; g.ctx.font = `600 ${sz(13)}px ${SANS}`; const bw = g.ctx.measureText(b.label).width + 32; bx -= bw; g.box(bx, by, bw, 34, { r: 17, fill: sel ? (TONE()[b.tone] || acc()) : 'transparent', stroke: sel ? null : C.line }); g.text(b.label, bx + 16, by + 22, { size: 13, weight: 600, color: sel ? '#06281c' : C.text }); g.hit(bx, by, bw, 34, 'btn:' + i); bx -= 10; });
+  }
+
+  function bios(g, m) {
+    const v = BIOS.view(m);
+    g.bg('#0d1822', '#070d13'); biosHeader(g, m, v);
+    if (v.page === 'ez') ezPage(g, m, v);
+    else if (v.page === 'life') lifePage(g, m, v);
+    else {
+      if (v.mode === 'adv') biosTabs(g, v);
+      crumbs(g, v, 112);
+      if (v.page === 'monitor') { rowList(g, m, v, 20, 120, 470, 372); monitorCharts(g, m, 508, 120, 432, 372); }
+      else { rowList(g, m, v, 20, 120, 600, 372); helpPanel(g, m, v, 640, 120, 300, 372); }
+    }
+    hints(g, m, H - 36);
+    dialog(g, v);
+  }
+  function monitorCharts(g, m, x, y, w, h) {
+    const T = SIM.temps(m.sim), hh = m.hist, ch = [['CPU', hh.map((q) => (q.on ? q.cpu : null)), T.cpu], ['GPU memory', hh.map((q) => (q.on ? q.vram : null)), T.vram], ['High load share', hh.map((q) => (q.on ? q.load * 100 : null)), null]];
+    ch.forEach(([k, vals, now], i) => { const cy = y + i * (h / 3); g.box(x, cy, w, h / 3 - 10, { fill: C.card }); g.text(k.toUpperCase(), x + 14, cy + 22, { size: 10.5, weight: 700, color: C.dim }); if (now != null) g.text(Math.round(now) + '°C', x + w - 14, cy + 24, { size: 18, weight: 600, align: 'right', color: now > 95 ? C.warn : C.text }); g.line(vals, x + 12, cy + 32, w - 24, h / 3 - 52, i === 2 ? 0 : 20, i === 2 ? 100 : 110, now > 95 ? C.warn : acc()); });
+  }
+  function ezPage(g, m, v) {
+    const s = m.sim, b = s.build, T = SIM.temps(s), idx = (re) => v.rows.findIndex((r) => re.test(r.label));
+    const card = (x, y, w, h, title, i) => { const sel = i >= 0 && v.idx === i; g.box(x, y, w, h, { fill: sel ? C.card2 : C.card, stroke: sel ? acc() : C.line, lw: sel ? 2 : 1 }); g.text(title.toUpperCase(), x + 16, y + 24, { size: 10.5, weight: 700, color: C.dim }); if (i >= 0) g.hit(x, y, w, h, 'row:' + i); };
+    card(20, 66, 440, 150, 'System', -1);
+    [['BIOS', `v${s.parts.board.version} · ${CATALOG.board[b.board].firmware}`], ['Board', CATALOG.board[b.board].name], ['Processor', CATALOG.cpu[b.cpu].name], ['Memory', `${fmt(m.post.memoryMB || 0)} MB · ${m.post.memorySpeed || '?'} MT/s`]].forEach(([k, val], i) => { g.text(k, 36, 116 + i * 25, { size: 12.5, color: C.dim }); g.text(g.fit(val, 300, { size: 13 }), 140, 116 + i * 25, { size: 13 }); });
+    card(476, 66, 464, 150, 'Temperatures', -1);
+    g.ring(560, 150, 38, Math.min(1, T.cpu / 110), T.cpu > 95 ? C.warn : acc(), Math.round(T.cpu) + '°'); g.text('CPU', 560, 206, { size: 11.5, color: C.dim, align: 'center' });
+    if (b.gpu !== 'none') { g.ring(680, 150, 38, Math.min(1, T.vram / 110), T.vram > 95 ? C.warn : acc(), Math.round(T.vram) + '°'); g.text('GPU memory', 680, 206, { size: 11.5, color: C.dim, align: 'center' }); }
+    g.line(m.hist.map((q) => (q.on ? q.cpu : null)), 750, 96, 174, 100, 20, 110, acc());
+    const bi = idx(/^Boot option/); card(20, 228, 300, 120, 'Boot priority', bi); g.text(B0(v, bi), 36, 290, { size: 17, weight: 600 }); g.text('Enter or +/- to change', 36, 318, { size: 11.5, color: C.dim });
+    const fi = idx(/Firmware Update/); card(336, 228, 300, 120, 'RELIVE Firmware', fi);
+    if (fi >= 0) { g.text(v.rows[fi].value, 352, 290, { size: 17, weight: 600, color: /available/.test(v.rows[fi].value) ? acc() : C.text }); g.text(v.net.text, 352, 318, { size: 11.5, color: v.net.level === 'ok' ? C.ok : C.dim }); } else g.text('not present on this board', 352, 290, { size: 14, color: C.dim });
+    const li = idx(/^RELIVE Life/); card(652, 228, 288, 120, 'RELIVE Life', li);
+    if (li >= 0) { g.text(v.rows[li].value, 668, 290, { size: 17, weight: 600, color: /^0 /.test(v.rows[li].value) ? C.ok : C.warn }); g.text(`${fmt(s.parts.cpu.onH)} h powered · ${s.owners} owner(s)`, 668, 318, { size: 11.5, color: C.dim }); }
+    const ai = idx(/^Advanced Mode/), si = idx(/^Save & Exit/);
+    [[ai, 'Advanced Mode (F7)', 20], [si, 'Save & Exit (F10)', 260]].forEach(([i, t, x]) => { const sel = v.idx === i; g.box(x, 364, 224, 44, { r: 22, fill: sel ? acc() : 'transparent', stroke: sel ? null : C.line }); g.text(t, x + 112, 392, { size: 14, weight: 600, align: 'center', color: sel ? '#06281c' : C.text }); g.hit(x, 364, 224, 44, 'row:' + i); });
+    g.text(v.help || '', 500, 392, { size: 12, color: C.dim });
+    g.text('Normal boot never needs RELIVE or the network.', 20, 440, { size: 12, color: C.dim });
+  }
+  const B0 = (v, i) => (i >= 0 ? v.rows[i].value : '');
+  function lifePage(g, m, v) {
+    const sm = P.summary(m.sim); let x = 20;
+    BIOS.LIFE_TABS.forEach(([k, label, id]) => { const sel = m.tab === id; g.ctx.font = `${sel ? 600 : 400} ${sz(13)}px ${SANS}`; const w = g.ctx.measureText(label).width + 26; if (sel) g.box(x, 60, w, 30, { r: 15, fill: C.card2, stroke: acc() }); g.text(label, x + 13, 81, { size: 13, weight: sel ? 600 : 400, color: sel ? C.text : C.dim }); g.hit(x, 60, w, 30, 'life:' + id); x += w + 6; });
+    g.text(`coverage ${sm.coverage == null ? 'n/a' : Math.round(sm.coverage * 100) + '%'} · ${sm.flags} worth a look`, W - 24, 81, { size: 12.5, color: sm.flags ? C.warn : C.ok, align: 'right' });
+    g.ctx.save(); g.ctx.beginPath(); g.ctx.rect(0, 96, W, 400); g.ctx.clip(); g.ctx.translate(0, 18);
+    ({ live, probes: tabProbes, ram: tabRam, timeline: tabTimeline, privacy: tabPrivacy, verify: tabVerify, help: tabHelp })[m.tab](g, m, sm, 24, W - 48);
+    g.ctx.restore();
+  }
+
+  function flash(g, m) {
+    const job = m.job; g.bg('#0d1822', '#070d13');
+    g.box(0, 0, W, 6, { r: 0, fill: C.warn });
+    g.logo(40, 46, 14); g.text('Updating firmware', 66, 44, { size: 22, weight: 600 }); g.text('Do not switch the computer off. RELIVE writes nothing until you approved it; the platform engine does the writing.', 66, 66, { size: 12, color: C.dim });
+    if (!job) return;
+    const n = job.items.length, cur = FL.current(job), stage = FL.stageOf(job), p = FL.progress(job, m.sim);
+    job.items.forEach((it, i) => {
+      const y = 100 + i * 96, active = it === cur && !job.done, col = it.outcome === 'applied' ? C.ok : it.outcome ? C.warn : active ? acc() : C.dim;
+      g.box(24, y, W - 48, 84, { fill: active ? C.card2 : C.card, stroke: active ? acc() : C.line });
+      g.text(it.outcome === 'applied' ? '✓' : it.outcome ? '!' : active ? '●' : String(i + 1), 52, y + 34, { size: 18, weight: 700, color: col, align: 'center' });
+      g.text(it.pkg.name, 80, y + 30, { size: 15, weight: 600 }); g.text(`${it.target} · v${it.from == null ? '?' : it.from} → v${it.pkg.ver} · ${F.SOURCES[it.source].label}`, 80, y + 50, { size: 12, color: C.dim });
+      if (active) {
+        const ss = it.stages, si = ss.indexOf(stage); let sx = 80;
+        ss.forEach((st, k) => { const t = st[0].toUpperCase() + st.slice(1); g.ctx.font = `600 ${sz(10.5)}px ${SANS}`; const w = g.ctx.measureText(t).width + 16; g.box(sx, y + 58, w, 18, { r: 9, fill: k < si ? 'rgba(95,224,176,0.15)' : k === si ? acc() : 'transparent', stroke: k > si ? C.line : null }); g.text(t, sx + 8, y + 71, { size: 10.5, weight: 600, color: k === si ? '#06281c' : k < si ? C.ok : C.dim }); sx += w + 6; });
+        g.text(FL.LABEL[stage] + '…', W - 48, y + 30, { size: 12.5, color: acc(), align: 'right' }); g.bar(W - 288, y + 42, 240, 6, p);
+      } else if (it.outcome) g.text(g.fit(it.why, W - 360, { size: 12 }), W - 48, y + 30, { size: 12, color: col, align: 'right' });
+    });
+    const done = job.items.filter((i) => i.outcome).length + (job.done ? 0 : p);
+    g.text('Overall', 24, H - 52, { size: 12, color: C.dim }); g.bar(90, H - 58, W - 114, 8, done / n);
+  }
+  function recovery(g, m) {
+    const f = Math.min(1, m.ms / M.RECOVERY_MS); g.bg('#2a1d0a', '#0a0705');
+    g.box(W / 2 - 300, 140, 600, 250, { fill: 'rgba(240,184,101,0.07)', stroke: C.warn, r: 18 });
+    g.logo(W / 2, 196, 26, C.warn); g.text('Independent recovery', W / 2, 262, { size: 24, weight: 600, color: C.warn, align: 'center' });
+    g.text('The power failed while the new firmware was not confirmed.', W / 2, 292, { size: 14, align: 'center' });
+    g.text(F.ensure(m.sim).noRecovery ? 'Looking for a working recovery image…' : 'Restoring the previous image from the recovery copy…', W / 2, 316, { size: 13, color: C.dim, align: 'center' });
+    g.bar(W / 2 - 200, 344, 400, 6, f, C.warn); g.text('A separate mechanism: it does not depend on RELIVE or on the failed image.', W / 2, 376, { size: 11.5, color: C.dim, align: 'center' });
+  }
+
   // A click on the canvas: which key does it mean? ("menu:i" and "setup:i" select an entry first.)
   function keyAt(hits, x, y) { for (let i = hits.length - 1; i >= 0; i--) { const q = hits[i]; if (x >= q.x && x <= q.x + q.w && y >= q.y && y <= q.y + q.h) return q.key; } return null; }
-  function click(m, key) {
-    if (!key) return m;
-    if (key.startsWith('menu:')) { const i = +key.slice(5); m.menuIdx = i; m.countdown = -1; return M.key(m, 'Enter'); }
-    if (key.startsWith('setup:')) { const i = +key.slice(6); if (m.setupIdx === i) return M.key(m, 'Enter'); m.setupIdx = i; return m; }
-    return M.key(m, key);
-  }
+  const click = (m, key) => M.click(m, key);
   const cycleAccent = () => { state.accent = ORDER[(ORDER.indexOf(state.accent) + 1) % ORDER.length]; return state.accent; };
 
   const api = { draw, keyAt, click, cycleAccent, state, W, H, ACCENTS };

@@ -1,52 +1,55 @@
 // RELIVE prototype: the machine shown in the window (pure, no DOM).
-// Phases: off, post, postfail, menu, os, life, setup, maint, service.
-// The engine (sim/) holds the hardware's life; the model (model.js) holds the BIOS update workflow.
+// Phases: off, post, postfail, menu, os, bios, flash, recovery, service.
+// The engine (sim/) holds the hardware's life; the BIOS shell (bios.js) holds Setup, the lifetime
+// report and RELIVE Firmware Update; an update runs as a job in time (sim/flash.js) and restarts
+// the machine like a real one: POST into the new firmware, self-test, or independent recovery.
 (function (root) {
   'use strict';
   const isNode = typeof module !== 'undefined' && module.exports;
-  const HW = isNode ? require('../sim/hardware.js') : root.RELIVE_HW;
-  const SIM = isNode ? require('../sim/engine.js') : root.RELIVE_SIM;
-  const MODEL = isNode ? require('../model.js') : RELIVE; // model.js declares a global const RELIVE
+  const need = (n, p) => (isNode ? require(p) : root[n]);
+  const HW = need('RELIVE_HW', '../sim/hardware.js'), SIM = need('RELIVE_SIM', '../sim/engine.js'), FL = need('RELIVE_FLASH', '../sim/flash.js'), F = need('RELIVE_FW', '../sim/firmware.js'), NET = need('RELIVE_NET', '../sim/net.js'), SH = need('RELIVE_SHELF', '../sim/shelf.js'), BIOS = need('RELIVE_BIOS', './bios.js');
   const { CATALOG } = HW;
 
-  const POST_MS = 3200, MENU_COUNTDOWN_MS = 6000, HIST_MAX = 64;
-  const LIFE_TABS = [['F1', 'Help', 'help'], ['F2', 'Live', 'live'], ['F3', 'Probes', 'probes'], ['F4', 'RAM', 'ram'],
-    ['F5', 'History', 'timeline'], ['F6', 'Privacy', 'privacy'], ['F9', 'Verify', 'verify']];
+  const POST_MS = 3200, MENU_COUNTDOWN_MS = 6000, RECOVERY_MS = 4000, HIST_MAX = 64;
 
   function create(opts) {
     const sim = SIM.init(opts.build, opts);
     sim.schedule = (opts.schedule || []).slice();
-    const m = { sim, phase: 'off', ms: 0, tab: 'live', scroll: 0, setupIdx: 0, menuIdx: 0, countdown: MENU_COUNTDOWN_MS,
-      hist: [], notes: [], queued: [], model: null, post: null, lastKey: '', name: opts.name || 'custom build', noAuto: !!opts.noAuto };
+    // The world of a scenario: firmware facts, the network outside, boot settings, keys pressed during POST.
+    SH.configure(F.ensure(sim), opts.fw || {}); Object.assign(NET.ensure(sim), opts.net || {}); Object.assign(BIOS.bootOf(sim), opts.boot || {});
+    const m = { sim, phase: 'off', ms: 0, tab: 'live', scroll: 0, menuIdx: 0, countdown: MENU_COUNTDOWN_MS, hist: [], notes: [], queued: (opts.keys || []).slice(), post: null, lastKey: '',
+      name: opts.name || 'custom build', noAuto: !!opts.noAuto, bios: null, job: null, lastJob: null, afterPost: null, restart: false, exit: null };
     powerCycle(m);
     return m;
   }
 
-  function newModel(m) {
-    const md = MODEL.initial(false);
-    md.devices.find((d) => d.id === 'board').version = m.sim.parts.board.version;
-    return md;
-  }
+  const countdownMs = (m) => BIOS.bootOf(m.sim).countdown * 1000;
 
-  // Power on or restart: POST runs again, and the update model starts from its post phase.
+  // Power on or restart. An interrupted board switch is recovered before anything else runs.
   function powerCycle(m) {
     m.sim.powered = true;
     m.post = HW.post(m.sim.build);
-    m.model = newModel(m);
-    m.phase = 'post'; m.ms = 0; m.countdown = MENU_COUNTDOWN_MS; m.menuIdx = 0; m.scroll = 0;
+    m.ms = 0; m.menuIdx = 0; m.scroll = 0; m.restart = false; m.exit = null;
+    if (m.job && m.job.needsRecovery) { m.phase = 'recovery'; return m; }
+    if (m.afterPost !== 'flash' && m.afterPost !== 'result') m.bios = null; // unsaved changes are lost at a restart
+    m.phase = 'post'; m.countdown = countdownMs(m);
     return m;
   }
-
-  function powerOff(m) { m.sim.powered = false; m.phase = 'off'; return m; }
+  function powerOff(m) { interrupt(m); m.sim.powered = false; m.phase = 'off'; return m; }
+  function interrupt(m) {
+    if (m.job && !m.job.done && !m.job.needsRecovery) FL.interrupt(m.job, m.sim);
+    if (m.job && m.job.done) { finishJob(m); m.afterPost = 'result'; } // the next start shows what happened
+    if (m.bios) m.bios.check = null;
+  }
   const relive = (m) => CATALOG.board[m.sim.build.board].relive;
 
   function menuItems(m) {
-    const items = [{ key: 'Enter', label: 'Boot the operating system', go: 'os' }];
+    const items = [{ key: 'Enter', label: 'Boot the operating system: ' + BIOS.bootOf(m.sim).first, go: 'os' }];
     if (relive(m)) {
       items.push({ key: 'F11', label: 'RELIVE Life: the lifetime report', go: 'life' });
-      items.push({ key: 'F12', label: 'RELIVE Maintenance: BIOS update', go: 'maint' });
+      items.push({ key: 'F12', label: 'RELIVE Firmware Update: devices and updates', go: 'update' });
     }
-    items.push({ key: 'DEL', label: 'Setup', go: 'setup' });
+    items.push({ key: 'DEL', label: 'BIOS Setup: EZ and Advanced mode', go: 'setup' });
     return items;
   }
 
@@ -56,167 +59,97 @@
     if (m.hist.length > HIST_MAX) m.hist.shift();
   }
 
-  // Real time passing: POST animation and the boot countdown. Simulation time is advanced by the page.
+  function enter(m, go) {
+    m.countdown = -1;
+    if (go === 'os') { m.phase = 'os'; return; }
+    m.phase = 'bios'; BIOS.init(m, go === 'setup' ? null : go); m.bios.entry = go === 'setup' ? 'ez' : go;
+  }
+
+  // The job is over: show its result in Firmware Update.
+  function finishJob(m) {
+    const job = m.job; if (!job) return;
+    m.lastJob = job; m.job = null;
+    m.resultLines = job.items.map((i) => `${i.pkg.name}: ${i.outcome}. ${i.why}`);
+  }
+  function showResult(m) {
+    m.phase = 'bios'; BIOS.init(m, 'update'); m.bios.entry = 'update';
+    const ok = m.lastJob && m.lastJob.items.every((i) => i.outcome === 'applied');
+    m.bios.dialog = { title: ok ? 'Firmware update finished' : 'Firmware update did not finish', tone: ok ? 'ok' : 'warn', lines: m.resultLines || [], buttons: [{ label: 'OK', run: () => {} }], sel: 0 };
+  }
+
+  // Things the BIOS asked for (save and restart, exit) take effect here.
+  function settle(m) {
+    if (m.restart) { powerCycle(m); return; }
+    if (m.exit) { const w = m.exit; m.exit = null; m.bios = null; if (w === 'os') m.phase = 'os'; else { m.phase = 'menu'; m.countdown = -1; } }
+  }
+
+  // Real time passing: POST, countdown, update checks, update jobs, recovery. Simulation time is advanced by the page.
   function tick(m, dtMs) {
-    if (!m.sim.powered && m.phase !== 'off') { m.phase = 'off'; return m; }
-    if (m.sim.powered && m.phase === 'off') { powerCycle(m); return m; } // power came back: POST again
+    if (!m.sim.powered && m.phase !== 'off') { interrupt(m); m.phase = 'off'; return m; }
+    if (m.sim.powered && m.phase === 'off') { powerCycle(m); return m; } // power came back
     if (m.phase === 'post') {
       m.ms += dtMs;
       if (m.ms >= POST_MS) {
-        if (m.post.ok) { m.phase = 'menu'; m.countdown = m.noAuto ? -1 : MENU_COUNTDOWN_MS; flush(m); } else m.phase = 'postfail';
+        if (!m.post.ok) { m.phase = 'postfail'; return m; }
+        if (m.afterPost === 'flash') { m.afterPost = null; FL.resume(m.job); m.phase = 'flash'; return m; }
+        if (m.afterPost === 'result') { m.afterPost = null; showResult(m); return m; }
+        if (BIOS.bootOf(m.sim).fast && !m.queued.length && !m.noAuto) { m.phase = 'os'; return m; }
+        m.phase = 'menu'; m.countdown = m.noAuto ? -1 : countdownMs(m); flush(m);
       }
     } else if (m.phase === 'menu' && m.countdown > 0) {
       m.countdown -= dtMs;
       if (m.countdown <= 0) m.phase = 'os';
+    } else if (m.phase === 'bios') {
+      BIOS.tick(m, dtMs); settle(m);
+    } else if (m.phase === 'flash') {
+      const e = FL.advance(m.job, m.sim, dtMs);
+      if (e === 'powerLoss') { SIM.apply(m.sim, { type: 'powerLoss' }); interrupt(m); m.phase = 'off'; }
+      else if (e === 'restart') { m.afterPost = 'flash'; powerCycle(m); }
+      else if (e === 'done') { const rolled = m.job.items.some((i) => i.target === 'board' && i.outcome === 'rolled back'); finishJob(m); if (rolled) { m.afterPost = 'result'; powerCycle(m); } else showResult(m); }
+    } else if (m.phase === 'recovery') {
+      m.ms += dtMs;
+      if (m.ms >= RECOVERY_MS) {
+        const r = FL.recover(m.job, m.sim); finishJob(m);
+        if (r === 'service') { m.phase = 'service'; SIM.log(m.sim, 'independent recovery failed: service required'); }
+        else { m.afterPost = 'result'; powerCycle(m); }
+      }
     }
     return m;
   }
-  // Keys queued while POST runs are applied when the menu appears.
+  // Keys pressed during POST are applied when the menu appears.
   function flush(m) { const q = m.queued.splice(0); q.forEach((k) => key(m, k)); }
 
-  // ---- Setup
-  function setupItems(m) {
-    const o = HW.setupOptions(m.sim.build), cpu = CATALOG.cpu[m.sim.build.cpu], k = m.sim.stock, s = m.sim.settings;
-    if (!o.relive) return [];
-    const items = [];
-    const num = (key, label, step, min, max, unit, dec, locked) => ({ key, label, step, min, max, unit, dec, locked, value: s[key], stock: k[key] });
-    items.push(num('mult', 'CPU multiplier', 1, cpu.mult - 12, cpu.mult + 10, '×', 0, !cpu.unlocked));
-    items.push(num('vcore', 'CPU core voltage', 0.01, +(k.vcore - 0.15).toFixed(2), +(k.vcore + 0.15).toFixed(2), ' V', 2, !cpu.unlocked));
-    items.push(num('power', 'CPU power limit', 5, 35, 300, ' W', 0, !cpu.unlocked));
-    items.push({ key: 'dramProfile', label: 'Memory profile', options: ['vendor', 'jedec', 'manual'], value: s.dramProfile, stock: 'vendor' });
-    items.push(num('dramV', 'Memory voltage', 0.01, 1.1, 1.6, ' V', 2, false));
-    if (m.sim.build.gpu !== 'none') items.push(num('gpuPower', 'Graphics power limit', 5, 100, 320, ' W', 0, !CATALOG.gpu[m.sim.build.gpu].relive));
-    items.push({ key: 'defaults', label: 'Load defaults (clears CMOS)', action: true });
-    return items;
-  }
-  function setupChange(m, dir) {
-    const it = setupItems(m)[m.setupIdx];
-    if (!it || it.locked) return;
-    if (it.action) { if (dir === 0) SIM.apply(m.sim, { type: 'cmosReset' }); return; }
-    if (it.options) {
-      const i = (it.options.indexOf(it.value) + (dir || 1) + it.options.length) % it.options.length;
-      SIM.apply(m.sim, { type: 'set', key: it.key, value: it.options[i] });
-    } else if (dir) {
-      const v = Math.min(it.max, Math.max(it.min, +(it.value + dir * it.step).toFixed(2)));
-      if (v !== it.value) SIM.apply(m.sim, { type: 'set', key: it.key, value: v });
-    }
-  }
-
-  // ---- Maintenance (the update workflow of model.js, shown in the window)
-  const STEPS = ['Enter Maintenance', 'Discover devices', 'Report identity and capabilities', 'Find or import packages',
-    'Verify compatibility and dependencies', 'Present plan and owner approval', 'Stage the update', 'Hand off to the OS'];
-  function boardPackage(m) { return { id: 'board', revision: '2.0', version: m.model.devices.find((d) => d.id === 'board').version + 1, trusted: true }; }
-  function send(m, ev) { m.model = MODEL.transition(m.model, ev); return m.model; }
-
-  // The next action of the happy path, as { label, ev }, or null.
-  function nextAction(m) {
-    const md = m.model;
-    if (md.phase === 'post' && md.mode === 'normal') return { label: 'Enter Maintenance', ev: { type: 'enter', mode: 'maintenance' } };
-    if (md.phase === 'post' && md.mode === 'maintenance') return { label: 'Discover devices', ev: { type: 'discover' } };
-    if (md.phase === 'ready' && md.mode === 'maintenance') {
-      return ({
-        2: { label: 'Report identity and capabilities', ev: { type: 'report' } },
-        3: { label: 'Find packages (local)', ev: { type: 'scan', source: 'local' } },
-        4: { label: 'Check compatibility', ev: { type: 'check' } },
-        5: { label: 'Present the plan for the BIOS', ev: { type: 'plan', target: 'board' } },
-        6: { label: 'Approve and stage (local package)', ev: { type: 'stage', source: 'local', approved: true, package: boardPackage(m) } },
-      })[md.step] || null;
-    }
-    if (md.phase === 'recovery') return { label: 'Run local recovery (the active BIOS was kept)', ev: { type: 'recover' } };
-    if (md.phase === 'ready' && md.mode === 'normal') return { label: 'Continue to the operating system', ev: { type: 'boot' } };
-    if (md.phase === 'staged') return { label: 'Restart into the candidate BIOS', ev: { type: 'platform_restart', postOk: true } };
-    if (md.phase === 'platform_confirm') return { label: 'Confirm the new BIOS', ev: { type: 'platform_confirm', selfTest: true } };
-    if (md.phase === 'recovery_required') return { label: 'Run independent recovery', ev: { type: 'platform_recover', recoveryOk: true } };
-    return null;
-  }
-  // Failures offered at each point, keyed by a letter.
-  function failures(m) {
-    const md = m.model;
-    if (md.phase === 'staged') return [['N', 'restart: no POST', { type: 'platform_restart', postOk: false }], ['P', 'power loss', { type: 'power_loss' }]];
-    if (md.phase === 'platform_confirm') return [['C', 'confirmation fails', { type: 'platform_confirm', selfTest: false }], ['P', 'power loss', { type: 'power_loss' }]];
-    if (md.phase === 'recovery_required') return [['X', 'recovery fails', { type: 'platform_recover', recoveryOk: false }]];
-    return [];
-  }
-  // After each model step: did the BIOS version change, was it recovered, is service needed?
-  function afterModel(m, before) {
-    const md = m.model, was = before.phase;
-    if (md.phase === 'post' && was === 'platform_confirm') {
-      SIM.apply(m.sim, { type: 'biosUpdate' }); powerCycle(m); m.notes.push('BIOS updated and confirmed; the machine restarted');
-    } else if (md.phase === 'post' && was === 'recovery_required') {
-      SIM.apply(m.sim, { type: 'biosRecovery' }); powerCycle(m); m.notes.push('Independent recovery restored the previous BIOS; the machine restarted');
-    } else if (md.phase === 'recovery' && was === 'staged') {
-      SIM.log(m.sim, 'power interrupted while an update was staged: the active BIOS was kept');
-    } else if (md.phase === 'booted') {
-      m.phase = 'os';
-    } else if (md.phase === 'service_required') {
-      SIM.log(m.sim, 'independent recovery failed: service required'); m.phase = 'service';
-    }
-  }
-  function maintStep(m, ev) {
-    const before = { phase: m.model.phase };
-    send(m, ev); afterModel(m, before);
-  }
-
-  // ---- keys
   function key(m, k) {
     m.lastKey = k;
-    if (m.phase === 'off') return m;
+    if (m.phase === 'off' || m.phase === 'flash' || m.phase === 'recovery') return m; // do not switch off: nothing to press
     if (m.phase === 'post') { if (['F11', 'F12', 'Delete', 'Enter'].includes(k)) m.queued.push(k); return m; }
-    if (['postfail', 'service'].includes(m.phase)) { if (k === 'r' || k === 'Enter') powerCycle(m); return m; }
+    if (m.phase === 'postfail' || m.phase === 'service') { if (k === 'r' || k === 'Enter') { m.job = null; powerCycle(m); } return m; }
     if (m.phase === 'menu') {
-      const go = { Enter: 'os', F11: 'life', F12: 'maint', Delete: 'setup' }[k];
+      const go = { F11: 'life', F12: 'update', Delete: 'setup' }[k];
       if (k === 'ArrowDown' || k === 'ArrowUp') { m.countdown = -1; const n = menuItems(m).length; m.menuIdx = (m.menuIdx + (k === 'ArrowDown' ? 1 : n - 1)) % n; return m; }
-      if (k === 'Enter') { m.countdown = -1; enter(m, menuItems(m)[m.menuIdx].go); return m; }
-      if (go && menuItems(m).some((i) => i.go === go)) { m.countdown = -1; enter(m, go); }
+      if (k === 'Enter') { enter(m, menuItems(m)[m.menuIdx].go); return m; }
+      if (go && menuItems(m).some((i) => i.go === go)) enter(m, go);
       else if (k === 'r') powerCycle(m);
       return m;
     }
     if (m.phase === 'os') { if (k === 'r') powerCycle(m); return m; }
-    if (m.phase === 'life') {
-      const tab = LIFE_TABS.find((t) => t[0] === k);
-      if (tab) { m.tab = tab[2]; m.scroll = 0; }
-      else if (k === 'Escape') { m.phase = 'menu'; m.countdown = -1; }
-      else if (k === 'ArrowDown') m.scroll++;
-      else if (k === 'ArrowUp') m.scroll = Math.max(0, m.scroll - 1);
-      else if (k === 'r') powerCycle(m);
-      return m;
-    }
-    if (m.phase === 'setup') {
-      const n = setupItems(m).length;
-      if (k === 'Escape') { m.phase = 'menu'; m.countdown = -1; }
-      else if (n && k === 'ArrowDown') m.setupIdx = (m.setupIdx + 1) % n;
-      else if (n && k === 'ArrowUp') m.setupIdx = (m.setupIdx + n - 1) % n;
-      else if (n && k === 'ArrowRight') setupChange(m, 1);
-      else if (n && k === 'ArrowLeft') setupChange(m, -1);
-      else if (n && k === 'Enter') setupChange(m, 0);
-      return m;
-    }
-    if (m.phase === 'maint') {
-      const md = m.model;
-      if (k === 'Escape') { if (['post', 'ready', 'recovery'].includes(md.phase)) { m.model = newModel(m); m.phase = 'menu'; m.countdown = -1; } return m; }
-      if (k === 'Enter') { const a = nextAction(m); if (a) maintStep(m, a.ev); return m; }
-      const f = failures(m).find((x) => x[0].toLowerCase() === String(k).toLowerCase());
-      if (f) maintStep(m, f[2]);
-      return m;
-    }
+    if (m.phase === 'bios') { BIOS.key(m, k); settle(m); }
     return m;
   }
-  function enter(m, where) {
-    m.phase = where; m.scroll = 0; m.setupIdx = 0;
-    if (where === 'maint') { m.model = newModel(m); maintStep(m, { type: 'enter', mode: 'maintenance' }); }
-    if (where === 'life') m.tab = 'live';
+  // A click in the window, from the renderer's regions.
+  function click(m, target) {
+    if (!target) return m;
+    if (target.startsWith('menu:')) { if (m.phase !== 'menu') return m; m.menuIdx = +target.slice(5); return key(m, 'Enter'); }
+    if (m.phase === 'bios') { BIOS.click(m, target); settle(m); return m; }
+    return key(m, target);
   }
 
   function hints(m) {
-    const h = { off: [], post: [['F11', 'Life'], ['F12', 'Maint'], ['DEL', 'Setup']], postfail: [['R', 'Restart']], service: [['R', 'Restart']],
-      menu: [['↑↓', 'Select'], ['Enter', 'Go'], ['R', 'Restart']], os: [['R', 'Restart']],
-      life: [...LIFE_TABS.map((t) => [t[0], t[1]]), ['Esc', '']],
-      setup: [['↑↓', 'Item'], ['←→', 'Change'], ['Enter', 'Apply'], ['Esc', 'Exit']],
-      maint: [['Enter', 'Next'], ['Esc', 'Menu']] };
-    return h[m.phase] || [];
+    if (m.phase === 'bios') return BIOS.hints(m);
+    return ({ off: [], post: [['F11', 'Life'], ['F12', 'Update'], ['DEL', 'Setup']], postfail: [['R', 'Restart']], service: [['R', 'Restart']],
+      menu: [['↑↓', 'Select'], ['Enter', 'Go'], ['R', 'Restart']], os: [['R', 'Restart']], flash: [], recovery: [] })[m.phase] || [];
   }
 
-  const api = { create, tick, key, powerCycle, powerOff, sample, menuItems, setupItems, nextAction, failures, hints, relive,
-    STEPS, LIFE_TABS, POST_MS, MENU_COUNTDOWN_MS };
+  const api = { create, tick, key, click, powerCycle, powerOff, sample, menuItems, hints, relive, LIFE_TABS: BIOS.LIFE_TABS, POST_MS, MENU_COUNTDOWN_MS, RECOVERY_MS };
   if (isNode) module.exports = api; else root.RELIVE_MACHINE = api;
 })(typeof window !== 'undefined' ? window : globalThis);
