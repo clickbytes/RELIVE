@@ -7,7 +7,7 @@ Open [index.html](index.html) locally; no server or network is required. It is a
 One page: a 640×480 window, an 80×30 text mode with an 8×16 cell drawn pixel by pixel, and a panel under it.
 
 - **Hardware tab:** build a computer: board, processor, four memory slots, graphics card, drive, power supply. Each part is marked with or without RELIVE counters. The builder refuses parts that do not fit (a processor on the wrong socket, DDR4 in a DDR5 board) and says why. A build can be shared as a link; the link holds the parts only, never any history.
-- **Scenarios tab:** ready-made computers with a past and events that happen while they run, and a note on what to watch.
+- **Scenarios tab:** eleven ready-made computers with a past and events that happen while they run, and a note on what to watch: S1 mixed memory, S2 a card under 24/7 load, S3 overclocking in Setup, S4 a heat wave, S5 power loss, S6 the seller resets the counters, S7 a fan is replaced, S8 a sensor fails, S9 the card moves to a PC without RELIVE, S10 an ordinary home computer, S11 a BIOS update and a power failure.
 - **Simulation tab:** real time drives the clock (pause, 1 hour per second, 1 day per second, 1 week per second). Change the workload and the room temperature, switch the power, or inject events: power loss, a failing sensor, a fan replacement, a sale, a counter reset by the seller, a graphics card moved to a computer without RELIVE.
 - **BIOS update tab:** the update workflow of the first prototype, inside the window.
 
