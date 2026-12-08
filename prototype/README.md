@@ -26,7 +26,8 @@ In the window the machine has a simulated POST and a boot menu. Without RAM it s
 
 | Path | Contents |
 |---|---|
-| `index.html`, `ui.js` | The page and its panel |
+| `index.html`, `ui/` | The page: board view (SVG), firmware window, owner app, time bar; `ui/app.css` is the design system |
+| `sim/timeline.js`, `sim/evidence.js` | Time travel (snapshots, rewind, fork) and the evidence labels |
 | `sim/` | `hardware.js` (parts, builder rules, POST), `engine.js` (clock, events, journal), `probes.js` (probes over the live state), `scenarios.js`, `vocab.js` (shared sources, states, seeded randomness) |
 | `screen/` | `term.js` (the 640×480 text screen), `machine.js` (phases, keys, Setup, Maintenance), `screens.js` (what each phase draws) |
 | `model.js` | The abstract BIOS update state machine of [I-0001](../iterations/I-0001.md) |
