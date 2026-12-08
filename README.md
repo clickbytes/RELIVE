@@ -97,9 +97,9 @@ Build on UEFI/FMP/ESRT and compare with fwupd/LVFS; reuse standards before inven
 
 ## Try it
 
-Clone the repository and open [prototype/index.html](prototype/index.html) locally: a simulated computer in a 640×480 text-mode window, with a panel under it. Build the hardware yourself (a board, a processor, four memory slots, a graphics card), load a scenario, and watch its lifetime report change in real time as the simulation runs. Remove a memory module, overclock in Setup, lose power, sell the computer; press F11 at the boot menu for the RELIVE Life report and F12 for the BIOS update workflow, including its failures. Eleven scenarios are ready, from mixed memory and a card under 24/7 load to a power loss during a BIOS update. Everything is hypothetical.
+Clone the repository and open [prototype/index.html](prototype/index.html) locally: a simulated computer with three zones (a board view, a 640×480 text-mode firmware window, and an owner app) and a time bar that lets you move through the life of the computer. Build the hardware from a parts shelf, load one of twenty-two scenarios, and watch its lifetime report change in real time. Remove a memory module, overclock in Setup, lose power, sell the computer. Press F11 at the boot menu for the RELIVE Life report and F12 for maintenance. A Firmware Center shows the firmware of four devices, packages from a local file or a mirror, verification, a plan across devices and the failure cases B-02 to B-07 (rehearsed in a model, not run as experiments); a Report and a Market tab show what a buyer could ask. Everything is hypothetical and labelled `model`, `spec` or `vm`; nothing is physical evidence.
 
-![The RELIVE Life report of a hypothetical graphics card after years of continuous load, in the simulated 640x480 window](assets/prototype-relive-life.png)
+![The simulated computer: board view, firmware window and owner app](assets/prototype-v2.png)
 
 The [classic page](prototype/classic/index.html) keeps the original, plain BIOS-update simulation. No hardware, firmware, network or cryptography is accessed.
 

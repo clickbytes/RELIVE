@@ -64,6 +64,14 @@
     const p = PROFILES[id]; if (!p) throw new Error('unknown profile'); fw.profile = id; fw.rev = p.rev; return fw;
   }
 
-  const api = { CATS, choose, options, ordinaryTwin, PROFILES, applyProfile };
+  // Set the situation of a scenario on the firmware state (network, trust, revision, profile, pending capsule).
+  function configure(fw, cfg) {
+    const c = Object.assign({}, cfg);
+    if (c.profile) { applyProfile(fw, c.profile); delete c.profile; }
+    if (c.trust) { fw.trust = c.trust.slice(); delete c.trust; }
+    if (c.settings) { Object.assign(fw.settings, c.settings); delete c.settings; }
+    Object.assign(fw, c); return fw;
+  }
+  const api = { CATS, choose, options, ordinaryTwin, PROFILES, applyProfile, configure };
   if (isNode) module.exports = api; else root.RELIVE_SHELF = api;
 })(typeof window !== 'undefined' ? window : globalThis);

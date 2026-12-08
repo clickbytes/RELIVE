@@ -76,7 +76,7 @@
     if (ran > 24) return { level: 'warn', text: `The snapshot may be out of date: the device has run about ${Math.round(ran)} h since it was exported.` };
     return { level: 'ok', text: 'The report is signed, matches this hardware and is current. It is still only as good as the counters it was read from.' };
   }
-  function tamper(r) { const c = JSON.parse(JSON.stringify(r)); const row = c.rows.find((x) => x.state === '!!') || c.rows[0]; row.state = 'OK'; return c; }
+  function tamper(r) { const c = JSON.parse(JSON.stringify(r)); const row = c.rows.find((x) => x.state === '!!') || c.rows[0]; row.state = 'OK'; row.result = row.result + ' (edited)'; return c; }
 
   const api = { examplePrice, distribution, timeline, listing, compare, exportReport, verifySnapshot, tamper, fnv };
   if (isNode) module.exports = api; else root.RELIVE_REPORT = api;

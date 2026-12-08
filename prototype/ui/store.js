@@ -3,7 +3,7 @@
   'use strict';
   const isNode = typeof module !== 'undefined' && module.exports;
   const need = (n, p) => (isNode ? require(p) : root[n]);
-  const HW = need('RELIVE_HW', '../sim/hardware.js'), SIM = need('RELIVE_SIM', '../sim/engine.js'), M = need('RELIVE_MACHINE', '../screen/machine.js'), TL = need('RELIVE_TIMELINE', '../sim/timeline.js');
+  const HW = need('RELIVE_HW', '../sim/hardware.js'), SIM = need('RELIVE_SIM', '../sim/engine.js'), M = need('RELIVE_MACHINE', '../screen/machine.js'), TL = need('RELIVE_TIMELINE', '../sim/timeline.js'), SC = need('RELIVE_SCENARIOS', '../sim/scenarios.js'), F = need('RELIVE_FW', '../sim/firmware.js'), SH = need('RELIVE_SHELF', '../sim/shelf.js');
 
   const SPEEDS = [['pause', 0], ['1 h/s', 1], ['1 day/s', 24], ['1 week/s', 168]];
   const S = { machine: null, tl: null, speed: 1, tab: 'overview', draft: null, scenario: null, noAuto: true, flash: '', live: null, viewT: null, focus: null, listeners: [], theme: 'dark' };
@@ -14,8 +14,10 @@
 
   S.start = function (build, opts, name, scenario) {
     S.machine = M.create({ build, ...opts, name, noAuto: S.noAuto });
+    const sc = scenario && SC.byId(scenario); S.fwUi = null; S.repUi = null; S.guideStep = 0;
+    if (sc) { SH.configure(F.ensure(S.machine.sim), sc.fw || {}); if (sc.ui && sc.ui.fw) S.fwUi = Object.assign({ source: 'local', picked: [], failure: 'none', consent: false, result: null }, sc.ui.fw); }
     S.tl = TL.create(S.machine.sim); S.live = null; S.viewT = null;
-    S.scenario = scenario || null; S.draft = JSON.parse(JSON.stringify(build)); S.flash = ''; S.focus = null;
+    S.scenario = scenario || null; S.draft = JSON.parse(JSON.stringify(build)); S.flash = ''; S.focus = null; if (sc && sc.ui && sc.ui.tab) S.tab = sc.ui.tab;
     S.emit();
   };
 

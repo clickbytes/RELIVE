@@ -42,9 +42,9 @@ const run = (id, days, mutate) => {
 };
 const row = (sim, label) => P.evaluate(sim).find((r) => r.label === label);
 
-test('there are eleven scenarios, S1 to S11', () => {
-  assert.deepEqual(SC.SCENARIOS.map((s) => s.id), ['S1', 'S2', 'S3', 'S4', 'S5', 'S6', 'S7', 'S8', 'S9', 'S10', 'S11'].slice(0, SC.SCENARIOS.length));
-  assert.equal(SC.SCENARIOS.length, 11);
+test('there are twenty-two scenarios, S1 to S22', () => {
+  assert.deepEqual(SC.SCENARIOS.map((s) => s.id), Array.from({ length: 22 }, (_, i) => 'S' + (i + 1)));
+  assert.equal(SC.SCENARIOS.length, 22);
 });
 
 test('S2: the warnings come from the data as it arrives', () => {
