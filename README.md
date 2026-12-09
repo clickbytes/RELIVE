@@ -207,4 +207,10 @@ Other numbering schemes:
 | [`sources/`](sources/) | Prior-art and specification reading queue |
 | [`assets/`](assets/) | Original SVG figures |
 
-Research workflow adapted from [clickbytes/research-boilerplate](https://github.com/clickbytes/research-boilerplate). Code and original graphics: MIT; research documentation: CC BY 4.0. Third-party firmware is not included or relicensed. [Licenses](LICENSES/).
+Research workflow adapted from [clickbytes/research-boilerplate](https://github.com/clickbytes/research-boilerplate). Everything written for this project is public domain under CC0 1.0; see [Licence](#licence). Third-party firmware is not included or relicensed. [Licenses](LICENSES/).
+
+## Licence
+
+Public domain. Everything written for this project (text, data and code) is dedicated to the public domain under [CC0 1.0](LICENSE): no rights are claimed, and anyone may copy, change and use it for any purpose without asking. Third-party material keeps its own licence; it is listed in [`CREDITS.md`](CREDITS.md) and marked file by file in [`REUSE.toml`](REUSE.toml).
+
+If you think I deserve a contribution, please put my name somewhere in credits list. That should warm my heart <3
